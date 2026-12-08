@@ -1,168 +1,314 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en" data-site-lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sean Photography | 太海</title>
-    
-    <link rel="icon" href="./favicon.png?v=22" type="image/png">
-    <link rel="shortcut icon" href="./favicon.png?v=22" type="image/png">
+    <title>TAIHAI · Sean Huang Photography</title>
+    <meta name="description"
+        content="TAIHAI 太海 — Between the resistance of a manual lens and the shifting tide. Photography archive by Sean Huang.">
 
-    <meta property="og:title" content="Sean Photography | 太海">
-    <meta property="og:description" content="FREEZE THE LIGHT. Welcome to my visual world.">
-    <meta property="og:image" content="https://seanmendes9066.github.io/sun-of-beach-photography/og-image-v2.jpg?v=22">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:url" content="https://seanmendes9066.github.io/sun-of-beach-photography/">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <meta property="og:title" content="TAIHAI · Sean Huang Photography">
+    <meta property="og:description" content="Between the resistance of a manual lens and the shifting tide.">
+    <meta property="og:image" content="https://seanmendes9066.github.io/sun-of-beach-photography/og-image-v2.jpg">
     <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
 
+    <!-- 精品字體組合：Playfair Display + Plus Jakarta Sans + Noto Serif/Sans TC + LXGW WenKai TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="styles.css?v=22">
-</head>
-<body id="top">
+    <link
+        href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- 頂部導覽列（左上：橘色 Icon + TAIHAI） -->
+    <link rel="stylesheet" href="./styles.css?v=32">
+</head>
+
+<body>
+
+    <!-- 1.2 秒底片過片進場幕 -->
+    <div id="film-preloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <img src="./favicon.png" alt="TAIHAI" class="preloader-icon">
+            <div class="preloader-meta">
+                <span class="preloader-label">TAIHAI ARCHIVE</span>
+                <span id="preloader-counter">00%</span>
+            </div>
+            <div class="preloader-bar-track">
+                <div id="preloader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部導覽列（含全站中英切換按鈕 EN / 繁中） -->
     <header id="main-header" class="on-cover">
         <div class="header-inner">
             <a href="#top" id="logo-btn" class="header-logo">
-                <img src="./favicon.png?v=22" alt="太海 Icon" class="header-icon">
+                <img src="./favicon.png" alt="TAIHAI Icon" class="header-icon">
                 <span class="header-brand">TAIHAI</span>
             </a>
-            <nav>
-                <button class="filter-btn active" data-target="all">All Works</button>
-                <button class="filter-btn" data-target="people">People</button>
-                <button class="filter-btn" data-target="things">Things</button>
-                <button class="filter-btn" data-target="place">Place</button>
-                <button class="filter-btn" id="about-btn">About Me</button>
-            </nav>
+
+            <div class="header-right">
+                <nav>
+                    <button class="filter-btn active" data-target="all">
+                        <span data-lang="en">All Works</span>
+                        <span data-lang="zh">全部作品</span>
+                    </button>
+                    <button class="filter-btn" data-target="moment">
+                        <span data-lang="en">Moment</span>
+                        <span data-lang="zh">瞬間流動</span>
+                    </button>
+                    <button class="filter-btn" data-target="people">
+                        <span data-lang="en">People</span>
+                        <span data-lang="zh">人物</span>
+                    </button>
+                    <button class="filter-btn" data-target="things">
+                        <span data-lang="en">Things</span>
+                        <span data-lang="zh">靜物</span>
+                    </button>
+                    <button class="filter-btn" data-target="place">
+                        <span data-lang="en">Place</span>
+                        <span data-lang="zh">風景</span>
+                    </button>
+                    <button class="filter-btn" id="about-btn" data-action="about">
+                        <span data-lang="en">Info</span>
+                        <span data-lang="zh">關於</span>
+                    </button>
+                </nav>
+
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" class="lang-btn" data-set-lang="zh">繁中</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- 滿版暮色大橋封面（中央僅保留去背純白「太海 + SEAN PHOTOGRAPHY」） -->
+    <!-- 滿版暮色大海與跨海大橋封面 -->
     <section id="cover-hero">
         <div class="cover-bg">
-            <img src="./hero-bridge.jpg?v=22" alt="Taihai Bridge Dusk">
+            <img id="hero-bridge-img" src="./hero-bridge.jpg" alt="Sunset over the bridge and sea">
+            <canvas id="ocean-canvas" aria-hidden="true"></canvas>
             <div class="cover-overlay"></div>
         </div>
 
         <div class="cover-content">
-            <div class="cover-cards">
-                <div class="series-card card-warm" data-jump="people">
-                    <img src="./images/people/people (1).jpg" alt="People Series">
-                    <div class="card-info">
-                        <h3>People &amp; Intimacy</h3>
-                        <span class="card-cta">EXPLORE PEOPLE</span>
-                    </div>
-                </div>
-                <div class="series-card card-cool" data-jump="place">
-                    <img src="./images/place/place (1).JPG" alt="Place Series">
-                    <div class="card-info">
-                        <h3>Place &amp; Horizon</h3>
-                        <span class="card-cta">EXPLORE PLACE</span>
-                    </div>
-                </div>
-            </div>
-
             <div class="cover-center">
-                <img src="./logo-header.jpg?v=22" alt="太海 Sean Photography" class="cover-main-logo">
+                <img src="./logo-header.jpg" alt="太海 SEAN PHOTOGRAPHY" class="cover-main-logo">
+            </div>
+        </div>
+
+        <div class="scroll-cue" data-jump="all">
+            <span class="scroll-cue-text" data-lang="en">SCROLL TO ENTER ARCHIVE</span>
+            <span class="scroll-cue-text" data-lang="zh">向下滑動進入影像檔案館</span>
+            <span class="scroll-cue-line"></span>
+        </div>
+    </section>
+
+    <!-- MOMENT：純黑極簡 3D 無限流動畫廊（可拖曳旋轉推進、無框圓角懸浮） -->
+    <section id="moment-stage" class="hide" tabindex="0">
+
+        <!-- ================= 龍捲風文字：純黑流動畫面正中央標語（只改標籤內文字即可） ================= -->
+        <div class="tornado-center-text" aria-hidden="true">
+            <div class="stream-headline" data-lang="en">
+                <span class="stream-line-top">THE MOMENT</span>
+                <span class="stream-line-bottom"><i>we</i> WAIT.</span>
+            </div>
+            <div class="stream-headline stream-headline-zh" data-lang="zh">
+                <span class="stream-line-top">我們等待的</span>
+                <span class="stream-line-bottom"><i>那一刻</i></span>
+            </div>
+        </div>
+
+        <div id="tornado-viewport">
+            <div id="tornado-pivot"></div>
+        </div>
+
+        <div class="moment-hud">
+            <p class="moment-minimal-hint" data-lang="en">DRAG TO EXPLORE · SCROLL TO FLOW · CLICK TO VIEW</p>
+            <p class="moment-minimal-hint" data-lang="zh">按住拖曳探索 · 滾輪推進流動 · 點擊照片放大</p>
+
+            <div class="moment-controls">
+                <button id="motion-toggle-btn" class="moment-btn secondary">
+                    <span data-lang="en">TILT</span>
+                    <span data-lang="zh">體感</span>
+                </button>
+                <button id="reset-tornado-btn" class="moment-btn">
+                    <span data-lang="en">RESET</span>
+                    <span data-lang="zh">重置</span>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- 首頁雙圖敘事區（保留母親與建築） -->
+    <!-- 首頁雙圖策展敘事區（切換語言時僅顯示單一語系） -->
     <section id="frontpage">
+
+        <!-- ================= 第 1 幕：人物與凝視（只改對應語言標籤內文字即可，此註解不會出現在網頁上） ================= -->
         <div class="editorial-hero">
             <div class="hero-left-image">
-                <img src="./images/people/people (1).jpg" alt="Hero Photography 1">
+                <img src="./images/people/people (3).jpg" alt="Intimacy in Slow Focus">
+                <!-- 第 1 幕：圖片下方小字 -->
+                <span class="plate-caption" data-lang="en">FIG. 01 — UNHURRIED GAZE, 35MM</span>
+                <span class="plate-caption" data-lang="zh">圖錄 01 — 不被催促的凝視，35MM</span>
             </div>
             <div class="hero-right-text">
-                <h1 class="gsap-hero-title">FREEZE<br>THE LIGHT</h1>
-                <div class="hero-keywords">
-                    <span class="gsap-keyword">RESONANT</span>
-                    <span class="gsap-keyword">INTENTIONAL</span>
-                    <span class="gsap-keyword">INTIMATE</span>
-                </div>
-                <p class="gsap-hero-subtitle">WELCOME TO MY VISUAL WORLD</p>
+                <!-- 第 1 幕：章節編號 -->
+                <span class="editorial-index" data-lang="en">01 / NATURE &amp; GAZE</span>
+                <span class="editorial-index" data-lang="zh">01 / 自然與凝視</span>
+
+                <!-- 第 1 幕：主標題 -->
+                <h2 class="gsap-hero-title" data-lang="en">Intimacy in<br><i>Slow Focus</i></h2>
+                <h2 class="gsap-hero-title title-zh" data-lang="zh">慢焦距裡的<br><i>靜謐溫度</i></h2>
+
+                <!-- 第 1 幕：內文 -->
+                <p class="gsap-hero-prose" data-lang="en">Autofocus captures a face. Manual focus waits for a presence. No burst mode, no apologies—just an unhurried gaze between observer and subject.</p>
+                <p class="gsap-hero-prose prose-zh" data-lang="zh">自動對焦捕捉的是一張臉；手動對焦捕捉的是一個溫度<br>不追求極致的速度，只有觀察者與被攝者之間不被催促的凝視</p>
+
+                <!-- 第 1 幕：底部小標 -->
+                <p class="gsap-hero-subtitle" data-lang="en">MANUAL LENS · HUMAN PRESENCE · EST. 2025</p>
+                <p class="gsap-hero-subtitle" data-lang="zh">手動鏡頭 · 人的溫度 · EST. 2025</p>
             </div>
         </div>
 
+        <hr class="editorial-hairline">
+
+        <!-- ================= 第 2 幕：海與人造界線（只改對應語言標籤內文字即可，此註解不會出現在網頁上） ================= -->
         <div class="editorial-hero reverse">
             <div class="hero-left-image">
-                <img src="./images/place/place (1).JPG" alt="Hero Photography 2">
+                <img src="./images/place/place (2).JPG" alt="Where Steel Meets Tide">
+                <!-- 第 2 幕：圖片下方小字 -->
+                <span class="plate-caption" data-lang="en">FIG. 02 — COASTAL THRESHOLD, DUSK</span>
+                <span class="plate-caption" data-lang="zh">圖錄 02 — 暮色海岸邊界</span>
             </div>
             <div class="hero-right-text">
-                <h1 class="gsap-hero-title">CHASING<br>THE SHADOW</h1>
-                <div class="hero-keywords">
-                    <span class="gsap-keyword">SILENT</span>
-                    <span class="gsap-keyword">OBSERVANT</span>
-                    <span class="gsap-keyword">ETERNAL</span>
-                </div>
-                <p class="gsap-hero-subtitle">EVERY FRAME TELLS A STORY</p>
+                <!-- 第 2 幕：章節編號 -->
+                <span class="editorial-index" data-lang="en">02 / ARTIFICIAL &amp; ORGANIC</span>
+                <span class="editorial-index" data-lang="zh">02 / 人造與自然</span>
+
+                <!-- 第 2 幕：主標題 -->
+                <h2 class="gsap-hero-title" data-lang="en">Where Steel<br><i>Meets Tide</i></h2>
+                <h2 class="gsap-hero-title title-zh" data-lang="zh">鋼鐵與潮汐<br><i>交會之處</i></h2>
+
+                <!-- 第 2 幕：內文 -->
+                <p class="gsap-hero-prose" data-lang="en">Where human geometry dissolves into open water. Documenting the fragile threshold between concrete, fading dusk, and the shifting sea.</p>
+                <p class="gsap-hero-prose prose-zh" data-lang="zh">當人造的幾何線條消融於開闊海面<br>記錄混凝土、暮色與潮汐之間那道脆弱的邊界</p>
+
+                <!-- 第 2 幕：底部小標 -->
+                <p class="gsap-hero-subtitle" data-lang="en">TAIHAI ARCHIVE · LIGHT &amp; WATER</p>
+                <p class="gsap-hero-subtitle" data-lang="zh">太海影像檔案館 · 光與海</p>
             </div>
         </div>
+
     </section>
 
-    <main id="gallery-section">
-        <div class="gallery-grid" id="gallery"></div>
+    <!-- 拍立得圖錄瀑布流主畫廊（升級為防跳位多欄結構 + 絲滑預載） -->
+    <main id="gallery-main">
+        <div class="archive-header">
+            <span id="archive-section-label">
+                <span data-lang="en">SELECTED PLATES</span>
+                <span data-lang="zh">精選影像圖錄</span>
+            </span>
+            <span>TAIHAI · SEAN HUANG</span>
+        </div>
+        <div id="gallery" class="gallery-grid featured-mode"></div>
+        <div id="gallery-footer-controls"></div>
     </main>
 
-    <section id="about">
+    <!-- ================= 第 3 幕：品牌核心宣言（Info / Manifesto，只改對應語言標籤內文字即可） ================= -->
+    <section id="about" class="about-dark">
         <div class="about-container">
             <div class="about-image">
-                <img src="./images/people/people (22).jpg" alt="Sean Huang">
+                <img src="./images/people/people (4).jpg" alt="Sean Huang">
             </div>
             <div class="about-text">
-                <h2>ABOUT ME</h2>
-                <p class="subtitle">THE STORY BEHIND MY GEAR</p>
-                <p class="main-text">It started with a simple, secondhand DSLR — a gift from a friend back in college. A true <strong>"legacy"</strong> that lacks even the luxury of autofocus.</p>
-                <p class="main-text">I have to manually dial in the focus to capture every fleeting moment. It’s slow, it’s intentional, and every photo carries a weight of sentimental value that no high-end gear could ever replace.</p>
+                <!-- 第 3 幕：頂部小標 -->
+                <span class="about-eyebrow" data-lang="en">MANIFESTO · TAIHAI ARCHIVE</span>
+                <span class="about-eyebrow" data-lang="zh">宣言 · 太海影像檔案館</span>
+
+                <!-- 第 3 幕：主標題 -->
+                <h2 data-lang="en">You Already Know <i>the Difference.</i></h2>
+                <h2 data-lang="zh">你早就知道<i>這兩者的差別。</i></h2>
+
+                <!-- 第 3 幕：副標題 -->
+                <p class="subtitle" data-lang="en">BETWEEN A FRAME THAT MERELY RECORDS, AND ONE THAT STAYS</p>
+                <p class="subtitle" data-lang="zh">一張只是拍下來的照片，和一張能留下來的影像</p>
+
+                <!-- 第 3 幕：宣言段落 -->
+                <p class="main-text" data-lang="en">Algorithms can now generate a million flawless images in a second—sharp, instant, effortless. Yet what stops someone mid-scroll isn't speed, it's weight: the slight resistance of a manual focus ring, and light settling slowly between the sun and the sea. The average is already covered.</p>
+                <p class="main-text" data-lang="zh">演算法每秒都能生成無數張無懈可擊的畫面，但真正能讓人停下滑動手指的，從來不是速度，而是重量——是手動對焦環在指尖傳來的微弱阻力，是光線在太陽與海之間緩慢落定的瞬間。平庸的標準答案已經不缺了，太海留給那些依然懂得凝視的人。</p>
+
                 <hr class="divider">
                 <div class="contact-info">
-                    <a href="https://www.instagram.com/seankuannnn/" target="_blank" class="contact-link">
-                        <span class="contact-label">INSTAGRAM</span>
-                        <span class="contact-detail">@sun_of_orange</span>
+                    <a href="https://www.instagram.com/sun_of_beach_photography/" target="_blank"
+                        rel="noopener noreferrer" class="contact-link">
+                        <span class="contact-label">Instagram</span>
+                        <span class="contact-detail">@sun_of_beach_photography</span>
                     </a>
-                    <a href="mailto:seankuan9066@gmail.com" class="contact-link">
-                        <span class="contact-label">EMAIL</span>
-                        <span class="contact-detail">seankuan9066@gmail.com</span>
+                    <a href="mailto:seanmendes9066@gmail.com" class="contact-link">
+                        <span class="contact-label">
+                            <span data-lang="en">Inquiries</span>
+                            <span data-lang="zh">合作邀約</span>
+                        </span>
+                        <span class="contact-detail">seanmendes9066@gmail.com</span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2026 Sean Photography. Built with Passion.</p>
+    <footer class="footer-dark">
+        <p>&copy; 2026 TAIHAI · SEAN HUANG. ALL RIGHTS RESERVED.</p>
     </footer>
 
+    <!-- 極簡策展燈箱 -->
     <div id="lightbox" class="lightbox">
-        <span class="close-btn" id="close-lightbox">&times;</span>
-        <button class="lightbox-nav lightbox-prev" id="lightbox-prev">&#10094;</button>
+        <div class="lightbox-top-bar">
+            <span id="lightbox-plate-id">PLATE 01 / 06</span>
+            <button class="lightbox-text-btn" onclick="closeLightbox()">
+                <span data-lang="en">CLOSE</span>
+                <span data-lang="zh">關閉</span>
+            </button>
+        </div>
         <div class="lightbox-content-wrapper">
-            <img class="lightbox-content" id="lightbox-img" src="">
+            <img id="lightbox-img" class="lightbox-content" src="" alt="Enlarged view">
         </div>
-        <button class="lightbox-nav lightbox-next" id="lightbox-next">&#10095;</button>
+        <div class="lightbox-bottom-bar">
+            <button id="lightbox-prev" class="lightbox-text-btn">
+                <span data-lang="en">PREV</span>
+                <span data-lang="zh">上一張</span>
+            </button>
+            <span id="lightbox-caption">TAIHAI ARCHIVE · MANUAL FOCUS</span>
+            <button id="lightbox-next" class="lightbox-text-btn">
+                <span data-lang="en">NEXT</span>
+                <span data-lang="zh">下一張</span>
+            </button>
+        </div>
     </div>
 
-    <button id="fab-menu" class="fab-menu">
-        <div class="fab-icon">
-            <span></span>
-            <span></span>
-        </div>
-        <div class="fab-text">Menu</div>
+    <!-- 浮動快速選單 -->
+    <button id="fab-menu" class="fab-menu" aria-label="Open menu">
+        <div class="fab-icon"><span></span><span></span></div>
+        <span class="fab-text" data-lang="en">Index</span>
+        <span class="fab-text" data-lang="zh">選單</span>
     </button>
+
     <div id="side-menu" class="side-menu">
-        <div id="close-menu" class="close-btn">×</div>
+        <span id="close-menu" class="close-btn">&times;</span>
         <nav class="side-nav"></nav>
+        <div class="side-lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+            <span class="lang-sep">/</span>
+            <button type="button" class="lang-btn" data-set-lang="zh">繁中</button>
+        </div>
     </div>
 
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- GSAP 核心 + ScrollTrigger + Lenis -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="script.js?v=22"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="./script.js?v=32"></script>
 </body>
+
 </html>
