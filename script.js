@@ -1,7 +1,7 @@
 gsap.registerPlugin(ScrollTrigger);
 
 const lenis = new Lenis({
-    duration: 1.5,       
+    duration: 1.2,       
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
     smoothWheel: true,   
     wheelMultiplier: 1,  
@@ -10,26 +10,45 @@ const lenis = new Lenis({
 
 lenis.on('scroll', ScrollTrigger.update);
 
-gsap.ticker.add((time)=>{
-  lenis.raf(time * 1000);
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
 });
 gsap.ticker.lagSmoothing(0);
 
+// 加上防抖機制，避免圖片載入時頻繁觸發 ScrollTrigger.refresh() 造成卡頓
+let resizeTimer;
 const resizeObserver = new ResizeObserver(() => {
-    ScrollTrigger.refresh();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+    }, 250);
 });
 resizeObserver.observe(document.body);
+
+// 控制頂部導覽列在封面與內容區之間的透明/毛玻璃切換
+function updateHeaderAppearance() {
+    const header = document.getElementById('main-header');
+    const cover = document.getElementById('cover-hero');
+    if (!header) return;
+
+    const isCoverVisible = cover && !cover.classList.contains('hide');
+    if (isCoverVisible && window.scrollY < (cover.offsetHeight - 90)) {
+        header.classList.add('on-cover');
+    } else {
+        header.classList.remove('on-cover');
+    }
+}
+window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
+window.addEventListener('resize', updateHeaderAppearance, { passive: true });
 
 function generatePhotoList(folderName, prefix, maxCount, ext = 'jpg') {
     let photoArray = [];
     for (let i = 1; i <= maxCount; i++) {
-        // 新增 failed 屬性，用來標記實際上不存在的照片
         photoArray.push({ src: `./images/${folderName}/${prefix} (${i}).${ext}`, category: folderName, failed: false });
     }
     return photoArray;
 }
 
-// 🚨 修改 1：將最高上限提升到 100 張，確保涵蓋你所有的照片
 const photoDatabase = {
     people: { photos: generatePhotoList('people', 'people', 100, 'jpg') }, 
     things: { photos: generatePhotoList('things', 'things', 100, 'JPG') },
@@ -51,38 +70,31 @@ window.simpleObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const card = entry.target;
-            const img = card.querySelector('img');
-
-            gsap.to(card, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power2.out" });
-
-            if (img) {
-                gsap.fromTo(img, 
-                    { "--ink-size": "0%" },
-                    { "--ink-size": "150%", duration: 1.0, ease: "power2.out" }
-                );
-            }
+            gsap.to(card, { 
+                y: 0, 
+                autoAlpha: 1, 
+                duration: 0.7, 
+                ease: "power2.out",
+                clearProps: "transform" 
+            });
             observer.unobserve(card); 
         }
     });
-}, { rootMargin: "50px 0px", threshold: 0.05 });
+}, { rootMargin: "80px 0px", threshold: 0.05 });
 
-
-// 🚨 修改 2：實作分頁 / 載入更多機制
 let currentPhotoList = []; 
 let activePhotoIndex = 0;  
 let currentPage = 1;
-const itemsPerPage = 15; // 每次載入 15 張
+const itemsPerPage = 15;
 
 function renderPhotos(photoArray, isFeatured = false, isLoadMore = false) {
     const gallery = document.getElementById('gallery');
     
-    // 如果不是按「載入更多」，就清空畫廊重新開始
     if (!isLoadMore) {
         gallery.innerHTML = ''; 
         window.simpleObserver.disconnect(); 
         currentPhotoList = photoArray; 
         currentPage = 1;
-        // 重置所有失敗標記
         photoArray.forEach(p => p.failed = false); 
     }
 
@@ -94,7 +106,6 @@ function renderPhotos(photoArray, isFeatured = false, isLoadMore = false) {
         return; 
     }
 
-    // 計算這一批要載入的照片範圍
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
     const batch = photoArray.slice(startIndex, endIndex);
@@ -118,7 +129,7 @@ function renderPhotos(photoArray, isFeatured = false, isLoadMore = false) {
                 this.src = photo.src.replace('.' + currentExt, '.' + newExt);
             } else { 
                 card.remove(); 
-                photo.failed = true; // 標記這張照片不存在，讓 Lightbox 略過它
+                photo.failed = true;
             }
         };
 
@@ -138,21 +149,17 @@ function renderPhotos(photoArray, isFeatured = false, isLoadMore = false) {
     }
 
     manageLoadMoreButton(photoArray.length, endIndex);
+    updateHeaderAppearance();
 }
 
-// 建立或管理「LOAD MORE」按鈕
-// 建立或管理「LOAD MORE」按鈕
-// 建立或管理「LOAD MORE」按鈕
 function manageLoadMoreButton(totalItems, currentIndex) {
     let btnContainer = document.getElementById('load-more-container');
     
-    // 如果已經載入完全部（或超過上限），移除按鈕
     if (currentIndex >= totalItems) {
         if (btnContainer) btnContainer.remove();
         return;
     }
 
-    // 如果按鈕還不存在，建立一個
     if (!btnContainer) {
         btnContainer = document.createElement('div');
         btnContainer.id = 'load-more-container';
@@ -167,22 +174,18 @@ function manageLoadMoreButton(totalItems, currentIndex) {
         btn.onmouseout = () => { btn.style.background = 'transparent'; btn.style.color = 'var(--color-text)'; };
 
         btn.addEventListener('click', function() {
-            // 視覺回饋：改為 Loading 狀態
             this.textContent = 'LOADING...';
             this.style.opacity = '0.5';
-            this.style.pointerEvents = 'none'; // 防止連續點擊
+            this.style.pointerEvents = 'none';
 
-            // 極短暫延遲讓畫面更新按鈕狀態，然後原地載入新照片
             setTimeout(() => {
                 currentPage++;
                 renderPhotos(currentPhotoList, document.getElementById('gallery').classList.contains('featured-mode'), true);
                 
-                // 恢復按鈕狀態，新照片會自然把按鈕往下推
                 this.textContent = 'LOAD MORE';
                 this.style.opacity = '1';
                 this.style.pointerEvents = 'auto';
 
-                // 刷新滾動高度，讓 GSAP 知道頁面變長了
                 ScrollTrigger.refresh();
             }, 100); 
         });
@@ -197,8 +200,6 @@ function openLightbox(src) {
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     lightboxImg.src = src; 
-    
-    // 每次開啟時重置狀態
     delete lightboxImg.dataset.retried;
     
     lightbox.classList.add('show');
@@ -211,11 +212,10 @@ function changePhoto(direction) {
     let attempts = 0;
     const maxAttempts = currentPhotoList.length;
 
-    // 🚨 修改 3：智慧跳過不存在的照片，防止 Lightbox 當機或破圖
     do {
         nextIndex = (nextIndex + direction + currentPhotoList.length) % currentPhotoList.length;
         attempts++;
-        if (attempts > maxAttempts) return; // 避免極端情況下的無窮迴圈
+        if (attempts > maxAttempts) return;
     } while (currentPhotoList[nextIndex].failed); 
 
     activePhotoIndex = nextIndex;
@@ -223,7 +223,7 @@ function changePhoto(direction) {
     const lightboxImg = document.getElementById('lightbox-img');
     
     gsap.to(lightboxImg, { opacity: 0, duration: 0.15, onComplete: () => {
-        delete lightboxImg.dataset.retried; // 換照片前重置
+        delete lightboxImg.dataset.retried;
         lightboxImg.src = newPhoto.src;
         
         lightboxImg.onerror = function() {
@@ -233,7 +233,7 @@ function changePhoto(direction) {
                 let newExt = currentExt === 'jpg' ? 'JPG' : 'jpg';
                 this.src = newPhoto.src.replace('.' + currentExt, '.' + newExt);
             } else {
-                currentPhotoList[activePhotoIndex].failed = true; // 還是失敗，標記並自動跳下一張
+                currentPhotoList[activePhotoIndex].failed = true;
                 changePhoto(direction); 
             }
         };
@@ -244,7 +244,6 @@ function changePhoto(direction) {
 
 const prevBtn = document.getElementById('lightbox-prev');
 const nextBtn = document.getElementById('lightbox-next');
-const closeBtn = document.getElementById('close-lightbox');
 
 if(prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); changePhoto(-1); });
 if(nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); changePhoto(1); });
@@ -271,39 +270,86 @@ document.getElementById('lightbox').addEventListener('click', (e) => {
     }
 });
 
+function switchView(target) {
+    const cover = document.getElementById('cover-hero');
+    const frontpage = document.getElementById('frontpage');
+
+    document.querySelectorAll('.filter-btn').forEach(n => n.classList.remove('active'));
+    const activeNavBtn = document.querySelector(`header nav [data-target="${target}"]`);
+    if (activeNavBtn) activeNavBtn.classList.add('active');
+
+    if (target === 'all') {
+        document.body.classList.remove('category-view');
+        if (cover) cover.classList.remove('hide');
+        if (frontpage) frontpage.classList.remove('hide');
+        renderPhotos(featuredPhotos, true);
+    } else {
+        document.body.classList.add('category-view');
+        if (cover) cover.classList.add('hide');
+        if (frontpage) frontpage.classList.add('hide');
+        renderPhotos(photoDatabase[target].photos, false);
+    }
+    updateHeaderAppearance();
+}
+
 document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', function(e) {
-        if (this.id === 'about-btn') { lenis.scrollTo('#about', { offset: -100 }); return; }
+        if (this.id === 'about-btn') { 
+            lenis.scrollTo('#about', { offset: -70 }); 
+            return; 
+        }
         if (this.getAttribute('target') === '_blank') return;
         e.preventDefault();
         
-        document.querySelectorAll('.filter-btn').forEach(n => n.classList.remove('active'));
-        this.classList.add('active');
         const target = this.getAttribute('data-target');
         if (!target) return; 
+        switchView(target);
+    });
+});
 
-        const frontpage = document.getElementById('frontpage');
-        if (target === 'all') { if(frontpage) frontpage.classList.remove('hide'); renderPhotos(featuredPhotos, true); } 
-        else { if(frontpage) frontpage.classList.add('hide'); renderPhotos(photoDatabase[target].photos, false); }
+document.querySelectorAll('[data-jump]').forEach(el => {
+    el.addEventListener('click', function() {
+        const target = this.getAttribute('data-jump');
+        if (target === 'all') {
+            lenis.scrollTo('#frontpage', { offset: -65 });
+        } else {
+            switchView(target);
+        }
     });
 });
 
 document.getElementById('logo-btn').addEventListener('click', (e) => {
     e.preventDefault();
-    const frontpage = document.getElementById('frontpage');
-    if(frontpage) frontpage.classList.remove('hide');
-    renderPhotos(featuredPhotos, true); 
-    document.querySelectorAll('.filter-btn').forEach(n => n.classList.remove('active'));
-    document.querySelector('[data-target="all"]').classList.add('active');
+    switchView('all');
 });
 
 document.addEventListener('DOMContentLoaded', () => {
     renderPhotos(featuredPhotos, true); 
-    const tl = gsap.timeline();
-    tl.fromTo(".hero-left-image", { yPercent: 30, xPercent: -10, autoAlpha: 0, rotation: -2 }, { yPercent: 0, xPercent: 0, autoAlpha: 1, rotation: 0, duration: 2, ease: "power3.out", delay: 0.2 }) 
-      .fromTo(".gsap-hero-title", { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.5, ease: "power3.out" }, "-=1.2")
-      .fromTo(".gsap-keyword", { y: 20, autoAlpha: 0, x: -10 }, { y: 0, autoAlpha: 1, x: 0, duration: 1, stagger: 0.15, ease: "power2.out" }, "-=1")
-      .fromTo(".gsap-hero-subtitle", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.5, ease: "power2.out" }, "-=0.8");
+    updateHeaderAppearance();
+
+    // 僅對左側卡片做進場動畫，避免對中央 Logo 套用 transform/opacity 破壞 mix-blend-mode
+    gsap.fromTo(".series-card", { x: -24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.9, stagger: 0.18, ease: "power3.out", delay: 0.25 });
+
+    // 下方雙圖敘事區進場動畫
+    gsap.utils.toArray('.editorial-hero').forEach(section => {
+        const img = section.querySelector('.hero-left-image');
+        const title = section.querySelector('.gsap-hero-title');
+        const keywords = section.querySelectorAll('.gsap-keyword');
+        const subtitle = section.querySelector('.gsap-hero-subtitle');
+
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: section,
+                start: "top 80%",
+                once: true
+            }
+        });
+
+        tl.fromTo(img, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: "power3.out" })
+          .fromTo(title, { y: 25, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.0, ease: "power3.out" }, "-=0.8")
+          .fromTo(keywords, { y: 15, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12, ease: "power2.out" }, "-=0.7")
+          .fromTo(subtitle, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: "power2.out" }, "-=0.5");
+    });
 });
 
 document.addEventListener('contextmenu', e => e.preventDefault());
@@ -339,8 +385,10 @@ document.addEventListener('DOMContentLoaded', () => {
     
     fabMenu.addEventListener('click', () => sideMenu.classList.add('open'));
     if(closeMenu) { closeMenu.addEventListener('click', () => sideMenu.classList.remove('open')); }
-    window.addEventListener('scroll', () => { if (window.scrollY > 200) { fabMenu.classList.add('visible'); } 
-        else { fabMenu.classList.remove('visible'); sideMenu.classList.remove('open'); } });
+    window.addEventListener('scroll', () => { 
+        if (window.scrollY > 300) { fabMenu.classList.add('visible'); } 
+        else { fabMenu.classList.remove('visible'); sideMenu.classList.remove('open'); } 
+    });
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -391,16 +439,13 @@ document.addEventListener('DOMContentLoaded', () => {
         gsap.to(p.querySelectorAll('.ink-char'), {
             scrollTrigger: {
                 trigger: p, 
-                start: "top 95%", 
+                start: "top 90%", 
                 end: "bottom 75%", 
-                scrub: 1, 
+                scrub: 0.5, 
             },
             opacity: 1,
-            filter: "blur(0px)", 
             y: 0,
-            rotation: 0, 
-            stagger: 0.05, 
-            color: "#111111", 
+            stagger: 0.03, 
             ease: "none" 
         });
     });

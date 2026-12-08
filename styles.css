@@ -5,46 +5,256 @@
     --color-bg: #f5f0e1; 
     --color-text: #111111;
     --spacing-base: 8px;
-    --grid-gap: 30px;
+    --grid-gap: 24px;
 }
 
 html { box-sizing: border-box; font-size: 16px; overflow-x: hidden; width: 100%; }
 *, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; }
 
-/* 移除 overflow-y: scroll，避免干擾 Lenis 高度運算 */
 body { background-color: var(--color-bg); color: var(--color-text); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; width: 100%; }
 
 /* ==========================================
-   頂部導覽區
+   頂部導覽列（橘色 Icon + TAIHAI）
    ========================================== */
-header { position: sticky; top: 0; background-color: rgba(245, 240, 225, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000; padding: calc(var(--spacing-base) * 6) 0 calc(var(--spacing-base) * 4) 0; text-align: center; border-bottom: 1px solid rgba(17, 17, 17, 0.1); }
-.logo { margin-bottom: 1.5rem; display: flex; justify-content: center; align-items: center; cursor: pointer; }
-
-.logo img { 
-    height: 150px; 
-    width: 200px; 
-    display: block; 
-    object-fit: fill; 
-    
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;               
-    filter: contrast(1.2) brightness(0.9);      
-
-    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+header { 
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%;
+    background-color: rgba(245, 240, 225, 0.92); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    z-index: 1000; 
+    padding: 12px 4%; 
+    border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    transition: background-color 0.4s ease, border-color 0.4s ease, padding 0.4s ease;
 }
 
-nav { display: flex; justify-content: center; gap: calc(var(--spacing-base) * 6); flex-wrap: wrap; padding: 0 15px; }
-.filter-btn { background: none; border: none; cursor: pointer; font-family: var(--font-body); font-size: 1.1rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text); padding: 10px 5px; transition: color 0.4s ease, opacity 0.4s ease; position: relative; outline: none; text-decoration: none; opacity: 0.5; }
-.filter-btn::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px; background-color: var(--color-text); transition: width 0.4s ease; transform: translateX(-50%); }
+.header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.header-icon {
+    height: 36px;
+    width: 36px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.header-brand {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--color-text);
+    line-height: 1;
+    transition: color 0.4s ease;
+}
+
+.header-logo:hover .header-icon {
+    transform: scale(1.06);
+}
+
+nav { display: flex; justify-content: flex-end; gap: 32px; flex-wrap: wrap; }
+.filter-btn { background: none; border: none; cursor: pointer; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text); padding: 6px 2px; transition: color 0.4s ease, opacity 0.4s ease; position: relative; outline: none; text-decoration: none; opacity: 0.65; }
+.filter-btn::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1px; background-color: var(--color-text); transition: width 0.4s ease, background-color 0.4s ease; transform: translateX(-50%); }
 .filter-btn:hover, .filter-btn.active { opacity: 1; }
 .filter-btn:hover::after, .filter-btn.active::after { width: 100%; }
 
+/* 位於封面頂部時的透明狀態（橘色 Icon 保持原色，文字變白） */
+header.on-cover {
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+    padding: 18px 4%;
+}
+
+header.on-cover .header-brand {
+    color: #ffffff;
+}
+
+header.on-cover .filter-btn {
+    color: #ffffff;
+    opacity: 0.8;
+}
+
+header.on-cover .filter-btn:hover,
+header.on-cover .filter-btn.active {
+    opacity: 1;
+}
+
+header.on-cover .filter-btn::after {
+    background-color: #ffffff;
+}
+
+body.category-view main {
+    padding-top: 95px;
+}
+
 /* ==========================================
-   首頁大標區
+   滿版暮色大橋封面 (#cover-hero)
    ========================================== */
-#frontpage { padding-bottom: 80px; } 
+#cover-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    min-height: 640px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #16181d;
+}
+
+#cover-hero.hide {
+    display: none !important;
+}
+
+.cover-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.cover-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    transform: scale(1.03);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.08); }
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(12, 14, 18, 0.42) 0%,
+        rgba(12, 14, 18, 0.22) 45%,
+        rgba(12, 14, 18, 0.58) 100%
+    );
+}
+
+.cover-content {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    padding: 40px 4% 0 4%;
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+}
+
+/* 左側系列導流小卡 */
+.cover-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.series-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
+}
+
+.series-card:hover {
+    transform: translateY(-3px) translateX(4px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.card-warm {
+    background-color: #ebe0c8;
+    color: #1a1815;
+}
+
+.card-cool {
+    background-color: #c8d3e0;
+    color: #141920;
+}
+
+.series-card img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.card-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.card-cta {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 2px;
+    border-bottom: 1px solid currentColor;
+    opacity: 0.85;
+}
+
+/* 中央純白透明底「太海 + SEAN PHOTOGRAPHY」 */
+.cover-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 0;
+    overflow: visible;
+}
+
+.cover-main-logo {
+    /* 透過寬度比例放大，突破原圖左右留白限制；想更大可調成 150%，想小一點調成 115% */
+    width: 135%;
+    max-width: none;
+    height: auto;
+    display: block;
+    filter: grayscale(1) brightness(1.08) contrast(5) invert(1);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* ==========================================
+   首頁雙圖敘事區（母親肖像 & 建築）
+   ========================================== */
+#frontpage { padding: 70px 0 60px 0; } 
 #frontpage.hide { display: none !important; }
-.editorial-hero { min-height: auto; display: flex; justify-content: space-between; align-items: center; padding: 5% 5% 2% 5%; position: relative; overflow: visible; }
+.editorial-hero { min-height: auto; display: flex; justify-content: space-between; align-items: center; padding: 4% 5% 2% 5%; max-width: 1440px; margin: 0 auto; position: relative; overflow: visible; }
 .editorial-hero.reverse { flex-direction: row-reverse; }
 .editorial-hero.reverse .hero-right-text { align-items: flex-end; text-align: right; }
 .hero-left-image { width: 35%; height: auto; position: relative; opacity: 0; }
@@ -59,7 +269,7 @@ nav { display: flex; justify-content: center; gap: calc(var(--spacing-base) * 6)
 /* ==========================================
    瀑布流網格 (拍立得風格)
    ========================================== */
-main { padding: 30px calc(var(--spacing-base) * 4) 40px; max-width: 100%; }
+main { padding: 20px 32px 40px; max-width: 1440px; margin: 0 auto; }
 .gallery-grid, .gallery-grid.featured-mode { display: block !important; column-count: 3; column-gap: var(--grid-gap); column-fill: balance; align-items: start; }
 
 .gallery-item { 
@@ -68,13 +278,14 @@ main { padding: 30px calc(var(--spacing-base) * 4) 40px; max-width: 100%; }
     page-break-inside: avoid;
     width: 100%; 
     background-color: #fff; 
-    padding: 10px 10px 40px 10px; 
+    padding: 10px 10px 30px 10px; 
     margin-bottom: var(--grid-gap); 
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.6s ease; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); 
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.5s ease; 
     cursor: pointer; 
     opacity: 0; 
     transform: translateY(40px); 
+    will-change: transform, opacity;
 }
 
 .gallery-item:hover { 
@@ -82,22 +293,18 @@ main { padding: 30px calc(var(--spacing-base) * 4) 40px; max-width: 100%; }
     box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
 }
 
-@property --ink-size { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .gallery-item img { 
-    width: 100%; height: auto; display: block; 
-    -webkit-mask-image: radial-gradient(circle at center, black var(--ink-size), transparent calc(var(--ink-size) + 15%));
-    mask-image: radial-gradient(circle at center, black var(--ink-size), transparent calc(var(--ink-size) + 15%));
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    --ink-size: 0%; 
+    width: 100%; 
+    height: auto; 
+    display: block; 
 }
 
 /* ==========================================
    ABOUT / CONTACT
    ========================================== */
-.ink-char { opacity: 0; filter: blur(5px); transform: translateY(8px) rotate(-4deg); display: inline-block; white-space: pre-wrap; color: #4a4538; transition: color 0.3s ease; }
+.ink-char { opacity: 0; transform: translateY(10px); display: inline-block; white-space: pre-wrap; color: var(--color-text); }
 #about { padding: 100px 5%; background-color: #fdfaf0; border-top: 1px solid rgba(17,17,17,0.05); }
-.about-container { display: flex; align-items: center; gap: 5%; }
+.about-container { display: flex; align-items: center; gap: 5%; max-width: 1440px; margin: 0 auto; }
 .about-image { width: 30%; height: auto; position: relative; }
 .about-image img { width: 100%; height: auto; display: block; }
 .about-text { width: 60%; }
@@ -112,7 +319,7 @@ main { padding: 30px calc(var(--spacing-base) * 4) 40px; max-width: 100%; }
 .contact-link:hover { border-color: rgba(17,17,17,0.5); }
 
 /* ==========================================
-   LIGHTBOX / FOOTER
+   LIGHTBOX / FOOTER / FAB MENU
    ========================================== */
 .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(11, 11, 11, 0.98); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
 .lightbox.show { opacity: 1; pointer-events: auto; }
@@ -127,9 +334,6 @@ main { padding: 30px calc(var(--spacing-base) * 4) 40px; max-width: 100%; }
 footer { text-align: center; padding: 40px 0; border-top: 1px solid rgba(17, 17, 17, 0.05); }
 footer p { font-family: var(--font-body); font-size: 0.8rem; color: #888; }
 
-/* ==========================================
-   膠囊懸浮選單按鈕
-   ========================================== */
 .fab-menu { position: fixed; bottom: 30px; right: 30px; width: 120px !important; height: 50px !important; border-radius: 25px !important; background-color: #111111; display: flex !important; flex-direction: row !important; justify-content: center; align-items: center; gap: 12px; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 1050; opacity: 0; pointer-events: none; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease, background-color 0.3s ease; border: none; }
 .fab-menu.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .fab-menu:hover { background-color: #333333; }
@@ -144,20 +348,52 @@ footer p { font-family: var(--font-body); font-size: 0.8rem; color: #888; }
 .side-nav .filter-btn::after { display: none; }
 
 /* ==========================================
-   🚨 手機版防跑版保護
+   手機版響應式調整
    ========================================== */
+@media (max-width: 960px) {
+    .cover-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 80px;
+    }
+    .cover-cards {
+        order: 2;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    .series-card {
+        flex: 1;
+        min-width: 240px;
+    }
+    .cover-center {
+        order: 1;
+    }
+    .cover-main-logo {
+        width: 135%;
+    }
+}
+
 @media (max-width: 768px) {
-    header { padding: 30px 0 20px 0; }
-    .logo img { height: 60px; width: 160px; } 
-    nav { gap: 15px; }
-    .filter-btn { font-size: 0.9rem; }
-    
+    header, header.on-cover { padding: 10px 15px; }
+    .header-inner { flex-direction: column; gap: 8px; }
+    .header-icon { height: 28px; width: 28px; }
+    .header-brand { font-size: 1.15rem; }
+    nav { justify-content: center; gap: 14px; }
+    .filter-btn { font-size: 0.85rem; letter-spacing: 0.12em; }
+
+    #cover-hero { height: auto; min-height: 100svh; padding: 110px 0 60px 0; }
+    .cover-cards { flex-direction: column; width: 100%; }
+    .series-card img { width: 68px; height: 68px; }
+    .card-info h3 { font-size: 1.15rem; }
+    .cover-main-logo { width: 145%; }
+
     .editorial-hero, .editorial-hero.reverse { flex-direction: column; padding: 20px 5%; text-align: center; }
     .hero-left-image { width: 100%; margin-bottom: 30px; }
     .hero-right-text, .editorial-hero.reverse .hero-right-text { width: 100%; align-items: center !important; text-align: center !important; }
     .gsap-hero-title { font-size: 2.5rem; margin-bottom: 1.5rem; }
 
-    main { padding: 20px 10px 40px 10px !important; }
+    main { padding: 15px 10px 40px 10px; }
+    body.category-view main { padding-top: 115px; }
     .gallery-grid, .gallery-grid.featured-mode { column-count: 2 !important; column-gap: 15px !important; }
     .gallery-item { margin-bottom: 15px !important; padding: 6px 6px 20px 6px !important; }
     
@@ -170,6 +406,5 @@ footer p { font-family: var(--font-body); font-size: 0.8rem; color: #888; }
     .fab-text { font-size: 0.8rem; }
 
     footer { padding: 40px 0 120px 0; }
-
-    .ink-char { opacity: 1 !important; filter: none !important; transform: none !important; color: var(--color-text) !important; }
+    .ink-char { opacity: 1 !important; transform: none !important; color: var(--color-text) !important; }
 }
