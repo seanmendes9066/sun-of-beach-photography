@@ -1,5 +1,54 @@
 gsap.registerPlugin(ScrollTrigger);
 
+// ==========================================
+// 【文稿與圖庫設定區】你可在這裡隨時調整實際照片張數、系列導言與單張圖說
+// ==========================================
+const ARCHIVE_COUNTS = {
+    people: 30, // 改成你 images/people 資料夾的實際張數（載入速度會最快）
+    things: 30, // 改成你 images/things 資料夾的實際張數
+    place: 30   // 改成你 images/place 資料夾的實際張數
+};
+
+const SERIES_COPY = {
+    people: {
+        eyebrowEn: 'SERIES 01 · PORTRAITURE',
+        eyebrowZh: '系列 01 · 人物肖像',
+        titleEn: 'People',
+        titleZh: '人物與凝視',
+        descEn: 'A quiet study of presence, gesture, and the unhurried distance between lens and subject.',
+        descZh: '記錄快門落下前那場安靜的對望，在手動對焦的緩慢裡留住人的真實溫度。'
+    },
+    things: {
+        eyebrowEn: 'SERIES 02 · STILL LIFE',
+        eyebrowZh: '系列 02 · 靜物與器物',
+        titleEn: 'Things',
+        titleZh: '靜物與光影',
+        descEn: 'Everyday objects held in fading light—examining texture, stillness, and silent geometry.',
+        descZh: '凝視日常器物在微光中的肌理與輪廓，捕捉時間停駐的片刻。'
+    },
+    place: {
+        eyebrowEn: 'SERIES 03 · LANDSCAPE & TIDE',
+        eyebrowZh: '系列 03 · 風景與潮汐',
+        titleEn: 'Place',
+        titleZh: '風景與海界',
+        descEn: 'Where human structures dissolve into open water, coastal dusk, and shifting horizons.',
+        descZh: '當人造的幾何線條消融於開闊海面，記錄暮色與潮汐之間的脆弱邊界。'
+    }
+};
+
+// 單張作品自訂圖說範例（你可依檔名自行新增，未填寫則自動顯示圖錄編號）
+const CUSTOM_CAPTIONS = {
+    'people (3).jpg': { en: 'UNHURRIED GAZE · 35MM', zh: '不被催促的凝視 · 35MM' },
+    'people (4).jpg': { en: 'QUIET PRESENCE', zh: '安靜的存在' },
+    'place (2).JPG':  { en: 'STEEL & TIDE · DUSK', zh: '鋼鐵與潮汐 · 暮色' },
+    'place (10).JPG': { en: 'COASTAL HORIZON', zh: '海岸地平線' },
+    'things (1).JPG': { en: 'AFTERGLOW', zh: '餘暉微光' },
+    'things (3).JPG': { en: 'STILLNESS & FORM', zh: '靜止與形體' }
+};
+
+// ==========================================
+// 平滑捲動與基礎初始化
+// ==========================================
 const lenis = new Lenis({
     duration: 1.2,       
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
@@ -28,6 +77,8 @@ resizeObserver.observe(document.body);
 // 全站中英切換引擎 (EN / 繁中)
 // ==========================================
 let currentLang = 'en';
+let currentViewTarget = 'all';
+let currentGalleryLayout = 'editorial'; // 'editorial' | 'contact'
 
 const i18nDict = {
     en: {
@@ -39,9 +90,9 @@ const i18nDict = {
         catLabels: { people: 'PEOPLE', things: 'THINGS', place: 'PLACE' },
         sectionTitles: {
             all: 'SELECTED PLATES',
-            people: 'PEOPLE · ARCHIVE',
-            things: 'THINGS · ARCHIVE',
-            place: 'PLACE · ARCHIVE'
+            people: 'PEOPLE · INDEX',
+            things: 'THINGS · INDEX',
+            place: 'PLACE · INDEX'
         }
     },
     zh: {
@@ -60,13 +111,29 @@ const i18nDict = {
     }
 };
 
-let currentViewTarget = 'all';
-
-function updateArchiveHeaderLabel() {
+function updateSeriesIntroAndHeader() {
     const labelEl = document.getElementById('archive-section-label');
-    if (!labelEl) return;
-    const key = i18nDict[currentLang].sectionTitles[currentViewTarget] ? currentViewTarget : 'all';
-    labelEl.textContent = i18nDict[currentLang].sectionTitles[key];
+    const introBox = document.getElementById('series-intro');
+    const modeSwitcher = document.getElementById('layout-mode-switcher');
+
+    if (labelEl) {
+        const key = i18nDict[currentLang].sectionTitles[currentViewTarget] ? currentViewTarget : 'all';
+        labelEl.textContent = i18nDict[currentLang].sectionTitles[key];
+    }
+
+    const copy = SERIES_COPY[currentViewTarget];
+    if (introBox && modeSwitcher) {
+        if (copy) {
+            introBox.classList.remove('hide');
+            modeSwitcher.classList.remove('hide');
+            document.getElementById('series-eyebrow').textContent = currentLang === 'zh' ? copy.eyebrowZh : copy.eyebrowEn;
+            document.getElementById('series-title').textContent = currentLang === 'zh' ? copy.titleZh : copy.titleEn;
+            document.getElementById('series-desc').textContent = currentLang === 'zh' ? copy.descZh : copy.descEn;
+        } else {
+            introBox.classList.add('hide');
+            modeSwitcher.classList.add('hide');
+        }
+    }
 }
 
 function setLanguage(lang) {
@@ -83,7 +150,7 @@ function setLanguage(lang) {
         btn.classList.toggle('active', btn.getAttribute('data-set-lang') === targetLang);
     });
 
-    updateArchiveHeaderLabel();
+    updateSeriesIntroAndHeader();
 
     const loadMoreBtn = document.getElementById('load-more-btn');
     if (loadMoreBtn) {
@@ -102,10 +169,12 @@ function setLanguage(lang) {
         motionBtn.textContent = i18nDict[targetLang].tiltActive;
     }
 
-    document.querySelectorAll('[data-cat-label]').forEach(el => {
-        const cat = el.getAttribute('data-cat-label');
-        if (i18nDict[targetLang].catLabels[cat]) {
-            el.textContent = i18nDict[targetLang].catLabels[cat];
+    // 同步更新每張卡片下方的雙語圖說
+    document.querySelectorAll('.gallery-item').forEach((card, idx) => {
+        const item = loadedGalleryItems[idx];
+        const capEl = card.querySelector('.gallery-item-caption');
+        if (item && capEl) {
+            capEl.textContent = targetLang === 'zh' ? item.shortZh : item.shortEn;
         }
     });
 
@@ -118,6 +187,12 @@ function setLanguage(lang) {
             });
         }
     });
+
+    const aboutSection = document.getElementById('about');
+    if (aboutSection && (aboutSection.dataset.revealed === '1' || aboutSection.getBoundingClientRect().top < window.innerHeight)) {
+        aboutSection.dataset.revealed = '1';
+        gsap.set('#about .ink-char', { opacity: 1, y: 0 });
+    }
 
     if (document.getElementById('lightbox')?.classList.contains('show')) {
         updateLightboxMetadata();
@@ -138,9 +213,30 @@ document.addEventListener('DOMContentLoaded', () => {
             setLanguage(btn.getAttribute('data-set-lang'));
         });
     });
+
+    // ISO100 閱讀模式切換（策展排版 / 底片印樣）
+    document.querySelectorAll('.layout-mode-btn[data-layout]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-layout');
+            if (mode === currentGalleryLayout) return;
+            currentGalleryLayout = mode;
+
+            document.querySelectorAll('.layout-mode-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-layout') === mode);
+            });
+
+            const gallery = document.getElementById('gallery');
+            if (gallery && !gallery.classList.contains('featured-mode')) {
+                gallery.classList.remove('editorial-layout', 'contact-layout');
+                gallery.classList.add(mode === 'contact' ? 'contact-layout' : 'editorial-layout');
+                gsap.fromTo(gallery.children, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.02, ease: 'power2.out', clearProps: 'transform' });
+                ScrollTrigger.refresh();
+            }
+        });
+    });
 });
 
-// 控制頂部導覽列狀態：封面與純黑 MOMENT 皆顯示透明白字，其餘頁面為米白毛玻璃
+// 控制頂部導覽列狀態
 function updateHeaderAppearance() {
     const header = document.getElementById('main-header');
     const cover = document.getElementById('cover-hero');
@@ -162,7 +258,7 @@ window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
 window.addEventListener('resize', updateHeaderAppearance, { passive: true });
 
 // ==========================================
-// WebGL 動態海浪著色器
+// WebGL 動態海浪著色器（手機端自動鎖定 1x 解析度以確保高幀率流暢）
 // ==========================================
 function initOceanWaveShader() {
     const canvas = document.getElementById('ocean-canvas');
@@ -278,7 +374,8 @@ function initOceanWaveShader() {
         const uMouse = gl.getUniformLocation(prog, 'u_mouse');
 
         const resizeCanvas = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const isMobile = window.innerWidth <= 768;
+            const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
             const w = Math.max(1, Math.floor(cover.clientWidth * dpr));
             const h = Math.max(1, Math.floor(cover.clientHeight * dpr));
             if (canvas.width !== w || canvas.height !== h) {
@@ -322,7 +419,7 @@ function initOceanWaveShader() {
     }
 }
 
-// 1.2 秒底片過片進場幕 + 自動將 logo-header.jpg 轉為純白透明 PNG
+// 1.2 秒底片過片進場幕（同次瀏覽只播一次）+ 自動將 logo-header.jpg 轉為純白透明 PNG
 document.addEventListener('DOMContentLoaded', () => {
     initOceanWaveShader();
 
@@ -330,26 +427,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const bar = document.getElementById('preloader-bar');
     const counter = document.getElementById('preloader-counter');
 
-    if (preloader && bar && counter) {
-        const progressObj = { val: 0 };
-        gsap.to(progressObj, {
-            val: 100,
-            duration: 1.15,
-            ease: "power2.inOut",
-            onUpdate: () => {
-                const pct = Math.round(progressObj.val);
-                counter.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
-                bar.style.width = `${pct}%`;
-            },
-            onComplete: () => {
-                gsap.to(preloader, {
-                    yPercent: -100,
-                    duration: 0.75,
-                    ease: "power4.inOut",
-                    onComplete: () => preloader.remove()
-                });
-            }
-        });
+    let introSeen = false;
+    try {
+        introSeen = sessionStorage.getItem('taihai_intro_seen') === '1';
+    } catch (e) {}
+
+    if (preloader) {
+        if (introSeen) {
+            preloader.remove();
+        } else if (bar && counter) {
+            try { sessionStorage.setItem('taihai_intro_seen', '1'); } catch (e) {}
+            const progressObj = { val: 0 };
+            gsap.to(progressObj, {
+                val: 100,
+                duration: 1.1,
+                ease: "power2.inOut",
+                onUpdate: () => {
+                    const pct = Math.round(progressObj.val);
+                    counter.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
+                    bar.style.width = `${pct}%`;
+                },
+                onComplete: () => {
+                    gsap.to(preloader, {
+                        yPercent: -100,
+                        duration: 0.7,
+                        ease: "power4.inOut",
+                        onComplete: () => preloader.remove()
+                    });
+                }
+            });
+        }
     }
 
     const logoImg = document.querySelector('.cover-main-logo');
@@ -400,7 +507,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// 圖片預載驗證工具（自動處理 .jpg / .JPG 大小寫，並取得真實長寬比）
+// 圖片預載驗證工具
 // ==========================================
 const imageProbeCache = new Map();
 
@@ -439,38 +546,48 @@ function probeImage(photo) {
     return promise;
 }
 
-function generatePhotoList(folderName, prefix, maxCount, ext = 'jpg') {
-    let photoArray = [];
+function buildPhotoItem(src, category, plateNum) {
+    const fileName = src.split('/').pop();
+    const custom = CUSTOM_CAPTIONS[fileName];
     const zhCatMap = { people: '人物', things: '靜物', place: '風景' };
+
+    return {
+        src,
+        category,
+        shortEn: custom ? custom.en : `${category.toUpperCase()}`,
+        shortZh: custom ? custom.zh : `${zhCatMap[category] || category}`,
+        captionEn: custom ? `${category.toUpperCase()} · ${custom.en}` : `${category.toUpperCase()} · PLATE ${plateNum}`,
+        captionZh: custom ? `${zhCatMap[category] || category} · ${custom.zh}` : `${zhCatMap[category] || category} · 圖錄 ${plateNum}`
+    };
+}
+
+function generatePhotoList(folderName, prefix, maxCount, ext = 'jpg') {
+    const photoArray = [];
     for (let i = 1; i <= maxCount; i++) {
         const plateNum = i < 10 ? `0${i}` : `${i}`;
-        photoArray.push({ 
-            src: `./images/${folderName}/${prefix} (${i}).${ext}`, 
-            category: folderName, 
-            captionEn: `${folderName.toUpperCase()} · PLATE ${plateNum}`,
-            captionZh: `${zhCatMap[folderName] || folderName} · 圖錄 ${plateNum}`
-        });
+        const src = `./images/${folderName}/${prefix} (${i}).${ext}`;
+        photoArray.push(buildPhotoItem(src, folderName, plateNum));
     }
     return photoArray;
 }
 
 const photoDatabase = {
-    people: { photos: generatePhotoList('people', 'people', 80, 'jpg') }, 
-    things: { photos: generatePhotoList('things', 'things', 80, 'JPG') },
-    place: { photos: generatePhotoList('place', 'place', 80, 'JPG') }  
+    people: { photos: generatePhotoList('people', 'people', ARCHIVE_COUNTS.people, 'jpg') }, 
+    things: { photos: generatePhotoList('things', 'things', ARCHIVE_COUNTS.things, 'JPG') },
+    place:  { photos: generatePhotoList('place',  'place',  ARCHIVE_COUNTS.place,  'JPG') }  
 };
 
 const featuredPhotos = [
-    { src: './images/people/people (3).jpg', category: 'people', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視' },
-    { src: './images/things/things (3).JPG', category: 'things', captionEn: 'THINGS · STILLNESS & FORM', captionZh: '靜物 · 靜止與形體' },
-    { src: './images/place/place (10).JPG', category: 'place', captionEn: 'PLACE · TIDE & HORIZON', captionZh: '風景 · 潮汐與海平面' },
-    { src: './images/people/people (4).jpg', category: 'people', captionEn: 'PEOPLE · QUIET PRESENCE', captionZh: '人物 · 安靜的存在' },
-    { src: './images/place/place (2).JPG', category: 'place', captionEn: 'PLACE · STEEL & WATER', captionZh: '風景 · 鋼鐵與海面' },
-    { src: './images/things/things (1).JPG', category: 'things', captionEn: 'THINGS · AFTERGLOW', captionZh: '靜物 · 餘暉微光' }
+    buildPhotoItem('./images/people/people (3).jpg', 'people', '01'),
+    buildPhotoItem('./images/things/things (3).JPG', 'things', '02'),
+    buildPhotoItem('./images/place/place (10).JPG',  'place',  '03'),
+    buildPhotoItem('./images/people/people (4).jpg', 'people', '04'),
+    buildPhotoItem('./images/place/place (2).JPG',   'place',  '05'),
+    buildPhotoItem('./images/things/things (1).JPG', 'things', '06')
 ];
 
 // ==========================================
-// MOMENT：純黑極簡 3D 無限斜向流動畫廊（仿黑色參考圖，支援自由拖曳與滾輪推進）
+// MOMENT：純黑極簡 3D 無限斜向流動畫廊
 // ==========================================
 let streamInitialized = false;
 let streamCards = [];
@@ -489,7 +606,7 @@ function resetStreamView() {
 
 function downscaleForStream(imgEl) {
     if (window.location.protocol === 'file:' || !imgEl.naturalWidth) return;
-    const maxW = 440;
+    const maxW = 420;
     if (imgEl.naturalWidth <= maxW) return;
     try {
         const ratio = maxW / imgEl.naturalWidth;
@@ -498,7 +615,7 @@ function downscaleForStream(imgEl) {
         c.height = Math.round(imgEl.naturalHeight * ratio);
         const ctx = c.getContext('2d');
         ctx.drawImage(imgEl, 0, 0, c.width, c.height);
-        imgEl.src = c.toDataURL('image/jpeg', 0.84);
+        imgEl.src = c.toDataURL('image/jpeg', 0.82);
     } catch (e) {}
 }
 
@@ -517,22 +634,22 @@ function initMomentStream() {
 
     if (!streamInitialized) {
         const streamPhotos = [
-            { src: './images/people/people (3).jpg', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視' },
-            { src: './images/place/place (2).JPG', captionEn: 'PLACE · STEEL & TIDE', captionZh: '風景 · 鋼鐵與海面' },
-            { src: './images/things/things (3).JPG', captionEn: 'THINGS · STILL OBJECT', captionZh: '靜物 · 靜止與形體' },
-            { src: './images/people/people (4).jpg', captionEn: 'PEOPLE · PRESENCE', captionZh: '人物 · 安靜的存在' },
-            { src: './images/place/place (10).JPG', captionEn: 'PLACE · COASTAL GEOMETRY', captionZh: '風景 · 海岸幾何' },
-            { src: './images/things/things (1).JPG', captionEn: 'THINGS · AFTERGLOW', captionZh: '靜物 · 餘暉微光' },
-            { src: './images/people/people (1).jpg', captionEn: 'PEOPLE · SILENT DIALOGUE', captionZh: '人物 · 安靜對望' },
-            { src: './images/place/place (1).JPG', captionEn: 'PLACE · DUSK DRIFT', captionZh: '風景 · 暮色微風' },
-            { src: './images/things/things (2).JPG', captionEn: 'THINGS · SHADOW & GRAIN', captionZh: '靜物 · 光影顆粒' },
-            { src: './images/people/people (2).jpg', captionEn: 'PEOPLE · SLOW FOCUS', captionZh: '人物 · 慢焦距' },
-            { src: './images/place/place (3).JPG', captionEn: 'PLACE · OPEN SEA', captionZh: '風景 · 開闊海面' },
-            { src: './images/things/things (4).JPG', captionEn: 'THINGS · FRAGMENTS', captionZh: '靜物 · 日常片段' },
-            { src: './images/people/people (5).jpg', captionEn: 'PEOPLE · OBSERVATION', captionZh: '人物 · 凝視瞬間' },
-            { src: './images/place/place (4).JPG', captionEn: 'PLACE · HORIZON LINE', captionZh: '風景 · 海平線' },
-            { src: './images/people/people (14).jpg', captionEn: 'PEOPLE · INTIMACY', captionZh: '人物 · 靜謐溫度' },
-            { src: './images/place/place (5).JPG', captionEn: 'PLACE · EBB & FLOW', captionZh: '風景 · 潮汐進退' }
+            buildPhotoItem('./images/people/people (3).jpg', 'people', '01'),
+            buildPhotoItem('./images/place/place (2).JPG',   'place',  '02'),
+            buildPhotoItem('./images/things/things (3).JPG', 'things', '03'),
+            buildPhotoItem('./images/people/people (4).jpg', 'people', '04'),
+            buildPhotoItem('./images/place/place (10).JPG',  'place',  '05'),
+            buildPhotoItem('./images/things/things (1).JPG', 'things', '06'),
+            buildPhotoItem('./images/people/people (1).jpg', 'people', '07'),
+            buildPhotoItem('./images/place/place (1).JPG',   'place',  '08'),
+            buildPhotoItem('./images/things/things (2).JPG', 'things', '09'),
+            buildPhotoItem('./images/people/people (2).jpg', 'people', '10'),
+            buildPhotoItem('./images/place/place (3).JPG',   'place',  '11'),
+            buildPhotoItem('./images/things/things (4).JPG', 'things', '12'),
+            buildPhotoItem('./images/people/people (5).jpg', 'people', '13'),
+            buildPhotoItem('./images/place/place (4).JPG',   'place',  '14'),
+            buildPhotoItem('./images/people/people (14).jpg','people', '15'),
+            buildPhotoItem('./images/place/place (5).JPG',   'place',  '16')
         ];
 
         const fallbackPool = [
@@ -590,11 +707,7 @@ function initMomentStream() {
             });
             card.addEventListener('pointerup', (e) => {
                 if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
-                    currentPhotoList = streamPhotos.map(p => ({
-                        src: p.src,
-                        captionEn: p.captionEn,
-                        captionZh: p.captionZh
-                    }));
+                    currentPhotoList = streamPhotos;
                     activePhotoIndex = idx;
                     openLightbox(photo.src);
                 }
@@ -604,7 +717,6 @@ function initMomentStream() {
             streamCards.push({ el: card, shade: shade, index: idx });
         });
 
-        // 自由拖曳（左右旋轉軌道、上下推進流動）
         let prevX = 0, prevY = 0;
         viewport.addEventListener('pointerdown', (e) => {
             isStreamDragging = true;
@@ -628,7 +740,6 @@ function initMomentStream() {
             isStreamDragging = false;
         });
 
-        // 滾輪絲滑推進無限流動
         stage.addEventListener('wheel', (e) => {
             if (!document.body.classList.contains('moment-mode')) return;
             e.preventDefault();
@@ -636,7 +747,6 @@ function initMomentStream() {
             targetStreamRotY -= e.deltaY * 0.04;
         }, { passive: false });
 
-        // 鍵盤方向鍵與 Home 重置
         window.addEventListener('keydown', (e) => {
             if (!document.body.classList.contains('moment-mode')) return;
             if (document.getElementById('lightbox').classList.contains('show')) return;
@@ -673,13 +783,12 @@ function initMomentStream() {
             });
         }
 
-        // 純 GPU 60fps 無限螺旋流動更新迴圈（零重疊、寬負空間、景深暗化）
         gsap.ticker.add(() => {
             if (!document.body.classList.contains('moment-mode')) return;
 
             if (!isStreamDragging && !isHoveringStreamCard) {
-                targetStreamOffset += 0.00042; // 緩慢優雅向上流動
-                targetStreamRotY -= 0.06;      // 伴隨柔和水平旋轉
+                targetStreamOffset += 0.00042;
+                targetStreamRotY -= 0.06;
             }
 
             streamOffset += (targetStreamOffset - streamOffset) * 0.075;
@@ -689,7 +798,7 @@ function initMomentStream() {
             const isMobile = window.innerWidth < 768;
             const radius = isMobile ? 250 : 480;
             const heightSpan = isMobile ? 980 : 1380;
-            const totalTurnsDeg = 640; // 16 張約 40° 間隔，每圈垂直間距 > 750px 確保零重疊
+            const totalTurnsDeg = 640;
             const count = streamCards.length;
 
             pivot.style.transform = `rotateX(${streamTiltX.toFixed(2)}deg) rotateZ(-7deg)`;
@@ -697,7 +806,7 @@ function initMomentStream() {
             for (let i = 0; i < count; i++) {
                 const item = streamCards[i];
                 const rawP = (i / count) + streamOffset;
-                const p = ((rawP % 1) + 1) % 1; // 0 (底部漸現) -> 1 (頂部漸隱)
+                const p = ((rawP % 1) + 1) % 1;
 
                 const angleDeg = (p - 0.5) * totalTurnsDeg + streamRotY;
                 const rad = (angleDeg * Math.PI) / 180;
@@ -706,7 +815,7 @@ function initMomentStream() {
                 const y = (0.5 - p) * heightSpan;
 
                 const edgeFade = Math.min(1, p / 0.13) * Math.min(1, (1 - p) / 0.13);
-                const frontness = (Math.cos(rad) + 1) * 0.5; // 1=正對前景, 0=背向深處
+                const frontness = (Math.cos(rad) + 1) * 0.5;
                 const alpha = edgeFade * (0.35 + frontness * 0.65);
                 const shadeAlpha = (1 - frontness) * 0.68;
 
@@ -728,15 +837,12 @@ function initMomentStream() {
 }
 
 // ==========================================
-// 升級版防跳位多欄瀑布流 + 預載「載入更多」引擎
+// ISO100 風格策展畫廊渲染引擎（不規則雜誌節奏 + 底片印樣切換 + 快速預載）
 // ==========================================
 let activeRenderSession = 0;
 let currentSourceList = [];
 let scanCursor = 0;
 let loadedGalleryItems = [];
-let masonryColumns = [];
-let masonryHeights = [];
-let currentColCount = 0;
 let isLoadingBatch = false;
 let isArchiveExhausted = false;
 const BATCH_SIZE = 12;
@@ -744,43 +850,12 @@ const BATCH_SIZE = 12;
 let currentPhotoList = [];
 let activePhotoIndex = 0;
 
-function getTargetColumnCount() {
-    return window.innerWidth <= 768 ? 2 : 3;
-}
-
-function setupMasonryColumns(gallery) {
-    const colCount = getTargetColumnCount();
-    currentColCount = colCount;
-    gallery.innerHTML = '';
-    masonryColumns = [];
-    masonryHeights = [];
-
-    for (let i = 0; i < colCount; i++) {
-        const col = document.createElement('div');
-        col.className = 'masonry-col';
-        gallery.appendChild(col);
-        masonryColumns.push(col);
-        masonryHeights.push(0);
-    }
-}
-
-function getShortestColumnIndex() {
-    let minIdx = 0;
-    for (let i = 1; i < masonryHeights.length; i++) {
-        if (masonryHeights[i] < masonryHeights[minIdx]) {
-            minIdx = i;
-        }
-    }
-    return minIdx;
-}
-
-function showInitialSkeletons() {
-    const count = currentColCount * 2;
+function showInitialSkeletons(gallery, count) {
     for (let i = 0; i < count; i++) {
         const sk = document.createElement('div');
         sk.className = 'gallery-skeleton';
         sk.innerHTML = '<div class="gallery-skeleton-box"></div><div class="gallery-skeleton-line"></div>';
-        masonryColumns[i % currentColCount].appendChild(sk);
+        gallery.appendChild(sk);
     }
 }
 
@@ -793,15 +868,19 @@ function createGalleryCardElement(item, globalIndex) {
     const card = document.createElement('div');
     card.className = `gallery-item ${item.category}`;
 
+    const frame = document.createElement('div');
+    frame.className = 'gallery-item-frame';
+
     const img = document.createElement('img');
     img.src = item.src;
     img.alt = item.captionEn || `${item.category} photography`;
     img.decoding = 'async';
+    frame.appendChild(img);
 
     const meta = document.createElement('div');
     meta.className = 'gallery-item-meta';
-    const catText = i18nDict[currentLang].catLabels[item.category] || item.category;
-    meta.innerHTML = `<span>FIG. ${plateNum}</span><span data-cat-label="${item.category}">${catText}</span>`;
+    const captionText = currentLang === 'zh' ? item.shortZh : item.shortEn;
+    meta.innerHTML = `<span>${plateNum}</span><span class="gallery-item-caption">${captionText}</span>`;
 
     card.addEventListener('click', () => {
         currentPhotoList = loadedGalleryItems;
@@ -809,49 +888,9 @@ function createGalleryCardElement(item, globalIndex) {
         openLightbox(item.src);
     });
 
-    card.appendChild(img);
+    card.appendChild(frame);
     card.appendChild(meta);
     return card;
-}
-
-// 在背景批次驗證真實存在的圖片，絕不把破圖放進畫面，也不會產生無效點擊
-async function fetchNextVerifiedBatch(sessionId, targetCount) {
-    const found = [];
-    let consecutiveMisses = 0;
-    const CHUNK = 12;
-
-    while (found.length < targetCount && scanCursor < currentSourceList.length && consecutiveMisses < 16) {
-        if (sessionId !== activeRenderSession) return null;
-
-        const slice = currentSourceList.slice(scanCursor, scanCursor + CHUNK);
-        scanCursor += slice.length;
-
-        const results = await Promise.all(slice.map(async (photo) => {
-            const probe = await probeImage(photo);
-            return { photo, probe };
-        }));
-
-        if (sessionId !== activeRenderSession) return null;
-
-        for (const { photo, probe } of results) {
-            if (probe.ok) {
-                consecutiveMisses = 0;
-                found.push({
-                    ...photo,
-                    src: probe.src,
-                    aspect: probe.height / probe.width
-                });
-            } else {
-                consecutiveMisses++;
-            }
-        }
-    }
-
-    if (scanCursor >= currentSourceList.length || consecutiveMisses >= 16) {
-        isArchiveExhausted = true;
-    }
-
-    return found;
 }
 
 function updateGalleryFooterControls(isFeatured) {
@@ -869,7 +908,7 @@ function updateGalleryFooterControls(isFeatured) {
 
         btn.addEventListener('click', () => {
             if (isLoadingBatch || isArchiveExhausted) return;
-            loadMoreBatch(activeRenderSession, false);
+            loadMoreBatch(activeRenderSession, false, false);
         });
 
         container.appendChild(btn);
@@ -892,40 +931,68 @@ async function loadMoreBatch(sessionId, isFeatured, isInitial = false) {
         btn.textContent = i18nDict[currentLang].loading;
     }
 
-    const verifiedItems = await fetchNextVerifiedBatch(sessionId, isFeatured ? currentSourceList.length : BATCH_SIZE);
-    if (sessionId !== activeRenderSession || verifiedItems === null) return;
+    const targetCount = isFeatured ? currentSourceList.length : BATCH_SIZE;
+    let addedInThisBatch = 0;
+    let consecutiveMisses = 0;
+    const WAVE_SIZE = 6;
+    let skeletonsCleared = !isInitial;
 
-    if (isInitial) {
+    while (addedInThisBatch < targetCount && scanCursor < currentSourceList.length && consecutiveMisses < 4) {
+        if (sessionId !== activeRenderSession) return;
+
+        const slice = currentSourceList.slice(scanCursor, scanCursor + WAVE_SIZE);
+        scanCursor += slice.length;
+
+        const wavePromises = slice.map(async (photo) => {
+            const probe = await probeImage(photo);
+            if (sessionId !== activeRenderSession) return;
+
+            if (probe.ok) {
+                consecutiveMisses = 0;
+                if (!skeletonsCleared) {
+                    clearInitialSkeletons(gallery);
+                    skeletonsCleared = true;
+                }
+
+                const item = {
+                    ...photo,
+                    src: probe.src
+                };
+                const globalIndex = loadedGalleryItems.length;
+                loadedGalleryItems.push(item);
+                addedInThisBatch++;
+
+                const card = createGalleryCardElement(item, globalIndex);
+                gsap.set(card, { y: 20, autoAlpha: 0 });
+                gallery.appendChild(card);
+
+                gsap.to(card, {
+                    y: 0,
+                    autoAlpha: 1,
+                    duration: 0.55,
+                    ease: "power2.out",
+                    clearProps: "transform"
+                });
+            } else {
+                consecutiveMisses++;
+            }
+        });
+
+        await Promise.all(wavePromises);
+    }
+
+    if (sessionId !== activeRenderSession) return;
+
+    if (!skeletonsCleared) {
         clearInitialSkeletons(gallery);
     }
 
-    const newCards = [];
-    verifiedItems.forEach((item) => {
-        const globalIndex = loadedGalleryItems.length;
-        loadedGalleryItems.push(item);
-
-        const colIdx = getShortestColumnIndex();
-        const card = createGalleryCardElement(item, globalIndex);
-        gsap.set(card, { y: 28, autoAlpha: 0, scale: 0.985 });
-
-        masonryColumns[colIdx].appendChild(card);
-        masonryHeights[colIdx] += (item.aspect || 1.25) + 0.24;
-        newCards.push(card);
-    });
+    if (scanCursor >= currentSourceList.length || consecutiveMisses >= 4) {
+        isArchiveExhausted = true;
+    }
 
     if (loadedGalleryItems.length === 0) {
-        gallery.innerHTML = `<p style="text-align:center; width:100%; padding: 60px 0; color: #555;">${i18nDict[currentLang].empty}</p>`;
-    } else if (newCards.length > 0) {
-        // 絲滑錯落浮現（既有上方照片完全不動）
-        gsap.to(newCards, {
-            y: 0,
-            autoAlpha: 1,
-            scale: 1,
-            duration: 0.72,
-            stagger: 0.055,
-            ease: "power3.out",
-            clearProps: "transform"
-        });
+        gallery.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; padding: 60px 0; color: #555;">${i18nDict[currentLang].empty}</p>`;
     }
 
     currentPhotoList = loadedGalleryItems;
@@ -948,12 +1015,17 @@ function renderPhotos(photoArray, isFeatured = false) {
     isLoadingBatch = false;
     isArchiveExhausted = false;
 
-    if (isFeatured) { gallery.classList.add('featured-mode'); }
-    else { gallery.classList.remove('featured-mode'); }
+    gallery.innerHTML = '';
+    gallery.classList.remove('featured-mode', 'editorial-layout', 'contact-layout');
+
+    if (isFeatured) {
+        gallery.classList.add('featured-mode');
+    } else {
+        gallery.classList.add(currentGalleryLayout === 'contact' ? 'contact-layout' : 'editorial-layout');
+    }
 
     if (footerControls) footerControls.innerHTML = '';
-    setupMasonryColumns(gallery);
-    showInitialSkeletons();
+    showInitialSkeletons(gallery, 3);
 
     window.scrollTo(0, 0);
     lenis.scrollTo(0, { immediate: true });
@@ -961,21 +1033,6 @@ function renderPhotos(photoArray, isFeatured = false) {
 
     loadMoreBatch(sessionId, isFeatured, true);
 }
-
-// 視窗跨斷點縮放時重新分配既有已載入照片（不重抓網路）
-window.addEventListener('resize', () => {
-    const needed = getTargetColumnCount();
-    const gallery = document.getElementById('gallery');
-    if (!gallery || needed === currentColCount || loadedGalleryItems.length === 0) return;
-
-    setupMasonryColumns(gallery);
-    loadedGalleryItems.forEach((item, idx) => {
-        const colIdx = getShortestColumnIndex();
-        const card = createGalleryCardElement(item, idx);
-        masonryColumns[colIdx].appendChild(card);
-        masonryHeights[colIdx] += (item.aspect || 1.25) + 0.24;
-    });
-});
 
 // ==========================================
 // 策展燈箱（含手機左右滑動手勢切換）
@@ -1044,7 +1101,6 @@ document.addEventListener('keydown', (e) => {
     else if (e.key === 'Escape') { closeLightbox(); } 
 });
 
-// 手機燈箱左右滑動手勢切換照片
 let lbTouchStartX = 0;
 const lightboxEl = document.getElementById('lightbox');
 if (lightboxEl) {
@@ -1088,7 +1144,7 @@ function switchView(target) {
     const activeNavBtn = document.querySelector(`header nav [data-target="${target}"]`);
     if (activeNavBtn) activeNavBtn.classList.add('active');
 
-    updateArchiveHeaderLabel();
+    updateSeriesIntroAndHeader();
 
     if (target === 'moment') {
         document.body.classList.remove('category-view');
@@ -1110,7 +1166,6 @@ function switchView(target) {
         document.body.classList.add('category-view');
         if (momentStage) momentStage.classList.add('hide');
         if (cover) cover.classList.add('hide');
-        if (frontpage) frontpage.classList.remove('hide');
         if (frontpage) frontpage.classList.add('hide');
         lenis.start();
         renderPhotos(photoDatabase[target].photos, false);
@@ -1156,10 +1211,10 @@ document.getElementById('logo-btn').addEventListener('click', (e) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     renderPhotos(featuredPhotos, true);
-    updateArchiveHeaderLabel();
+    updateSeriesIntroAndHeader();
     updateHeaderAppearance();
 
-    gsap.fromTo(".cover-main-logo", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 1.25 });
+    gsap.fromTo(".cover-main-logo", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.4 });
 
     gsap.utils.toArray('.editorial-hero').forEach(section => {
         const img = section.querySelector('.hero-left-image');
@@ -1223,8 +1278,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// 第 3 幕宣言逐字浮現動畫（支援中英自然斷行與切換不隱形）
+// 第 3 幕宣言逐字浮現動畫
 document.addEventListener('DOMContentLoaded', () => {
+    const aboutSection = document.getElementById('about');
     const aboutTrigger = document.querySelector('#about .about-text');
     const aboutTexts = document.querySelectorAll('#about .main-text');
     if (!aboutTrigger || !aboutTexts.length) return;
@@ -1269,15 +1325,16 @@ document.addEventListener('DOMContentLoaded', () => {
         
         gsap.to(p.querySelectorAll('.ink-char'), {
             scrollTrigger: {
-                trigger: aboutTrigger, 
-                start: "top 88%", 
-                end: "bottom 72%", 
-                scrub: 0.5, 
+                trigger: aboutTrigger,
+                start: "top 92%",
+                once: true,
+                onEnter: () => { if (aboutSection) aboutSection.dataset.revealed = '1'; }
             },
             opacity: 1,
             y: 0,
-            stagger: 0.025, 
-            ease: "none" 
+            duration: 0.65,
+            stagger: 0.012,
+            ease: "power2.out"
         });
     });
 });

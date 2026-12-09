@@ -21,12 +21,12 @@
         href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="./styles.css?v=32">
+    <link rel="stylesheet" href="./styles.css?v=34">
 </head>
 
 <body>
 
-    <!-- 1.2 秒底片過片進場幕 -->
+    <!-- 1.2 秒底片過片進場幕（同次瀏覽只播一次，重整秒開） -->
     <div id="film-preloader" aria-hidden="true">
         <div class="preloader-inner">
             <img src="./favicon.png" alt="TAIHAI" class="preloader-icon">
@@ -88,7 +88,7 @@
     <!-- 滿版暮色大海與跨海大橋封面 -->
     <section id="cover-hero">
         <div class="cover-bg">
-            <img id="hero-bridge-img" src="./hero-bridge.jpg" alt="Sunset over the bridge and sea">
+            <img id="hero-bridge-img" src="./hero-bridge.jpg" alt="Sunset over the bridge and sea" fetchpriority="high">
             <canvas id="ocean-canvas" aria-hidden="true"></canvas>
             <div class="cover-overlay"></div>
         </div>
@@ -106,10 +106,10 @@
         </div>
     </section>
 
-    <!-- MOMENT：純黑極簡 3D 無限流動畫廊（可拖曳旋轉推進、無框圓角懸浮） -->
+    <!-- MOMENT：純黑極簡 3D 無限流動畫廊 -->
     <section id="moment-stage" class="hide" tabindex="0">
 
-        <!-- ================= 龍捲風文字：純黑流動畫面正中央標語（只改標籤內文字即可） ================= -->
+        <!-- ================= 文稿自訂區：純黑流動畫面正中央標語 ================= -->
         <div class="tornado-center-text" aria-hidden="true">
             <div class="stream-headline" data-lang="en">
                 <span class="stream-line-top">THE MOMENT</span>
@@ -145,28 +145,23 @@
     <!-- 首頁雙圖策展敘事區（切換語言時僅顯示單一語系） -->
     <section id="frontpage">
 
-        <!-- ================= 第 1 幕：人物與凝視（只改對應語言標籤內文字即可，此註解不會出現在網頁上） ================= -->
+        <!-- ================= 文稿自訂區 · 第 1 幕：人物與凝視 ================= -->
         <div class="editorial-hero">
             <div class="hero-left-image">
-                <img src="./images/people/people (3).jpg" alt="Intimacy in Slow Focus">
-                <!-- 第 1 幕：圖片下方小字 -->
+                <img src="./images/people/people (3).jpg" alt="Intimacy in Slow Focus" loading="lazy">
                 <span class="plate-caption" data-lang="en">FIG. 01 — UNHURRIED GAZE, 35MM</span>
                 <span class="plate-caption" data-lang="zh">圖錄 01 — 不被催促的凝視，35MM</span>
             </div>
             <div class="hero-right-text">
-                <!-- 第 1 幕：章節編號 -->
                 <span class="editorial-index" data-lang="en">01 / NATURE &amp; GAZE</span>
                 <span class="editorial-index" data-lang="zh">01 / 自然與凝視</span>
 
-                <!-- 第 1 幕：主標題 -->
                 <h2 class="gsap-hero-title" data-lang="en">Intimacy in<br><i>Slow Focus</i></h2>
                 <h2 class="gsap-hero-title title-zh" data-lang="zh">慢焦距裡的<br><i>靜謐溫度</i></h2>
 
-                <!-- 第 1 幕：內文 -->
                 <p class="gsap-hero-prose" data-lang="en">Autofocus captures a face. Manual focus waits for a presence. No burst mode, no apologies—just an unhurried gaze between observer and subject.</p>
                 <p class="gsap-hero-prose prose-zh" data-lang="zh">自動對焦捕捉的是一張臉；手動對焦捕捉的是一個溫度<br>不追求極致的速度，只有觀察者與被攝者之間不被催促的凝視</p>
 
-                <!-- 第 1 幕：底部小標 -->
                 <p class="gsap-hero-subtitle" data-lang="en">MANUAL LENS · HUMAN PRESENCE · EST. 2025</p>
                 <p class="gsap-hero-subtitle" data-lang="zh">手動鏡頭 · 人的溫度 · EST. 2025</p>
             </div>
@@ -174,28 +169,23 @@
 
         <hr class="editorial-hairline">
 
-        <!-- ================= 第 2 幕：海與人造界線（只改對應語言標籤內文字即可，此註解不會出現在網頁上） ================= -->
+        <!-- ================= 文稿自訂區 · 第 2 幕：海與人造界線 ================= -->
         <div class="editorial-hero reverse">
             <div class="hero-left-image">
-                <img src="./images/place/place (2).JPG" alt="Where Steel Meets Tide">
-                <!-- 第 2 幕：圖片下方小字 -->
+                <img src="./images/place/place (2).JPG" alt="Where Steel Meets Tide" loading="lazy">
                 <span class="plate-caption" data-lang="en">FIG. 02 — COASTAL THRESHOLD, DUSK</span>
                 <span class="plate-caption" data-lang="zh">圖錄 02 — 暮色海岸邊界</span>
             </div>
             <div class="hero-right-text">
-                <!-- 第 2 幕：章節編號 -->
                 <span class="editorial-index" data-lang="en">02 / ARTIFICIAL &amp; ORGANIC</span>
                 <span class="editorial-index" data-lang="zh">02 / 人造與自然</span>
 
-                <!-- 第 2 幕：主標題 -->
                 <h2 class="gsap-hero-title" data-lang="en">Where Steel<br><i>Meets Tide</i></h2>
                 <h2 class="gsap-hero-title title-zh" data-lang="zh">鋼鐵與潮汐<br><i>交會之處</i></h2>
 
-                <!-- 第 2 幕：內文 -->
                 <p class="gsap-hero-prose" data-lang="en">Where human geometry dissolves into open water. Documenting the fragile threshold between concrete, fading dusk, and the shifting sea.</p>
                 <p class="gsap-hero-prose prose-zh" data-lang="zh">當人造的幾何線條消融於開闊海面<br>記錄混凝土、暮色與潮汐之間那道脆弱的邊界</p>
 
-                <!-- 第 2 幕：底部小標 -->
                 <p class="gsap-hero-subtitle" data-lang="en">TAIHAI ARCHIVE · LIGHT &amp; WATER</p>
                 <p class="gsap-hero-subtitle" data-lang="zh">太海影像檔案館 · 光與海</p>
             </div>
@@ -203,39 +193,55 @@
 
     </section>
 
-    <!-- 拍立得圖錄瀑布流主畫廊（升級為防跳位多欄結構 + 絲滑預載） -->
+    <!-- ISO100 風格策展畫廊（支援 Editorial 雜誌節奏 & Contact Sheet 底片印樣切換） -->
     <main id="gallery-main">
-        <div class="archive-header">
-            <span id="archive-section-label">
-                <span data-lang="en">SELECTED PLATES</span>
-                <span data-lang="zh">精選影像圖錄</span>
-            </span>
-            <span>TAIHAI · SEAN HUANG</span>
+        <!-- ================= 文稿自訂區 · 分類系列策展導言（People / Things / Place 顯示） ================= -->
+        <div id="series-intro" class="series-intro hide">
+            <span id="series-eyebrow" class="series-eyebrow">SERIES 01 · ARCHIVE</span>
+            <h1 id="series-title" class="series-title">People</h1>
+            <p id="series-desc" class="series-desc">A quiet study of presence, gesture, and the distance between lens and subject.</p>
         </div>
+
+        <div class="archive-header">
+            <span id="archive-section-label">SELECTED PLATES</span>
+
+            <div class="archive-header-right">
+                <!-- 閱讀模式切換（People / Things / Place 分頁自動顯示） -->
+                <div id="layout-mode-switcher" class="layout-mode-switcher hide" role="group" aria-label="Gallery view mode">
+                    <button type="button" class="layout-mode-btn active" data-layout="editorial">
+                        <span data-lang="en">EDITORIAL</span>
+                        <span data-lang="zh">策展排版</span>
+                    </button>
+                    <span class="lang-sep">/</span>
+                    <button type="button" class="layout-mode-btn" data-layout="contact">
+                        <span data-lang="en">CONTACT SHEET</span>
+                        <span data-lang="zh">底片印樣</span>
+                    </button>
+                </div>
+                <span class="archive-brand-stamp">TAIHAI · SEAN HUANG</span>
+            </div>
+        </div>
+
         <div id="gallery" class="gallery-grid featured-mode"></div>
         <div id="gallery-footer-controls"></div>
     </main>
 
-    <!-- ================= 第 3 幕：品牌核心宣言（Info / Manifesto，只改對應語言標籤內文字即可） ================= -->
+    <!-- ================= 文稿自訂區 · 第 3 幕：品牌核心宣言（Info / Manifesto） ================= -->
     <section id="about" class="about-dark">
         <div class="about-container">
             <div class="about-image">
-                <img src="./images/people/people (4).jpg" alt="Sean Huang">
+                <img src="./images/people/people (4).jpg" alt="Sean Huang" loading="lazy">
             </div>
             <div class="about-text">
-                <!-- 第 3 幕：頂部小標 -->
                 <span class="about-eyebrow" data-lang="en">MANIFESTO · TAIHAI ARCHIVE</span>
                 <span class="about-eyebrow" data-lang="zh">宣言 · 太海影像檔案館</span>
 
-                <!-- 第 3 幕：主標題 -->
                 <h2 data-lang="en">You Already Know <i>the Difference.</i></h2>
                 <h2 data-lang="zh">你早就知道<i>這兩者的差別。</i></h2>
 
-                <!-- 第 3 幕：副標題 -->
                 <p class="subtitle" data-lang="en">BETWEEN A FRAME THAT MERELY RECORDS, AND ONE THAT STAYS</p>
                 <p class="subtitle" data-lang="zh">一張只是拍下來的照片，和一張能留下來的影像</p>
 
-                <!-- 第 3 幕：宣言段落 -->
                 <p class="main-text" data-lang="en">Algorithms can now generate a million flawless images in a second—sharp, instant, effortless. Yet what stops someone mid-scroll isn't speed, it's weight: the slight resistance of a manual focus ring, and light settling slowly between the sun and the sea. The average is already covered.</p>
                 <p class="main-text" data-lang="zh">演算法每秒都能生成無數張無懈可擊的畫面，但真正能讓人停下滑動手指的，從來不是速度，而是重量——是手動對焦環在指尖傳來的微弱阻力，是光線在太陽與海之間緩慢落定的瞬間。平庸的標準答案已經不缺了，太海留給那些依然懂得凝視的人。</p>
 
@@ -308,7 +314,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="./script.js?v=32"></script>
+    <script src="./script.js?v=34"></script>
 </body>
 
 </html>
