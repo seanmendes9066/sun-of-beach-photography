@@ -1,601 +1,855 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-site-lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TAIHAI Studio CMS · 影像檔案館後台</title>
-    <link rel="icon" type="image/png" href="../favicon.png?v=46">
+    <title>TAIHAI Studio · 前台鏡像策展後台</title>
+    <link rel="icon" type="image/png" href="../favicon.png?v=47">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=47">
     <style>
-        :root {
-            --bg: #0b0c0e;
-            --panel: #14161b;
-            --panel-2: #1b1e25;
-            --border: rgba(245, 240, 225, 0.12);
-            --text: #f5f0e1;
-            --muted: rgba(245, 240, 225, 0.62);
-            --gold: #d4af63;
-            --gold-hover: #e3c17a;
-            --gold-dim: rgba(212, 175, 99, 0.16);
-            --danger: #e06c6c;
-            --ok: #5ec285;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-            line-height: 1.6;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
         /* ==========================================
-           全屏黑金工作室登入門（未驗證前完全遮蔽工作區）
+           1. 全屏黑金工作室登入門（未驗證前完全遮蔽工作台）
            ========================================== */
         #login-gate {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background:
-                radial-gradient(ellipse 70% 55% at 50% 35%, rgba(212, 175, 99, 0.09) 0%, rgba(11, 12, 14, 0.96) 65%, #08090b 100%);
+            background: radial-gradient(ellipse 72% 58% at 50% 35%, rgba(212, 175, 99, 0.1) 0%, rgba(11, 12, 14, 0.97) 65%, #07080a 100%);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 24px;
-            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            color: #f5f0e1;
         }
         #login-gate.unlocked {
             opacity: 0;
-            transform: translateY(-14px);
+            transform: translateY(-12px);
             pointer-events: none;
         }
         .gate-card {
             width: 100%;
             max-width: 420px;
-            background: rgba(20, 22, 27, 0.92);
-            border: 1px solid rgba(212, 175, 99, 0.24);
+            background: rgba(19, 21, 26, 0.94);
+            border: 1px solid rgba(212, 175, 99, 0.28);
             border-radius: 18px;
-            padding: 36px 30px 30px 30px;
-            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.03);
+            padding: 34px 28px 28px 28px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
             text-align: center;
         }
         .gate-emblem {
             width: 72px;
             height: 72px;
             border-radius: 16px;
-            margin: 0 auto 16px auto;
+            margin: 0 auto 14px auto;
             display: block;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 99, 0.28);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 99, 0.32);
         }
         .gate-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.45rem;
+            font-size: 1.42rem;
             font-weight: 500;
             letter-spacing: 0.22em;
-            color: var(--text);
+            color: #f5f0e1;
             margin-bottom: 4px;
         }
         .gate-sub {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.22em;
-            color: var(--gold);
+            color: #d4af63;
             text-transform: uppercase;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
         .gate-form {
             text-align: left;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 13px;
         }
         .gate-field label {
             display: block;
-            font-size: 0.75rem;
-            color: var(--muted);
+            font-size: 0.74rem;
+            color: rgba(245, 240, 225, 0.66);
             margin-bottom: 6px;
-            letter-spacing: 0.05em;
         }
         .gate-input {
             width: 100%;
             background: #0b0c0e;
-            color: var(--text);
+            color: #f5f0e1;
             border: 1px solid rgba(245, 240, 225, 0.16);
             border-radius: 10px;
-            padding: 11px 14px;
+            padding: 10px 13px;
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             outline: none;
-            transition: border-color 0.2s ease;
         }
-        .gate-input:focus { border-color: var(--gold); }
+        .gate-input:focus { border-color: #d4af63; }
         .gate-check {
             display: flex;
             align-items: center;
-            gap: 9px;
-            font-size: 0.8rem;
-            color: var(--muted);
+            gap: 8px;
+            font-size: 0.78rem;
+            color: rgba(245, 240, 225, 0.68);
             cursor: pointer;
             user-select: none;
-            margin-top: 2px;
         }
-        .gate-check input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: var(--gold);
-            cursor: pointer;
-        }
+        .gate-check input { width: 15px; height: 15px; accent-color: #d4af63; cursor: pointer; }
         .gate-submit {
             width: 100%;
-            background: var(--gold);
+            background: #d4af63;
             color: #111215;
             border: none;
             border-radius: 10px;
-            padding: 12px 16px;
+            padding: 11px 16px;
             font-family: inherit;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             cursor: pointer;
-            margin-top: 4px;
-            transition: background-color 0.2s ease, transform 0.15s ease;
+            margin-top: 2px;
         }
-        .gate-submit:hover:not(:disabled) { background: var(--gold-hover); }
-        .gate-submit:active:not(:disabled) { transform: scale(0.99); }
+        .gate-submit:hover:not(:disabled) { background: #e3c17a; }
         .gate-submit:disabled { opacity: 0.55; cursor: wait; }
         .gate-links {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 14px;
-            padding-top: 12px;
+            margin-top: 12px;
+            padding-top: 10px;
             border-top: 1px solid rgba(245, 240, 225, 0.08);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
         }
         .gate-link-btn {
             background: none;
             border: none;
-            color: var(--muted);
+            color: rgba(245, 240, 225, 0.62);
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             text-decoration: underline;
             text-underline-offset: 3px;
         }
-        .gate-link-btn:hover { color: var(--gold); }
+        .gate-link-btn:hover { color: #d4af63; }
         .gate-advanced {
             display: none;
-            background: rgba(11, 12, 14, 0.65);
-            border: 1px solid var(--border);
+            background: rgba(10, 11, 14, 0.7);
+            border: 1px solid rgba(245, 240, 225, 0.12);
             border-radius: 10px;
-            padding: 12px;
-            gap: 10px;
+            padding: 11px;
+            gap: 9px;
             flex-direction: column;
         }
         .gate-advanced.open { display: flex; }
-        .gate-msg {
-            margin-top: 12px;
-            font-size: 0.78rem;
-            min-height: 20px;
-            color: var(--gold);
+        .gate-advanced input {
+            width: 100%;
+            background: #0b0c0e;
+            color: #f5f0e1;
+            border: 1px solid rgba(245, 240, 225, 0.16);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.82rem;
+            outline: none;
         }
-        .gate-msg.error { color: var(--danger); }
+        .gate-msg {
+            margin-top: 10px;
+            font-size: 0.76rem;
+            min-height: 18px;
+            color: #d4af63;
+            word-break: break-word;
+        }
+        .gate-msg.error { color: #e06c6c; }
         .auto-loading-box {
             display: none;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
-            padding: 14px 0 6px 0;
+            gap: 12px;
+            padding: 12px 0;
         }
         .spinner {
-            width: 28px;
-            height: 28px;
-            border: 2px solid rgba(212, 175, 99, 0.22);
-            border-top-color: var(--gold);
+            width: 26px;
+            height: 26px;
+            border: 2px solid rgba(212, 175, 99, 0.25);
+            border-top-color: #d4af63;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* ==========================================
-           清爽工作室主畫面（未解鎖前完全隱藏）
+           2. WYSIWYG 前台鏡像模式（與前台 100% 視覺一致）
            ========================================== */
-        #studio-app { display: none; }
-        #studio-app.ready { display: block; }
+        #studio-mirror { display: none; }
+        #studio-mirror.ready { display: block; }
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(11, 12, 14, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
-            padding: 13px 24px;
+        /* 讓前台雙幕與敘事元素在後台鏡像模式直接可見 */
+        #studio-mirror .hero-left-image,
+        #studio-mirror .gsap-hero-title,
+        #studio-mirror .gsap-hero-prose,
+        #studio-mirror .gsap-hero-subtitle {
+            opacity: 1 !important;
+        }
+
+        /* 雙擊原地編輯：平時零干擾、無框線；僅雙擊啟用時浮現金框 */
+        [data-edit-path] {
+            border-radius: 4px;
+            transition: outline-color 0.2s ease, background-color 0.2s ease;
+            outline: 1.5px solid transparent;
+            outline-offset: 6px;
+        }
+        [data-edit-path]:hover:not(.is-editing) {
+            cursor: pointer;
+            background-color: rgba(212, 175, 99, 0.06);
+        }
+        [data-edit-path].is-editing {
+            cursor: text;
+            outline: 1.5px dashed #d4af63;
+            background-color: rgba(212, 175, 99, 0.14);
+        }
+        #about [data-edit-path].is-editing,
+        #series-hero [data-edit-path].is-editing,
+        #mirror-moment-banner [data-edit-path].is-editing {
+            background-color: rgba(212, 175, 99, 0.2);
+        }
+
+        /* 底部極簡黑金浮動策展工具列（Dock） */
+        .studio-dock {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2500;
+            background: rgba(14, 15, 18, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: #f5f0e1;
+            border: 1px solid rgba(212, 175, 99, 0.36);
+            border-radius: 999px;
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
+            max-width: 95vw;
+            overflow-x: auto;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+        }
+        .dock-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(245, 240, 225, 0.16);
+            flex-shrink: 0;
+        }
+        .dock-btn {
+            background: transparent;
+            color: rgba(245, 240, 225, 0.86);
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+        .dock-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
+        .dock-btn.active { border-color: rgba(212, 175, 99, 0.55); color: #d4af63; }
+        .dock-btn.gold {
+            background: #d4af63;
+            color: #111215;
+            border-color: #d4af63;
+        }
+        .dock-btn.gold:hover:not(:disabled) { background: #e3c17a; }
+        .dock-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .dock-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.68rem;
+            color: rgba(245, 240, 225, 0.76);
+            padding: 0 6px;
+            white-space: nowrap;
+        }
+        .dock-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #5ec285;
+            flex-shrink: 0;
+        }
+        .dock-dot.dirty { background: #d4af63; box-shadow: 0 0 8px rgba(212, 175, 99, 0.85); }
+
+        /* 封面／圖片懸浮操作按鈕（平時輕量，懸停清晰） */
+        .frame-edit-overlay {
+            position: absolute;
+            top: 86px;
+            right: 4%;
+            z-index: 30;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .frame-edit-overlay.inline-img {
+            top: 12px;
+            right: 12px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .hero-left-image:hover .frame-edit-overlay.inline-img,
+        .about-image:hover .frame-edit-overlay.inline-img,
+        .hero-left-image:focus-within .frame-edit-overlay.inline-img,
+        .about-image:focus-within .frame-edit-overlay.inline-img {
+            opacity: 1;
+        }
+        @media (hover: none) {
+            .frame-edit-overlay.inline-img { opacity: 1; }
+        }
+        .frame-chip-btn {
+            background: rgba(14, 15, 18, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #f5f0e1;
+            border: 1px solid rgba(212, 175, 99, 0.52);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .frame-chip-btn:hover { background: #d4af63; color: #111215; border-color: #d4af63; }
+
+        /* Moment 深海暮色暗房編輯標頭 */
+        #mirror-moment-banner {
+            display: none;
+            padding: 120px 4% 48px 4%;
+            text-align: center;
+            background:
+                radial-gradient(ellipse 78% 62% at 50% 42%, rgba(28, 42, 58, 0.46) 0%, rgba(11, 15, 22, 0.92) 60%, #07080c 100%),
+                #07080c;
+            color: #f5f0e1;
+        }
+        #mirror-moment-banner.show { display: block; }
+        .moment-edit-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.28em;
+            color: #d4af63;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        /* 畫廊頂部策展操作列 */
+        .mirror-gallery-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+        }
+        .mirror-gallery-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: #3a3630;
+        }
+        .mirror-gallery-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             flex-wrap: wrap;
         }
-        .brand {
+        .light-action-btn {
+            background: #14161b;
+            color: #f5f0e1;
+            border: 1px solid rgba(17, 17, 17, 0.2);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .light-action-btn:hover { background: #2c2a26; }
+        .light-action-btn.gold {
+            background: #d4af63;
+            color: #111215;
+            border-color: #d4af63;
+        }
+        .light-action-btn.gold:hover { background: #e3c17a; }
+
+        /* 舊資料夾提醒橫幅 */
+        .legacy-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: rgba(212, 175, 99, 0.14);
+            border: 1px solid rgba(212, 175, 99, 0.45);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+            color: #26231e;
+        }
+        .legacy-banner.show { display: flex; }
+
+        /* 瀑布流首格：+ 上傳或從相簿挑片 */
+        .upload-slot-card {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border: 1.5px dashed rgba(17, 17, 17, 0.34);
+            background: rgba(255, 255, 255, 0.36);
             display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #26231e;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            transition: all 0.22s ease;
+            text-align: center;
+            padding: 16px;
+        }
+        .upload-slot-card:hover {
+            border-color: #111111;
+            background: rgba(212, 175, 99, 0.18);
+        }
+        .upload-slot-sub {
+            font-size: 0.66rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: #6b645a;
+        }
+
+        /* 鏡像瀑布流卡片：保持無框質感，懸停才顯示操作鈕 */
+        .mirror-photo-card {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: #e8e0cc;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: opacity 0.15s ease, outline-color 0.15s ease;
+        }
+        .mirror-photo-card:active { cursor: grabbing; }
+        .mirror-photo-card.dragging { opacity: 0.38; outline: 2px solid #d4af63; }
+        .mirror-photo-card.drag-over { outline: 2.5px dashed #111111; outline-offset: -2px; }
+        .mirror-photo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+            -webkit-user-drag: none;
+        }
+        .mirror-photo-card:hover img { transform: scale(1.02); }
+        .mirror-card-tools {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 6;
+        }
+        .mirror-photo-card:hover .mirror-card-tools { opacity: 1; }
+        @media (hover: none) {
+            .mirror-card-tools { opacity: 1; }
+        }
+        .mirror-mini-btn {
+            background: rgba(14, 15, 18, 0.86);
+            color: #f5f0e1;
+            border: 1px solid rgba(245, 240, 225, 0.24);
+            border-radius: 6px;
+            padding: 4px 7px;
+            font-size: 0.66rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .mirror-mini-btn:hover { border-color: #d4af63; color: #d4af63; }
+        .mirror-mini-btn.del:hover { border-color: #e06c6c; color: #e06c6c; }
+        .mirror-card-index {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(14, 15, 18, 0.74);
+            color: #f5f0e1;
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            padding: 2px 7px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        .mirror-exif-dot {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(14, 15, 18, 0.74);
+            color: #d4af63;
+            font-size: 0.58rem;
+            letter-spacing: 0.08em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        /* 導覽列在後台保持簡潔操作，平板與手機也顯示導覽 */
+        @media (max-width: 1024px) {
+            #mirror-header .desktop-nav {
+                display: flex !important;
+                gap: 10px;
+                overflow-x: auto;
+                max-width: 56vw;
+            }
+            #mirror-header .filter-btn { font-size: 0.66rem; letter-spacing: 0.1em; }
+        }
+
+        /* ==========================================
+           3. IG 風格 GitHub 雲端相簿選片器（Album Picker Modal）
+           ========================================== */
+        #album-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 4100;
+            background: rgba(8, 9, 11, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            color: #f5f0e1;
+        }
+        #album-modal.open { display: flex; }
+        .album-panel {
+            width: 100%;
+            max-width: 980px;
+            height: min(86vh, 780px);
+            background: #14161b;
+            border: 1px solid rgba(212, 175, 99, 0.34);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+        }
+        .album-header {
+            padding: 16px 22px;
+            border-bottom: 1px solid rgba(245, 240, 225, 0.1);
+            display: flex;
+            justify-content: space-between;
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
         }
-        .brand img {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        .album-header h3 {
+            font-size: 0.95rem;
+            color: #d4af63;
+            letter-spacing: 0.08em;
         }
-        .brand h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            letter-spacing: 0.18em;
-            font-weight: 500;
-        }
-        .conn-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.72rem;
-            color: var(--muted);
-            background: var(--panel);
-            border: 1px solid var(--border);
-            padding: 5px 12px;
-            border-radius: 999px;
-            letter-spacing: 0.04em;
-        }
-        .conn-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--ok);
-            box-shadow: 0 0 8px rgba(94, 194, 133, 0.7);
-        }
-        .conn-dot.dirty {
-            background: var(--gold);
-            box-shadow: 0 0 8px rgba(212, 175, 99, 0.8);
-        }
-        .header-actions {
+        .album-tabs {
+            padding: 12px 22px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            background: var(--panel-2);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 8px 15px;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .btn:hover:not(:disabled) { border-color: var(--gold); color: #fff; }
-        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-        .btn-gold {
-            background: var(--gold);
-            color: #111215;
-            border-color: var(--gold);
-        }
-        .btn-gold:hover:not(:disabled) { background: var(--gold-hover); color: #111215; }
-        .btn-ghost {
-            background: transparent;
-            color: var(--muted);
-        }
-        .btn-ghost:hover { color: var(--danger); border-color: rgba(224, 108, 108, 0.45); }
-        .btn-sm {
-            padding: 5px 10px;
-            font-size: 0.72rem;
-            border-radius: 6px;
-        }
-
-        .container {
-            max-width: 1260px;
-            margin: 0 auto;
-            padding: 26px 20px 88px 20px;
-        }
-        .section-card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 22px;
-        }
-        label {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--muted);
-            margin-bottom: 6px;
-            letter-spacing: 0.06em;
-        }
-        input[type="text"], input[type="password"], input[type="number"], textarea, select {
-            width: 100%;
-            background: var(--bg);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 9px 12px;
-            font-family: inherit;
-            font-size: 0.86rem;
-            outline: none;
-        }
-        input:focus, textarea:focus, select:focus { border-color: var(--gold); }
-        textarea { min-height: 76px; resize: vertical; }
-
-        .tabs {
-            display: flex;
             gap: 8px;
-            margin-bottom: 22px;
-            flex-wrap: wrap;
+            overflow-x: auto;
+            border-bottom: 1px solid rgba(245, 240, 225, 0.08);
+            background: rgba(11, 12, 14, 0.45);
         }
-        .tab-btn {
-            background: var(--panel);
-            color: var(--muted);
-            border: 1px solid var(--border);
-            padding: 10px 18px;
+        .album-tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(245, 240, 225, 0.72);
+            border: 1px solid rgba(245, 240, 225, 0.12);
             border-radius: 999px;
-            font-family: inherit;
-            font-size: 0.84rem;
+            padding: 6px 14px;
+            font-size: 0.74rem;
             font-weight: 600;
             cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+        }
+        .album-tab-btn:hover { color: #fff; border-color: rgba(212, 175, 99, 0.45); }
+        .album-tab-btn.active {
+            background: #d4af63;
+            color: #111215;
+            border-color: #d4af63;
+        }
+        .album-grid-wrap {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 22px;
+        }
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 10px;
+        }
+        .album-upload-tile {
+            aspect-ratio: 1 / 1;
+            border: 1.5px dashed rgba(212, 175, 99, 0.55);
+            border-radius: 10px;
+            background: rgba(212, 175, 99, 0.08);
+            color: #d4af63;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 10px;
             transition: all 0.2s ease;
         }
-        .tab-btn:hover { color: var(--text); border-color: rgba(212, 175, 99, 0.4); }
-        .tab-btn.active {
-            background: var(--gold);
+        .album-upload-tile:hover {
+            background: rgba(212, 175, 99, 0.18);
+            border-color: #e3c17a;
+        }
+        .album-tile {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #0b0c0e;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .album-tile:hover { transform: translateY(-2px); border-color: rgba(212, 175, 99, 0.55); }
+        .album-tile.selected {
+            border-color: #d4af63;
+            box-shadow: 0 0 0 2px rgba(212, 175, 99, 0.32);
+        }
+        .album-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+        .album-tile-check {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            min-width: 24px;
+            height: 24px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: rgba(14, 15, 18, 0.72);
+            border: 1.5px solid rgba(245, 240, 225, 0.5);
             color: #111215;
-            border-color: var(--gold);
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .tab-pane { display: none; }
-        .tab-pane.active { display: block; }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
+        .album-tile.selected .album-tile-check {
+            background: #d4af63;
+            border-color: #d4af63;
         }
-        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        .album-tile-name {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 16px 7px 5px 7px;
+            background: linear-gradient(180deg, transparent 0%, rgba(7, 8, 10, 0.88) 100%);
+            font-size: 0.62rem;
+            color: rgba(245, 240, 225, 0.85);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            pointer-events: none;
+        }
+        .album-footer {
+            padding: 14px 22px;
+            border-top: 1px solid rgba(245, 240, 225, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #111318;
+        }
+        .album-footer-info {
+            font-size: 0.76rem;
+            color: rgba(245, 240, 225, 0.72);
+        }
 
         /* ==========================================
-           可拖曳封面焦點預覽框（支援 Pointer Dragging + 九宮格 + 比例切換）
+           4. 固定中心視景窗 ＋ 拖曳底層照片裁切器
            ========================================== */
-        .focal-toolbar {
-            display: flex;
+        #viewfinder-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 4200;
+            background: rgba(8, 9, 11, 0.92);
+            backdrop-filter: blur(12px);
+            display: none;
             align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            color: #f5f0e1;
+        }
+        #viewfinder-modal.open { display: flex; }
+        .vf-panel {
+            width: 100%;
+            max-width: 760px;
+            background: #14161b;
+            border: 1px solid rgba(212, 175, 99, 0.34);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .vf-header {
+            display: flex;
             justify-content: space-between;
-            gap: 8px;
-            margin-top: 8px;
-            margin-bottom: 6px;
-            max-width: 440px;
+            align-items: center;
+            gap: 12px;
             flex-wrap: wrap;
         }
-        .focal-ratio-group {
-            display: inline-flex;
-            gap: 6px;
+        .vf-header h3 { font-size: 0.94rem; color: #d4af63; letter-spacing: 0.08em; }
+        .vf-stage-wrap {
+            display: flex;
+            justify-content: center;
+            background: #08090c;
+            border-radius: 10px;
+            padding: 12px;
         }
-        .focal-chip {
-            background: var(--panel-2);
-            color: var(--muted);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 3px 10px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .focal-chip.active, .focal-chip:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-        .focal-box {
+        .vf-viewport {
             position: relative;
             width: 100%;
-            max-width: 440px;
-            aspect-ratio: 16 / 10;
-            background: #090a0c;
-            border: 1.5px solid rgba(212, 175, 99, 0.45);
-            border-radius: 10px;
+            aspect-ratio: 16 / 9;
+            max-height: 54vh;
+            background: #07080a;
+            border: 1.5px solid rgba(212, 175, 99, 0.72);
+            border-radius: 8px;
             overflow: hidden;
             cursor: grab;
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
         }
-        .focal-box.ratio-tall {
-            max-width: 220px;
+        .vf-viewport.portrait {
+            width: auto;
+            height: min(52vh, 420px);
             aspect-ratio: 9 / 16;
         }
-        .focal-box.dragging {
-            cursor: grabbing;
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(212, 175, 99, 0.22);
+        .vf-viewport.avatar-box {
+            width: auto;
+            height: min(48vh, 380px);
+            aspect-ratio: 4 / 5;
         }
-        .focal-box img {
+        .vf-viewport:active { cursor: grabbing; }
+        .vf-viewport img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
             pointer-events: none;
-            user-select: none;
             -webkit-user-drag: none;
         }
-        .focal-grid-lines {
+        .vf-reticle {
             position: absolute;
             inset: 0;
             pointer-events: none;
             background-image:
-                linear-gradient(to right, rgba(245, 240, 225, 0.14) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(245, 240, 225, 0.14) 1px, transparent 1px);
+                linear-gradient(to right, rgba(245, 240, 225, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 240, 225, 0.16) 1px, transparent 1px);
             background-size: 33.33% 33.33%;
         }
-        .focal-dot {
+        .vf-center-pin {
             position: absolute;
-            width: 20px;
-            height: 20px;
-            border: 2px solid #fff;
-            background: rgba(212, 175, 99, 0.92);
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid #d4af63;
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.65);
             pointer-events: none;
-            transition: transform 0.08s ease;
         }
-        .focal-box.dragging .focal-dot {
-            transform: translate(-50%, -50%) scale(1.18);
-        }
-        .focal-hint-pill {
+        .vf-safe-zone {
             position: absolute;
-            bottom: 8px;
-            left: 8px;
-            background: rgba(11, 12, 14, 0.78);
-            color: rgba(245, 240, 225, 0.85);
-            font-size: 0.66rem;
-            padding: 3px 8px;
-            border-radius: 6px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 26%;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.48) 100%);
+            border-top: 1px dashed rgba(245, 240, 225, 0.25);
+            display: flex;
+            align-items: flex-end;
+            padding: 8px 12px;
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            color: rgba(245, 240, 225, 0.65);
             pointer-events: none;
         }
-
-        /* ==========================================
-           舊資料夾匯入提示橫幅
-           ========================================== */
-        .legacy-banner {
+        .vf-footer {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            align-items: center;
+            gap: 12px;
             flex-wrap: wrap;
-            background: rgba(212, 175, 99, 0.12);
-            border: 1px solid rgba(212, 175, 99, 0.42);
-            border-radius: 10px;
-            padding: 13px 16px;
-            margin-bottom: 16px;
-            font-size: 0.82rem;
-            color: var(--text);
         }
-        .legacy-banner.synced {
-            background: rgba(94, 194, 133, 0.08);
-            border-color: rgba(94, 194, 133, 0.32);
-        }
+        .vf-hint { font-size: 0.75rem; color: rgba(245, 240, 225, 0.68); }
 
         /* ==========================================
-           照片管理網格（支援拖曳排序 + 防原生圖片拖曳干擾 + 回收站）
+           5. 鏡像燈箱（圖說 ＋ EXIF 攝影師視角即時編修）
            ========================================== */
-        .photo-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
-        }
-        .photo-item {
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-        }
-        .photo-item.dragging {
-            opacity: 0.4;
-            border-color: var(--gold);
-            transform: scale(0.98);
-        }
-        .photo-item.drag-over {
-            border: 2px dashed var(--gold);
-            box-shadow: 0 0 0 3px rgba(212, 175, 99, 0.18);
-        }
-        .photo-thumb-wrap {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            background: #090a0c;
-            cursor: grab;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .photo-thumb-wrap:active { cursor: grabbing; }
-        .photo-thumb-wrap img {
+        .lightbox-editor-bar {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            pointer-events: none;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-        .photo-badge {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: rgba(14, 15, 18, 0.84);
-            color: var(--gold);
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 6px;
-            pointer-events: none;
-        }
-        .photo-actions {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            display: flex;
-            gap: 5px;
-        }
-        .photo-mini-btn {
-            background: rgba(14, 15, 18, 0.86);
-            color: var(--text);
-            border: 1px solid rgba(245, 240, 225, 0.22);
-            border-radius: 6px;
-            padding: 3px 7px;
-            font-size: 0.72rem;
-            cursor: pointer;
-        }
-        .photo-mini-btn:hover { border-color: var(--gold); color: var(--gold); }
-        .photo-mini-btn.del {
-            color: var(--danger);
-            border-color: rgba(224, 108, 108, 0.42);
-        }
-        .photo-mini-btn.del:hover { background: rgba(224, 108, 108, 0.16); border-color: var(--danger); }
-        .photo-path-tag {
-            position: absolute;
-            bottom: 6px;
-            left: 8px;
-            right: 8px;
-            background: rgba(11, 12, 14, 0.74);
-            color: rgba(245, 240, 225, 0.72);
-            font-size: 0.64rem;
-            padding: 2px 7px;
-            border-radius: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            pointer-events: none;
-        }
-        .photo-fields {
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
+            max-width: 960px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
             gap: 8px;
+            margin-top: 10px;
+            z-index: 2015;
         }
-        .photo-fields input { font-size: 0.8rem; padding: 7px 10px; }
+        @media (max-width: 768px) { .lightbox-editor-bar { grid-template-columns: 1fr; } }
+        .lightbox-editor-bar input {
+            background: rgba(20, 22, 27, 0.92);
+            color: #f5f0e1;
+            border: 1px solid rgba(245, 240, 225, 0.24);
+            border-radius: 6px;
+            padding: 8px 11px;
+            font-size: 0.75rem;
+            outline: none;
+        }
+        .lightbox-editor-bar input:focus { border-color: #d4af63; }
 
         /* ==========================================
-           GitHub 回收站抽屜（images/_trash/）
+           6. GitHub 回收站抽屜（images/_trash/）
            ========================================== */
         #trash-drawer {
             position: fixed;
@@ -605,14 +859,15 @@
             height: 100vh;
             z-index: 3500;
             background: #14161b;
-            color: var(--text);
-            border-left: 1px solid rgba(212, 175, 99, 0.34);
+            color: #f5f0e1;
+            border-left: 1px solid rgba(212, 175, 99, 0.32);
             padding: 22px 20px;
             display: flex;
             flex-direction: column;
             gap: 14px;
             box-shadow: -18px 0 50px rgba(0, 0, 0, 0.65);
             transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
         }
         #trash-drawer.open { right: 0; }
         .trash-list {
@@ -626,8 +881,8 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: var(--panel-2);
-            border: 1px solid var(--border);
+            background: #1b1e25;
+            border: 1px solid rgba(245, 240, 225, 0.1);
             border-radius: 10px;
             padding: 8px;
         }
@@ -641,97 +896,92 @@
         }
         .trash-info { flex: 1; min-width: 0; font-size: 0.74rem; }
         .trash-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .trash-cat { color: var(--gold); font-size: 0.68rem; }
+        .trash-cat { color: #d4af63; font-size: 0.68rem; }
 
-        .status-bar {
+        #mirror-toast {
             position: fixed;
-            bottom: 18px;
+            top: 82px;
             right: 20px;
-            z-index: 4000;
-            background: var(--panel-2);
-            border: 1px solid var(--gold);
-            color: var(--text);
-            padding: 10px 18px;
+            z-index: 4600;
+            background: #14161b;
+            color: #f5f0e1;
+            border: 1px solid #d4af63;
             border-radius: 10px;
-            font-size: 0.82rem;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            padding: 10px 16px;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            font-size: 0.8rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
             display: none;
+            max-width: 88vw;
         }
-        .status-bar.show { display: block; }
-        h2.card-title {
-            font-size: 1rem;
-            color: var(--gold);
-            margin-bottom: 14px;
-            letter-spacing: 0.06em;
-        }
-        .hint { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+        #mirror-toast.show { display: block; }
     </style>
 </head>
 <body>
 
     <!-- ==========================================
-         黑金暗房登入門（Login Gate）
+         1. 獨立 /admin/ 黑金工作室登入門
          ========================================== -->
     <div id="login-gate">
         <div class="gate-card">
-            <img src="../favicon.png?v=46" alt="TAIHAI Cyclops" class="gate-emblem">
+            <img src="../favicon.png?v=47" alt="TAIHAI Cyclops" class="gate-emblem">
             <h1 class="gate-title">TAIHAI STUDIO</h1>
-            <p class="gate-sub">Curation &amp; Archive Gate</p>
+            <p class="gate-sub">WYSIWYG Mirror Gate</p>
 
             <div id="auto-loading-box" class="auto-loading-box">
                 <div class="spinner"></div>
-                <p style="font-size:0.84rem; color:var(--text);">正在驗證工作室金鑰並載入檔案館...</p>
+                <p style="font-size:0.82rem; color:#f5f0e1;">正在驗證金鑰並載入鏡像工作台...</p>
             </div>
 
-            <form id="pin-unlock-form" class="gate-form" style="display:none;">
+            <form id="pin-unlock-form" class="gate-form" style="display:none;" autocomplete="off">
                 <div class="gate-field">
-                    <label for="pin-unlock-input">工作室短密碼（解鎖已綁定的金鑰）</label>
-                    <input type="password" id="pin-unlock-input" class="gate-input" placeholder="輸入自訂短密碼..." autocomplete="current-password">
+                    <label for="pin-unlock-input">工作室短密碼</label>
+                    <input type="password" id="pin-unlock-input" name="studio_pin_unlock" class="gate-input" placeholder="輸入自訂短密碼..." autocomplete="off">
                 </div>
                 <label class="gate-check">
                     <input type="checkbox" id="pin-remember-auto" checked>
-                    <span>記住此裝置（下次進入免輸入直接開啟）</span>
+                    <span>記住此裝置（下次免輸入自動進入）</span>
                 </label>
                 <button type="submit" id="pin-unlock-btn" class="gate-submit">解鎖並進入工作台</button>
                 <div class="gate-links">
                     <button type="button" id="switch-to-token-btn" class="gate-link-btn">改用 GitHub Token 登入</button>
-                    <button type="button" id="wipe-vault-btn" class="gate-link-btn" style="color:var(--danger);">清除本機金鑰</button>
+                    <button type="button" id="wipe-vault-btn" class="gate-link-btn" style="color:#e06c6c;">清除本機金鑰</button>
                 </div>
             </form>
 
-            <form id="token-login-form" class="gate-form">
+            <form id="token-login-form" class="gate-form" autocomplete="off">
                 <div class="gate-field">
                     <label for="gate-token">Studio Passkey（GitHub Personal Access Token）</label>
-                    <input type="password" id="gate-token" class="gate-input" placeholder="github_pat_xxxx 或 ghp_xxxx" autocomplete="off">
+                    <input type="password" id="gate-token" name="gh_pat_passkey" class="gate-input" placeholder="github_pat_xxxx 或 ghp_xxxx" autocomplete="new-password">
                 </div>
                 <div class="gate-field">
-                    <label for="gate-pin-setup">設定工作室短密碼（選填，登出後可用短密碼免找 Token 解鎖）</label>
-                    <input type="password" id="gate-pin-setup" class="gate-input" placeholder="例如 4～12 位數字或英數（留空則僅用 Token）" autocomplete="new-password">
+                    <label for="gate-pin-setup">設定工作室短密碼（選填，方便鎖定後快速解鎖）</label>
+                    <input type="password" id="gate-pin-setup" name="studio_pin_setup" class="gate-input" placeholder="例如 4～12 位數字或英數" autocomplete="new-password">
                 </div>
                 <label class="gate-check">
                     <input type="checkbox" id="gate-remember" checked>
                     <span>記住此裝置（常用電腦／手機下次自動進入）</span>
                 </label>
                 <div>
-                    <button type="button" id="toggle-adv-btn" class="gate-link-btn" style="text-decoration:none; color:var(--muted);">⚙ 儲存庫與分支設定 (seanmendes9066 / main)</button>
+                    <button type="button" id="toggle-adv-btn" class="gate-link-btn" style="text-decoration:none; color:rgba(245,240,225,0.6);">⚙ 儲存庫設定 (seanmendes9066 / main)</button>
                 </div>
                 <div id="gate-advanced" class="gate-advanced">
                     <div>
-                        <label>GitHub 帳號 (Owner)</label>
+                        <label>Owner</label>
                         <input type="text" id="gh-owner" value="seanmendes9066">
                     </div>
                     <div>
-                        <label>儲存庫名稱 (Repo)</label>
+                        <label>Repo</label>
                         <input type="text" id="gh-repo" value="sun-of-beach-photography">
                     </div>
                     <div>
-                        <label>分支 (Branch)</label>
+                        <label>Branch</label>
                         <input type="text" id="gh-branch" value="main">
                     </div>
                 </div>
-                <button type="submit" id="token-login-btn" class="gate-submit">進入工作室</button>
+                <button type="submit" id="token-login-btn" class="gate-submit">進入鏡像工作室</button>
                 <div id="back-to-pin-row" class="gate-links" style="display:none; justify-content:center;">
-                    <button type="button" id="back-to-pin-btn" class="gate-link-btn">← 返回使用短密碼解鎖</button>
+                    <button type="button" id="back-to-pin-btn" class="gate-link-btn">← 返回短密碼解鎖</button>
                 </div>
             </form>
 
@@ -740,219 +990,287 @@
     </div>
 
     <!-- ==========================================
-         工作室主畫面
+         2. 前台鏡像編輯主畫面（完全沿用前台版型與字體）
          ========================================== -->
-    <div id="studio-app">
-        <header>
-            <div class="brand">
-                <img src="../favicon.png?v=46" alt="TAIHAI">
-                <h1>TAIHAI STUDIO</h1>
-                <span class="conn-pill" id="conn-pill">
-                    <span class="conn-dot" id="dirty-dot"></span>
-                    <span id="conn-label">已連線 · main</span>
-                </span>
-            </div>
-            <div class="header-actions">
-                <button type="button" id="open-trash-btn" class="btn">回收站 (<span id="trash-count">0</span>)</button>
-                <a href="../index.html" target="_blank" class="btn">預覽前台 ↗</a>
-                <button type="button" id="logout-btn" class="btn btn-ghost">鎖定 / 登出</button>
-                <button type="button" id="publish-btn" class="btn btn-gold">發布更新至 GitHub（單次 Commit）</button>
+    <div id="studio-mirror">
+
+        <!-- 與前台一致的頂部導覽列 -->
+        <header id="mirror-header" class="on-cover">
+            <div class="header-inner">
+                <a href="#top" class="header-logo" data-view="all">
+                    <img src="../favicon.png?v=47" alt="TAIHAI Icon" class="header-icon">
+                    <span class="header-brand">TAIHAI</span>
+                </a>
+                <div class="header-right">
+                    <nav class="desktop-nav" aria-label="Mirror navigation">
+                        <button type="button" class="filter-btn active" data-view="all">All Works</button>
+                        <button type="button" class="filter-btn" data-view="moment">Moment</button>
+                        <button type="button" class="filter-btn" data-view="people">People</button>
+                        <button type="button" class="filter-btn" data-view="things">Things</button>
+                        <button type="button" class="filter-btn" data-view="place">Place</button>
+                        <button type="button" class="filter-btn" data-view="about">Info</button>
+                    </nav>
+                    <button type="button" id="edit-lang-btn" class="lang-pill" aria-label="Switch editing language">
+                        <span class="lang-opt" data-lang-opt="en">EN</span>
+                        <span class="lang-opt active" data-lang-opt="zh">繁中</span>
+                    </button>
+                </div>
             </div>
         </header>
 
-        <div class="container">
-            <div class="tabs">
-                <button class="tab-btn active" data-tab="tab-home">首頁與雙幕敘事</button>
-                <button class="tab-btn" data-tab="tab-people">People 人物</button>
-                <button class="tab-btn" data-tab="tab-things">Things 靜物</button>
-                <button class="tab-btn" data-tab="tab-place">Place 風景</button>
-                <button class="tab-btn" data-tab="tab-moment">Moment 瞬間流動</button>
-                <button class="tab-btn" data-tab="tab-about">About 宣言與聯絡</button>
+        <!-- 隱藏檔案輸入 -->
+        <input type="file" id="hidden-album-upload" accept="image/*" style="display:none;">
+        <input type="file" id="hidden-gallery-files" accept="image/*" multiple style="display:none;">
+
+        <!-- 首頁滿版暮色大海封面（鏡像） -->
+        <section id="cover-hero">
+            <div class="cover-bg">
+                <img id="m-hero-img" src="../hero-bridge.jpg" alt="Hero Cover">
+                <div class="cover-overlay"></div>
             </div>
-
-            <!-- 首頁 -->
-            <div id="tab-home" class="tab-pane active">
-                <div class="section-card">
-                    <h2 class="card-title">首頁主封面與裁切焦點</h2>
-                    <div class="grid-2">
-                        <div>
-                            <label>封面圖片路徑或上傳新封面（自動轉 WebP）</label>
-                            <input type="text" id="home-hero-img">
-                            <div style="margin-top:8px;">
-                                <input type="file" id="upload-home-hero" accept="image/*">
-                            </div>
-                            <label style="margin-top:12px;">焦點座標（直接在右側預覽圖按住拖曳即可調整）</label>
-                            <input type="text" id="home-hero-focal">
-                        </div>
-                        <div>
-                            <label>按住拖曳設定視線焦點（同步即時預覽構圖）</label>
-                            <div class="focal-toolbar">
-                                <div class="focal-ratio-group">
-                                    <button type="button" class="focal-chip active" data-ratio-for="focal-box-hero" data-ratio="wide">桌機 16:10</button>
-                                    <button type="button" class="focal-chip" data-ratio-for="focal-box-hero" data-ratio="tall">手機 9:16</button>
-                                </div>
-                                <button type="button" class="focal-chip" id="reset-focal-hero">置中 50% 50%</button>
-                            </div>
-                            <div class="focal-box" id="focal-box-hero">
-                                <img id="preview-home-hero" src="../hero-bridge.jpg" alt="Hero Preview" draggable="false">
-                                <div class="focal-grid-lines"></div>
-                                <div class="focal-dot" id="dot-home-hero"></div>
-                                <span class="focal-hint-pill">按住滑鼠或手指拖曳調整焦點</span>
-                            </div>
-                        </div>
-                    </div>
+            <div class="cover-content">
+                <div class="cover-center">
+                    <img id="m-cover-logo" src="../logo-header.jpg" alt="太海 SEAN PHOTOGRAPHY" class="cover-main-logo">
                 </div>
+            </div>
+            <div class="frame-edit-overlay">
+                <button type="button" class="frame-chip-btn" id="m-reframe-hero-btn">調整構圖焦點</button>
+                <button type="button" class="frame-chip-btn" id="m-replace-hero-btn">從相簿更換封面</button>
+            </div>
+        </section>
 
-                <div class="section-card">
-                    <h2 class="card-title">第 1 幕敘事（Act 01）</h2>
-                    <div class="grid-2">
-                        <div>
-                            <label>圖片路徑</label>
-                            <input type="text" id="act1-image">
-                            <input type="file" id="upload-act1" accept="image/*" style="margin-top:8px;">
-                            <label style="margin-top:10px;">圖錄編號（英 / 中）</label>
-                            <div class="grid-2">
-                                <input type="text" id="act1-plateEn" placeholder="FIG. 01 ...">
-                                <input type="text" id="act1-plateZh" placeholder="圖錄 01 ...">
-                            </div>
-                        </div>
-                        <div>
-                            <label>標題（英 / 中，支援換行）</label>
-                            <div class="grid-2">
-                                <textarea id="act1-titleEn"></textarea>
-                                <textarea id="act1-titleZh"></textarea>
-                            </div>
-                            <label style="margin-top:10px;">內文（英 / 中）</label>
-                            <div class="grid-2">
-                                <textarea id="act1-proseEn"></textarea>
-                                <textarea id="act1-proseZh"></textarea>
-                            </div>
-                        </div>
-                    </div>
+        <!-- 分類滿版大封面（鏡像） -->
+        <section id="series-hero" class="hide">
+            <div class="series-hero-bg">
+                <img id="m-series-img" src="" alt="Series Cover">
+                <div class="series-hero-gradient"></div>
+            </div>
+            <div class="series-hero-inner">
+                <div class="series-hero-text">
+                    <h1 id="m-series-title" class="series-hero-title" data-edit-path="series.title" title="快點兩下編輯標題"></h1>
+                    <p id="m-series-desc" class="series-hero-desc" data-edit-path="series.desc" title="快點兩下編輯引言"></p>
                 </div>
+            </div>
+            <div class="frame-edit-overlay">
+                <button type="button" class="frame-chip-btn" id="m-reframe-series-btn">調整構圖焦點</button>
+                <button type="button" class="frame-chip-btn" id="m-replace-series-btn">從相簿更換封面</button>
+            </div>
+        </section>
 
-                <div class="section-card">
-                    <h2 class="card-title">第 2 幕敘事（Act 02）</h2>
-                    <div class="grid-2">
-                        <div>
-                            <label>圖片路徑</label>
-                            <input type="text" id="act2-image">
-                            <input type="file" id="upload-act2" accept="image/*" style="margin-top:8px;">
-                            <label style="margin-top:10px;">圖錄編號（英 / 中）</label>
-                            <div class="grid-2">
-                                <input type="text" id="act2-plateEn">
-                                <input type="text" id="act2-plateZh">
-                            </div>
-                        </div>
-                        <div>
-                            <label>標題（英 / 中）</label>
-                            <div class="grid-2">
-                                <textarea id="act2-titleEn"></textarea>
-                                <textarea id="act2-titleZh"></textarea>
-                            </div>
-                            <label style="margin-top:10px;">內文（英 / 中）</label>
-                            <div class="grid-2">
-                                <textarea id="act2-proseEn"></textarea>
-                                <textarea id="act2-proseZh"></textarea>
-                            </div>
-                        </div>
+        <!-- Moment 深海暮色暗房編輯標頭 -->
+        <section id="mirror-moment-banner">
+            <div class="moment-edit-eyebrow">MOMENT 3D DARKROOM · 快點兩下標語原地編輯</div>
+            <div class="stream-headline">
+                <span id="m-moment-top" class="stream-line-top" data-edit-path="moment.headlineTop" title="快點兩下編輯上行標語"></span>
+                <span id="m-moment-bottom" class="stream-line-bottom" data-edit-path="moment.headlineBottom" title="快點兩下編輯下行標語"></span>
+            </div>
+        </section>
+
+        <!-- 首頁雙圖策展敘事區（鏡像：快點兩下改字，懸停相簿選圖） -->
+        <section id="frontpage">
+            <div class="editorial-hero">
+                <div class="hero-left-image">
+                    <img id="m-act1-img" src="../images/people/people (3).jpg" alt="Act 1">
+                    <div class="frame-edit-overlay inline-img">
+                        <button type="button" class="frame-chip-btn" id="m-replace-act1-btn">從相簿更換圖片</button>
                     </div>
+                    <span id="m-act1-plate" class="plate-caption" data-edit-path="act1.plate" title="快點兩下編輯圖錄編號"></span>
+                </div>
+                <div class="hero-right-text">
+                    <span id="m-act1-index" class="editorial-index" data-edit-path="act1.index" title="快點兩下編輯序號"></span>
+                    <h2 id="m-act1-title" class="gsap-hero-title" data-edit-path="act1.title" title="快點兩下編輯主標題"></h2>
+                    <p id="m-act1-prose" class="gsap-hero-prose" data-edit-path="act1.prose" title="快點兩下編輯敘事內文"></p>
+                    <p id="m-act1-sub" class="gsap-hero-subtitle" data-edit-path="act1.sub" title="快點兩下編輯副標"></p>
                 </div>
             </div>
 
-            <!-- 三大分類動態容器 -->
-            <div id="tab-people" class="tab-pane"></div>
-            <div id="tab-things" class="tab-pane"></div>
-            <div id="tab-place" class="tab-pane"></div>
+            <hr class="editorial-hairline">
 
-            <!-- Moment -->
-            <div id="tab-moment" class="tab-pane">
-                <div class="section-card">
-                    <h2 class="card-title">Moment 3D 畫廊中央標語與作品</h2>
-                    <div class="grid-2">
-                        <div>
-                            <label>英文標語（上 / 下）</label>
-                            <div class="grid-2">
-                                <input type="text" id="moment-topEn">
-                                <input type="text" id="moment-bottomEn">
-                            </div>
-                        </div>
-                        <div>
-                            <label>中文標語（上 / 下）</label>
-                            <div class="grid-2">
-                                <input type="text" id="moment-topZh">
-                                <input type="text" id="moment-bottomZh">
-                            </div>
-                        </div>
+            <div class="editorial-hero reverse">
+                <div class="hero-left-image">
+                    <img id="m-act2-img" src="../images/place/place (2).JPG" alt="Act 2">
+                    <div class="frame-edit-overlay inline-img">
+                        <button type="button" class="frame-chip-btn" id="m-replace-act2-btn">從相簿更換圖片</button>
                     </div>
-                    <div style="margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                        <label class="btn btn-gold" style="margin:0; cursor:pointer;">
-                            + 批次上傳 Moment 照片（自動讀 EXIF 轉 WebP）
-                            <input type="file" id="upload-moment-photos" accept="image/*" multiple style="display:none;">
-                        </label>
-                        <button type="button" class="btn" id="scan-moment-folder-btn">掃描 images/moment/ 資料夾</button>
-                        <span class="hint">可按住卡片拖曳排序（或用 ← / → 微調），刪除的照片會安全移入回收站。</span>
-                    </div>
-                    <div class="photo-list" id="moment-photo-list"></div>
+                    <span id="m-act2-plate" class="plate-caption" data-edit-path="act2.plate" title="快點兩下編輯圖錄編號"></span>
+                </div>
+                <div class="hero-right-text">
+                    <span id="m-act2-index" class="editorial-index" data-edit-path="act2.index" title="快點兩下編輯序號"></span>
+                    <h2 id="m-act2-title" class="gsap-hero-title" data-edit-path="act2.title" title="快點兩下編輯主標題"></h2>
+                    <p id="m-act2-prose" class="gsap-hero-prose" data-edit-path="act2.prose" title="快點兩下編輯敘事內文"></p>
+                    <p id="m-act2-sub" class="gsap-hero-subtitle" data-edit-path="act2.sub" title="快點兩下編輯副標"></p>
                 </div>
             </div>
+        </section>
 
-            <!-- About -->
-            <div id="tab-about" class="tab-pane">
-                <div class="section-card">
-                    <h2 class="card-title">第 3 幕品牌宣言與聯絡方式</h2>
-                    <div class="grid-2">
-                        <div>
-                            <label>個人形象照路徑與焦點（按住預覽圖拖曳對位）</label>
-                            <input type="text" id="about-avatar">
-                            <input type="file" id="upload-about-avatar" accept="image/*" style="margin-top:8px;">
-                            <input type="text" id="about-avatarFocal" style="margin-top:8px;">
-                            <div class="focal-toolbar">
-                                <span class="hint" style="margin:0;">按住拖曳調整臉部焦點</span>
-                                <button type="button" class="focal-chip" id="reset-focal-about">置中 50% 30%</button>
-                            </div>
-                            <div class="focal-box" id="focal-box-about">
-                                <img id="preview-about-avatar" src="../images/people/people (4).jpg" alt="Avatar" draggable="false">
-                                <div class="focal-grid-lines"></div>
-                                <div class="focal-dot" id="dot-about-avatar"></div>
-                            </div>
+        <!-- 鏡像三欄無框瀑布流主畫廊（首頁為自選精選圖錄，分類頁為完整作品管理） -->
+        <main id="gallery-main">
+            <div id="legacy-banner" class="legacy-banner">
+                <span id="legacy-banner-text">此分類仍有舊資料夾照片尚未匯入清單，匯入後即可對所有新舊照片統一拖曳排序、編輯 EXIF 或移入回收站。</span>
+                <button type="button" class="light-action-btn gold" id="banner-import-btn">一鍵匯入舊資料夾照片</button>
+            </div>
+            <div class="mirror-gallery-bar">
+                <div class="mirror-gallery-meta">
+                    <span id="m-gallery-label">SELECTED PLATES · 精選影像圖錄</span>
+                    <span id="m-gallery-count">0 PLATES</span>
+                </div>
+                <div class="mirror-gallery-actions">
+                    <button type="button" class="light-action-btn gold" id="m-pick-featured-btn" style="display:none;">＋ 從相簿挑選精選作品</button>
+                    <button type="button" class="light-action-btn" id="m-batch-upload-btn" style="display:none;">＋ 批次上傳新作品</button>
+                </div>
+            </div>
+            <div id="m-gallery" class="gallery-masonry"></div>
+        </main>
+
+        <!-- 第 3 幕深炭黑品牌宣言（鏡像：快點兩下原地改字） -->
+        <section id="about" class="about-dark">
+            <div class="about-container">
+                <div class="about-image">
+                    <img id="m-about-img" src="../images/people/people (4).jpg" alt="Sean Huang">
+                    <div class="frame-edit-overlay inline-img">
+                        <button type="button" class="frame-chip-btn" id="m-reframe-about-btn">調整構圖</button>
+                        <button type="button" class="frame-chip-btn" id="m-replace-about-btn">從相簿更換</button>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span id="m-about-eyebrow" class="about-eyebrow" data-edit-path="about.eyebrow" title="快點兩下編輯眉標"></span>
+                    <h2 id="m-about-title" data-edit-path="about.title" title="快點兩下編輯宣言主標題"></h2>
+                    <p id="m-about-sub" class="subtitle" data-edit-path="about.subtitle" title="快點兩下編輯副標"></p>
+                    <p id="m-about-body" class="main-text" data-edit-path="about.body" style="white-space:pre-line;" title="快點兩下編輯宣言內文"></p>
+                    <hr class="divider">
+                    <div class="contact-info">
+                        <div class="contact-link">
+                            <span class="contact-label">Instagram</span>
+                            <span id="m-about-ig" class="contact-detail" data-edit-path="about.instagramHandle" title="快點兩下編輯 IG 帳號"></span>
                         </div>
-                        <div>
-                            <label>主標題（英 / 中）</label>
-                            <div class="grid-2">
-                                <input type="text" id="about-titleEn">
-                                <input type="text" id="about-titleZh">
-                            </div>
-                            <label style="margin-top:10px;">宣言內文（英 / 中，支援 Enter 換行）</label>
-                            <div class="grid-2">
-                                <textarea id="about-bodyEn"></textarea>
-                                <textarea id="about-bodyZh"></textarea>
-                            </div>
-                            <label style="margin-top:10px;">Instagram 帳號與網址</label>
-                            <div class="grid-2">
-                                <input type="text" id="about-igHandle">
-                                <input type="text" id="about-igUrl">
-                            </div>
-                            <label style="margin-top:10px;">聯絡信箱</label>
-                            <input type="text" id="about-email">
+                        <div class="contact-link">
+                            <span class="contact-label">Inquiries</span>
+                            <span id="m-about-mail" class="contact-detail" data-edit-path="about.email" title="快點兩下編輯聯絡信箱"></span>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-dark" style="padding-bottom:92px;">
+            <p>&copy; 2026 TAIHAI STUDIO MIRROR · SEAN HUANG. · 提示：文字快點兩下即可原地編輯</p>
+        </footer>
+
+        <!-- 底部極簡黑金浮動策展工具列 -->
+        <div class="studio-dock" role="toolbar" aria-label="Studio Controls">
+            <span class="dock-status">
+                <span class="dock-dot" id="dirty-dot"></span>
+                <span id="dirty-badge">已同步</span>
+            </span>
+            <span class="dock-sep"></span>
+            <button type="button" class="dock-btn" id="import-legacy-btn" style="display:none;">匯入舊照</button>
+            <button type="button" class="dock-btn" id="open-trash-btn">回收站 (<span id="trash-count">0</span>)</button>
+            <a href="../index.html" target="_blank" class="dock-btn">前台 ↗</a>
+            <span class="dock-sep"></span>
+            <button type="button" class="dock-btn gold" id="publish-btn">發布更新</button>
+            <button type="button" class="dock-btn" id="logout-btn">鎖定</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         3. IG 風格 GitHub 雲端相簿選片器（單選 / 多選通用）
+         ========================================== -->
+    <div id="album-modal" aria-hidden="true">
+        <div class="album-panel">
+            <div class="album-header">
+                <h3 id="album-title">GitHub 雲端相簿 · 挑選照片</h3>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button type="button" class="dock-btn" id="album-refresh-btn">重新掃描相簿</button>
+                    <button type="button" class="dock-btn" id="album-close-btn">取消</button>
+                </div>
+            </div>
+            <div class="album-tabs" id="album-tabs">
+                <button type="button" class="album-tab-btn active" data-album-cat="all">全部照片</button>
+                <button type="button" class="album-tab-btn" data-album-cat="people">People 人物</button>
+                <button type="button" class="album-tab-btn" data-album-cat="things">Things 靜物</button>
+                <button type="button" class="album-tab-btn" data-album-cat="place">Place 風景</button>
+                <button type="button" class="album-tab-btn" data-album-cat="covers">封面與其他</button>
+            </div>
+            <div class="album-grid-wrap">
+                <div class="album-grid" id="album-grid"></div>
+            </div>
+            <div class="album-footer">
+                <span class="album-footer-info" id="album-footer-info">請點選照片</span>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="dock-btn" id="album-clear-btn" style="display:none;">清空勾選</button>
+                    <button type="button" class="dock-btn gold" id="album-apply-btn">套用選取</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- GitHub 回收站抽屜 -->
+    <!-- ==========================================
+         4. 固定中心視景窗 ＋ 拖曳底層照片裁切器
+         ========================================== -->
+    <div id="viewfinder-modal">
+        <div class="vf-panel">
+            <div class="vf-header">
+                <h3 id="vf-title">固定中心視景窗 · 拖曳底層照片對位</h3>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button type="button" class="dock-btn active" id="vf-ratio-wide">桌機 16:9</button>
+                    <button type="button" class="dock-btn" id="vf-ratio-tall">手機 9:16</button>
+                    <button type="button" class="dock-btn" id="vf-cancel-btn">取消</button>
+                </div>
+            </div>
+            <div class="vf-stage-wrap">
+                <div class="vf-viewport" id="vf-viewport">
+                    <img id="vf-img" src="" alt="Viewfinder target" draggable="false">
+                    <div class="vf-reticle"></div>
+                    <div class="vf-center-pin"></div>
+                    <div class="vf-safe-zone" id="vf-safe-zone">TITLE SAFE ZONE</div>
+                </div>
+            </div>
+            <div class="vf-footer">
+                <span class="vf-hint" id="vf-coord-text">拖曳底層照片調整視線焦點：50% 50%</span>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="dock-btn" id="vf-center-btn">置中 (50% 50%)</button>
+                    <button type="button" class="dock-btn gold" id="vf-apply-btn">套用此構圖</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         5. 鏡像燈箱（圖說 ＋ EXIF 攝影師視角即時編修）
+         ========================================== -->
+    <div id="mirror-lightbox" class="lightbox">
+        <div class="lightbox-top-bar">
+            <span id="mlb-plate-id">PLATE 01 / 01</span>
+            <button type="button" class="lightbox-text-btn" id="mlb-close-btn">CLOSE</button>
+        </div>
+        <div class="lightbox-content-wrapper">
+            <img id="mlb-img" class="lightbox-content" src="" alt="Preview">
+        </div>
+        <div class="lightbox-editor-bar">
+            <input type="text" id="mlb-cap-en" placeholder="英文圖說 (e.g. PEOPLE · PLATE 01)">
+            <input type="text" id="mlb-cap-zh" placeholder="中文圖說 (e.g. 人物 · 圖錄 01)">
+            <input type="text" id="mlb-meta" placeholder="EXIF / 攝影師視角備註（自動預填或手填）">
+        </div>
+        <div class="lightbox-bottom-bar">
+            <button type="button" class="lightbox-text-btn" id="mlb-prev-btn">PREV</button>
+            <span style="font-size:0.64rem; color:#d4af63; letter-spacing:0.14em;">修改即時寫入草稿，完成後記得按「發布更新」</span>
+            <button type="button" class="lightbox-text-btn" id="mlb-next-btn">NEXT</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         6. GitHub 回收站抽屜（images/_trash/ 一鍵還原）
+         ========================================== -->
     <aside id="trash-drawer">
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(245,240,225,0.12); padding-bottom:12px;">
             <h3 style="font-size:0.95rem; color:#d4af63; letter-spacing:0.1em;">回收站（images/_trash/）</h3>
-            <button type="button" class="btn btn-sm" id="close-trash-btn">關閉</button>
+            <button type="button" class="dock-btn" id="close-trash-btn">關閉</button>
         </div>
         <p style="font-size:0.74rem; color:rgba(245,240,225,0.62);">刪除的照片不會直接銷毀，發布時會搬移至 GitHub 的 <code>images/_trash/</code>，隨時可一鍵還原回原分類與原文案。</p>
         <div class="trash-list" id="trash-list"></div>
     </aside>
 
-    <div class="status-bar" id="status-bar"></div>
+    <div id="mirror-toast"></div>
 
     <!-- 輕量 EXIF 讀取套件 -->
     <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
@@ -961,6 +1279,7 @@
             home: {
                 heroImage: './hero-bridge.jpg',
                 heroFocal: '50% 55%',
+                featuredPhotos: [],
                 act1: {
                     image: './images/people/people (3).jpg',
                     plateEn: 'FIG. 01 — UNHURRIED GAZE, 35MM',
@@ -1028,10 +1347,7 @@
                 headlineBottomEn: '<i>we</i> WAIT.',
                 headlineTopZh: '我們等待的',
                 headlineBottomZh: '<i>那一刻</i>',
-                photos: [
-                    { image: './images/people/people (3).jpg', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視', metaEn: '', metaZh: '' },
-                    { image: './images/place/place (2).JPG', captionEn: 'PLACE · STEEL & TIDE', captionZh: '風景 · 鋼鐵與海面', metaEn: '', metaZh: '' }
-                ]
+                photos: []
             },
             about: {
                 avatar: './images/people/people (4).jpg',
@@ -1050,37 +1366,38 @@
             }
         };
 
-        const ZH_CAT_MAP = { people: '人物', things: '靜物', place: '風景', moment: '瞬間' };
+        const ZH_CAT_MAP = { people: '人物', things: '靜物', place: '風景', moment: '瞬間', covers: '精選' };
 
         let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
         let trashItems = [];
+        let cloudAlbumPhotos = []; // { path: "./images/...", repoPath: "images/...", name: "...", category: "people|things|place|covers" }
         const pendingUploads = new Map(); // repoPath -> base64
         const pendingMoves = new Map();   // trashPath -> fromPath (restore)
         const previewUrls = new Map();    // "./images/..." -> dataUrl
+        const uploadedExifMap = new Map(); // "./images/..." -> exifNote
 
-        let activeSession = {
-            owner: 'seanmendes9066',
-            repo: 'sun-of-beach-photography',
-            branch: 'main',
-            token: ''
-        };
+        let activeSession = { owner: 'seanmendes9066', repo: 'sun-of-beach-photography', branch: 'main', token: '' };
+        let currentMirrorView = 'all';
+        let editLang = 'zh';
+        let lbList = [];
+        let lbIndex = 0;
 
         // ==========================================
-        // Web Crypto 短密碼保險箱
+        // Web Crypto 短密碼保險箱（AES-GCM）
         // ==========================================
         const VAULT_KEY = 'taihai_studio_vault_v2';
-        const bytesToB64 = (bytes) => {
+        const bytesToB64 = (b) => {
             let bin = '';
-            bytes.forEach(b => { bin += String.fromCharCode(b); });
+            b.forEach(byte => { bin += String.fromCharCode(byte); });
             return btoa(bin);
         };
-        const b64ToBytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        const b64ToBytes = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
-        async function deriveAesKey(pin, saltBytes) {
-            const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+        async function deriveAesKey(pin, salt) {
+            const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
             return crypto.subtle.deriveKey(
-                { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
-                baseKey,
+                { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+                base,
                 { name: 'AES-GCM', length: 256 },
                 false,
                 ['encrypt', 'decrypt']
@@ -1095,10 +1412,10 @@
             return { salt: bytesToB64(salt), iv: bytesToB64(iv), cipher: bytesToB64(new Uint8Array(cipher)) };
         }
 
-        async function decryptTokenWithPin(vaultObj, pin) {
-            const key = await deriveAesKey(pin, b64ToBytes(vaultObj.salt));
-            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(vaultObj.iv) }, key, b64ToBytes(vaultObj.cipher));
-            return new TextDecoder().decode(plainBuf);
+        async function decryptTokenWithPin(vault, pin) {
+            const key = await deriveAesKey(pin, b64ToBytes(vault.salt));
+            const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(vault.iv) }, key, b64ToBytes(vault.cipher));
+            return new TextDecoder().decode(plain);
         }
 
         function readVault() {
@@ -1107,147 +1424,126 @@
                 if (v) return v;
                 const legacy = JSON.parse(localStorage.getItem('taihai_gh_cfg') || 'null');
                 if (legacy && legacy.token) {
-                    return {
-                        owner: legacy.owner || 'seanmendes9066',
-                        repo: legacy.repo || 'sun-of-beach-photography',
-                        branch: legacy.branch || 'main',
-                        autoLogin: true,
-                        plainToken: legacy.token,
-                        encrypted: null
-                    };
+                    return { owner: legacy.owner || 'seanmendes9066', repo: legacy.repo || 'sun-of-beach-photography', branch: legacy.branch || 'main', autoLogin: true, plainToken: legacy.token, encrypted: null };
                 }
             } catch (e) {}
             return null;
         }
 
-        function writeVault(vaultData) {
+        function writeVault(v) {
             try {
-                localStorage.setItem(VAULT_KEY, JSON.stringify(vaultData));
+                localStorage.setItem(VAULT_KEY, JSON.stringify(v));
                 localStorage.removeItem('taihai_gh_cfg');
             } catch (e) {}
         }
 
         // ==========================================
-        // 基礎工具與狀態標記
+        // 基礎工具與書法 Logo 透明化
         // ==========================================
-        function showStatus(msg, duration = 3500) {
-            const el = document.getElementById('status-bar');
+        function toast(msg, ms = 3200) {
+            const el = document.getElementById('mirror-toast');
             if (!msg) { el.classList.remove('show'); return; }
             el.textContent = msg;
             el.classList.add('show');
-            if (duration > 0) {
+            if (ms > 0) {
                 clearTimeout(el._t);
-                el._t = setTimeout(() => el.classList.remove('show'), duration);
+                el._t = setTimeout(() => el.classList.remove('show'), ms);
             }
         }
 
-        function setGateMsg(msg, isError = false) {
+        function setGateMsg(msg, isErr = false) {
             const el = document.getElementById('gate-msg');
             el.textContent = msg || '';
-            el.classList.toggle('error', Boolean(isError));
+            el.classList.toggle('error', Boolean(isErr));
         }
 
-        function markDirty(isDirty = true) {
+        function markDirty(flag = true) {
+            const badge = document.getElementById('dirty-badge');
             const dot = document.getElementById('dirty-dot');
-            const lbl = document.getElementById('conn-label');
-            if (dot) dot.classList.toggle('dirty', isDirty);
-            if (lbl) lbl.textContent = isDirty ? `有未發布變更 · ${activeSession.branch}` : `已同步 · ${activeSession.branch}`;
+            if (badge) badge.textContent = flag ? '有未發布變更' : '已同步';
+            if (dot) dot.classList.toggle('dirty', flag);
         }
 
-        function resolvePreviewSrc(p) {
+        function normalizePublicPath(p) {
             if (!p) return '';
-            if (previewUrls.has(p)) return previewUrls.get(p);
-            if (/^(https?:|data:|blob:)/i.test(p)) return p;
-            return '../' + p.replace(/^\.\//, '');
+            const t = String(p).trim();
+            if (/^(https?:|data:|blob:)/i.test(t)) return t;
+            if (t.startsWith('./')) return t;
+            return './' + t.replace(/^\/+/, '');
         }
 
-        // ==========================================
-        // 可按住拖曳的焦點選取器（Pointer Events + 即時 objectPosition 預覽）
-        // ==========================================
-        function setFocalVisual(boxEl, dotEl, focalStr) {
-            const m = String(focalStr || '50% 50%').match(/(\d+(?:\.\d+)?)%?\s+(\d+(?:\.\d+)?)%?/);
-            const x = m ? Math.max(0, Math.min(100, Math.round(Number(m[1])))) : 50;
-            const y = m ? Math.max(0, Math.min(100, Math.round(Number(m[2])))) : 50;
-            if (dotEl) {
-                dotEl.style.left = x + '%';
-                dotEl.style.top = y + '%';
+        function resolveSrc(p) {
+            if (!p) return '';
+            const norm = normalizePublicPath(p);
+            if (previewUrls.has(norm)) return previewUrls.get(norm);
+            if (/^(https?:|data:|blob:)/i.test(norm)) return norm;
+            return '../' + norm.replace(/^\.\//, '');
+        }
+
+        function formatRichHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/\r?\n/g, '<br>');
+        }
+
+        function htmlToRichString(el) {
+            const html = el.innerHTML
+                .replace(/<div><br><\/div>/gi, '\n')
+                .replace(/<br\s*\/?>/gi, '\n')
+                .replace(/<\/div>\s*<div>/gi, '\n')
+                .replace(/<\/?div>/gi, '')
+                .replace(/&nbsp;/gi, ' ')
+                .replace(/&amp;/gi, '&');
+            return html.trim();
+        }
+
+        function processMirrorCoverLogo() {
+            const logoImg = document.getElementById('m-cover-logo');
+            if (!logoImg || logoImg.dataset.processed === '1') return;
+            const convert = () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = logoImg.naturalWidth;
+                    canvas.height = logoImg.naturalHeight;
+                    ctx.drawImage(logoImg, 0, 0);
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = imgData.data;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const lum = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+                        d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
+                        if (lum > 215) d[i + 3] = 0;
+                        else if (lum < 90) d[i + 3] = 255;
+                        else d[i + 3] = Math.round(((215 - lum) / 125) * 255);
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    logoImg.dataset.processed = '1';
+                    logoImg.src = canvas.toDataURL('image/png');
+                } catch (e) {}
+            };
+            if (logoImg.complete && logoImg.naturalWidth > 0) convert();
+            else logoImg.addEventListener('load', convert, { once: true });
+        }
+
+        function updateMirrorHeaderStyle() {
+            const header = document.getElementById('mirror-header');
+            if (!header) return;
+            if (currentMirrorView === 'moment' || currentMirrorView === 'about') {
+                header.classList.add('on-cover');
+                return;
             }
-            const img = boxEl ? boxEl.querySelector('img') : null;
-            if (img) img.style.objectPosition = `${x}% ${y}%`;
+            const hero = currentMirrorView === 'all'
+                ? document.getElementById('cover-hero')
+                : document.getElementById('series-hero');
+            if (hero && !hero.classList.contains('hide') && window.scrollY < (hero.offsetHeight - 72)) {
+                header.classList.add('on-cover');
+            } else {
+                header.classList.remove('on-cover');
+            }
         }
-
-        function bindFocalPicker(boxId, dotId, inputId, onChange) {
-            const box = document.getElementById(boxId);
-            const dot = document.getElementById(dotId);
-            const inp = document.getElementById(inputId);
-            if (!box || !dot || !inp) return;
-
-            setFocalVisual(box, dot, inp.value);
-            if (box.dataset.focalBound === '1') return;
-            box.dataset.focalBound = '1';
-
-            let isDragging = false;
-
-            const updateFromPointer = (e) => {
-                const rect = box.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                const x = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
-                const y = Math.max(0, Math.min(100, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
-                const val = `${x}% ${y}%`;
-                inp.value = val;
-                setFocalVisual(box, dot, val);
-                if (onChange) onChange(val);
-                markDirty(true);
-            };
-
-            box.addEventListener('pointerdown', (e) => {
-                isDragging = true;
-                box.classList.add('dragging');
-                try { box.setPointerCapture(e.pointerId); } catch (err) {}
-                updateFromPointer(e);
-            });
-
-            box.addEventListener('pointermove', (e) => {
-                if (!isDragging) return;
-                updateFromPointer(e);
-            });
-
-            const endDrag = (e) => {
-                if (!isDragging) return;
-                isDragging = false;
-                box.classList.remove('dragging');
-                try { box.releasePointerCapture(e.pointerId); } catch (err) {}
-            };
-
-            box.addEventListener('pointerup', endDrag);
-            box.addEventListener('pointercancel', endDrag);
-
-            inp.addEventListener('input', () => {
-                setFocalVisual(box, dot, inp.value);
-                if (onChange) onChange(inp.value);
-                markDirty(true);
-            });
-        }
-
-        function bindRatioToggles(root = document) {
-            root.querySelectorAll('[data-ratio-for]').forEach(btn => {
-                if (btn.dataset.ratioBound === '1') return;
-                btn.dataset.ratioBound = '1';
-                btn.addEventListener('click', () => {
-                    const boxId = btn.getAttribute('data-ratio-for');
-                    const ratio = btn.getAttribute('data-ratio');
-                    const box = document.getElementById(boxId);
-                    if (!box) return;
-                    box.classList.toggle('ratio-tall', ratio === 'tall');
-                    btn.parentElement.querySelectorAll('[data-ratio-for]').forEach(b => {
-                        b.classList.toggle('active', b === btn);
-                    });
-                });
-            });
-        }
+        window.addEventListener('scroll', updateMirrorHeaderStyle, { passive: true });
 
         // ==========================================
-        // EXIF 讀取 ＋ 轉 WebP 並直接歸位至對應分類資料夾
+        // EXIF 自動讀取 ＋ 圖片壓縮轉 WebP
         // ==========================================
         async function extractExifNote(file) {
             if (!window.exifr || !file) return '';
@@ -1270,8 +1566,29 @@
             }
         }
 
-        async function compressToCategoryWebP(file, folderKey) {
-            const targetFolder = ['people', 'things', 'place', 'moment'].includes(folderKey) ? folderKey : 'people';
+        function classifyRepoImagePath(repoPath) {
+            const low = repoPath.toLowerCase();
+            if (low.startsWith('images/people/')) return 'people';
+            if (low.startsWith('images/things/')) return 'things';
+            if (low.startsWith('images/place/')) return 'place';
+            return 'covers';
+        }
+
+        function registerPhotoInCloudAlbum(repoPath) {
+            const publicPath = normalizePublicPath(repoPath);
+            const exists = cloudAlbumPhotos.some(p => p.path.toLowerCase() === publicPath.toLowerCase());
+            if (!exists) {
+                cloudAlbumPhotos.unshift({
+                    path: publicPath,
+                    repoPath,
+                    name: repoPath.split('/').pop(),
+                    category: classifyRepoImagePath(repoPath)
+                });
+            }
+        }
+
+        async function fileToCategoryWebP(file, folderKey) {
+            const targetFolder = ['people', 'things', 'place', 'moment'].includes(folderKey) ? folderKey : 'place';
             const exifNote = await extractExifNote(file);
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1296,7 +1613,9 @@
                         const publicPath = `./${repoPath}`;
                         pendingUploads.set(repoPath, base64);
                         previewUrls.set(publicPath, dataUrl);
-                        resolve({ path: publicPath, exifNote });
+                        if (exifNote) uploadedExifMap.set(publicPath, exifNote);
+                        registerPhotoInCloudAlbum(repoPath);
+                        resolve({ path: publicPath, repoPath, exifNote });
                     };
                     img.onerror = reject;
                     img.src = reader.result;
@@ -1307,19 +1626,788 @@
         }
 
         // ==========================================
-        // 回收站機制（移入 / 還原 / 衝突防護）
+        // IG 風格 GitHub 雲端相簿選片器（Album Picker Modal）
         // ==========================================
-        function movePhotoToTrash(list, idx, catKey, containerEl) {
+        let albumMode = 'single'; // 'single' | 'multi'
+        let albumUploadFolder = 'place';
+        let albumActiveCat = 'all';
+        let albumSelection = []; // array of publicPath strings
+        let albumOnConfirm = null;
+
+        const albumModal = document.getElementById('album-modal');
+        const albumGrid = document.getElementById('album-grid');
+        const albumFooterInfo = document.getElementById('album-footer-info');
+        const albumClearBtn = document.getElementById('album-clear-btn');
+        const albumApplyBtn = document.getElementById('album-apply-btn');
+
+        async function loadCloudAlbumFromGitHub(showFeedback = false) {
+            if (showFeedback) toast('正在重新掃描 GitHub 相簿...', 0);
+            try {
+                const refData = await ghApi(`/git/ref/heads/${encodeURIComponent(activeSession.branch)}`);
+                const commitData = await ghApi(`/git/commits/${refData.object.sha}`);
+                const treeData = await ghApi(`/git/trees/${commitData.tree.sha}?recursive=1`);
+                const trashSet = new Set(trashItems.map(t => (t.fromPath || '').toLowerCase()));
+
+                const scanned = (treeData.tree || [])
+                    .filter(item => {
+                        if (item.type !== 'blob') return false;
+                        const p = item.path;
+                        const low = p.toLowerCase();
+                        if (!/\.(jpe?g|png|webp|avif)$/i.test(low)) return false;
+                        if (low.startsWith('images/_trash/')) return false;
+                        if (trashSet.has(low)) return false;
+                        // 排除網站系統圖示，保留封面圖與所有攝影作品
+                        if (low === 'favicon.png' || low === 'logo-header.jpg' || /^og-/.test(low)) return false;
+                        return true;
+                    })
+                    .map(item => ({
+                        path: `./${item.path}`,
+                        repoPath: item.path,
+                        name: item.path.split('/').pop(),
+                        category: classifyRepoImagePath(item.path)
+                    }))
+                    .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+
+                // 合併尚未發布的本機新上傳照片
+                for (const repoPath of pendingUploads.keys()) {
+                    const pub = `./${repoPath}`;
+                    if (!scanned.some(s => s.path.toLowerCase() === pub.toLowerCase())) {
+                        scanned.unshift({
+                            path: pub,
+                            repoPath,
+                            name: repoPath.split('/').pop(),
+                            category: classifyRepoImagePath(repoPath)
+                        });
+                    }
+                }
+
+                cloudAlbumPhotos = scanned;
+                if (albumModal.classList.contains('open')) renderAlbumGrid();
+                if (showFeedback) toast(`相簿同步完成，共載入 ${cloudAlbumPhotos.length} 張照片。`);
+            } catch (err) {
+                if (showFeedback) toast('掃描相簿失敗：' + err.message, 4500);
+            }
+        }
+
+        function updateAlbumFooter() {
+            if (albumMode === 'single') {
+                const chosen = albumSelection[0];
+                albumFooterInfo.textContent = chosen ? `已選取：${chosen.split('/').pop()}` : '請點選一張照片，或點擊第一格從裝置上傳';
+                albumApplyBtn.textContent = '套用此照片';
+                albumApplyBtn.disabled = !chosen;
+                albumClearBtn.style.display = 'none';
+            } else {
+                albumFooterInfo.textContent = `已勾選 ${albumSelection.length} 張精選作品（不限張數，依勾選順序排列）`;
+                albumApplyBtn.textContent = `套用精選 (${albumSelection.length})`;
+                albumApplyBtn.disabled = false;
+                albumClearBtn.style.display = albumSelection.length > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        function renderAlbumGrid() {
+            albumGrid.innerHTML = '';
+
+            // 第一格永遠為「從電腦／手機上傳新照片」
+            const upTile = document.createElement('div');
+            upTile.className = 'album-upload-tile';
+            upTile.innerHTML = `<span style="font-size:1.7rem; font-weight:300;">+</span><span>從裝置上傳新照</span><span style="font-size:0.62rem; opacity:0.75;">自動讀 EXIF 轉 WebP</span>`;
+            upTile.addEventListener('click', () => {
+                const inp = document.getElementById('hidden-album-upload');
+                inp.multiple = (albumMode === 'multi');
+                inp.click();
+            });
+            albumGrid.appendChild(upTile);
+
+            const filtered = albumActiveCat === 'all'
+                ? cloudAlbumPhotos
+                : cloudAlbumPhotos.filter(p => p.category === albumActiveCat);
+
+            filtered.forEach(item => {
+                const tile = document.createElement('div');
+                const selIdx = albumSelection.findIndex(s => s.toLowerCase() === item.path.toLowerCase());
+                tile.className = 'album-tile' + (selIdx >= 0 ? ' selected' : '');
+
+                const img = document.createElement('img');
+                img.src = resolveSrc(item.path);
+                img.alt = item.name;
+                img.loading = 'lazy';
+
+                const badge = document.createElement('span');
+                badge.className = 'album-tile-check';
+                badge.textContent = selIdx >= 0 ? (albumMode === 'multi' ? `#${selIdx + 1}` : '✓') : '';
+
+                const nameTag = document.createElement('span');
+                nameTag.className = 'album-tile-name';
+                nameTag.textContent = item.name;
+
+                tile.appendChild(img);
+                tile.appendChild(badge);
+                tile.appendChild(nameTag);
+
+                tile.addEventListener('click', () => {
+                    if (albumMode === 'single') {
+                        albumSelection = [item.path];
+                    } else {
+                        const existingIdx = albumSelection.findIndex(s => s.toLowerCase() === item.path.toLowerCase());
+                        if (existingIdx >= 0) albumSelection.splice(existingIdx, 1);
+                        else albumSelection.push(item.path);
+                    }
+                    renderAlbumGrid();
+                    updateAlbumFooter();
+                });
+
+                tile.addEventListener('dblclick', () => {
+                    if (albumMode === 'single') {
+                        albumSelection = [item.path];
+                        confirmAlbumSelection();
+                    }
+                });
+
+                albumGrid.appendChild(tile);
+            });
+
+            updateAlbumFooter();
+        }
+
+        function openAlbumPicker({ mode = 'single', title = 'GitHub 雲端相簿', defaultCat = 'all', uploadFolder = 'place', initialSelection = [], onConfirm }) {
+            albumMode = mode;
+            albumUploadFolder = uploadFolder;
+            albumActiveCat = defaultCat;
+            albumSelection = (initialSelection || []).map(normalizePublicPath).filter(Boolean);
+            albumOnConfirm = onConfirm;
+
+            document.getElementById('album-title').textContent = title;
+            document.querySelectorAll('#album-tabs .album-tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-album-cat') === albumActiveCat);
+            });
+
+            renderAlbumGrid();
+            albumModal.classList.add('open');
+            albumModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeAlbumPicker() {
+            albumModal.classList.remove('open');
+            albumModal.setAttribute('aria-hidden', 'true');
+            albumOnConfirm = null;
+        }
+
+        function confirmAlbumSelection() {
+            const cb = albumOnConfirm;
+            const picked = [...albumSelection];
+            closeAlbumPicker();
+            if (cb) cb(picked);
+        }
+
+        document.querySelectorAll('#album-tabs .album-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                albumActiveCat = btn.getAttribute('data-album-cat');
+                document.querySelectorAll('#album-tabs .album-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+                renderAlbumGrid();
+            });
+        });
+
+        document.getElementById('album-close-btn').addEventListener('click', closeAlbumPicker);
+        albumModal.addEventListener('click', (e) => { if (e.target === albumModal) closeAlbumPicker(); });
+        document.getElementById('album-refresh-btn').addEventListener('click', () => loadCloudAlbumFromGitHub(true));
+        document.getElementById('album-clear-btn').addEventListener('click', () => {
+            albumSelection = [];
+            renderAlbumGrid();
+        });
+        document.getElementById('album-apply-btn').addEventListener('click', confirmAlbumSelection);
+
+        document.getElementById('hidden-album-upload').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            e.target.value = '';
+            if (!files.length) return;
+
+            toast(`正在讀取 EXIF 並壓縮 ${files.length} 張新照片...`, 0);
+            const targetFolder = ['people', 'things', 'place', 'moment'].includes(albumUploadFolder) ? albumUploadFolder : 'place';
+            const uploadedMeta = [];
+            for (const f of files) {
+                const res = await fileToCategoryWebP(f, targetFolder);
+                uploadedMeta.push(res);
+                if (albumMode === 'single') albumSelection = [res.path];
+                else albumSelection.push(res.path);
+            }
+            markDirty(true);
+            toast(`已上傳 ${files.length} 張照片並加入相簿。`);
+            if (albumMode === 'single') {
+                confirmAlbumSelection();
+            } else {
+                renderAlbumGrid();
+            }
+        });
+
+        // ==========================================
+        // 固定中心視景窗 ＋ 拖曳底層照片裁切器
+        // ==========================================
+        let vfCallback = null;
+        let vfFocalX = 50, vfFocalY = 50;
+        let vfDragging = false;
+        let vfStartX = 0, vfStartY = 0, vfInitX = 50, vfInitY = 50;
+
+        const vfModal = document.getElementById('viewfinder-modal');
+        const vfViewport = document.getElementById('vf-viewport');
+        const vfImg = document.getElementById('vf-img');
+        const vfCoordText = document.getElementById('vf-coord-text');
+        const vfWideBtn = document.getElementById('vf-ratio-wide');
+        const vfTallBtn = document.getElementById('vf-ratio-tall');
+        const vfSafeZone = document.getElementById('vf-safe-zone');
+
+        function applyVfPosition() {
+            vfImg.style.objectPosition = `${vfFocalX}% ${vfFocalY}%`;
+            vfCoordText.textContent = `拖曳底層照片對準中心：${Math.round(vfFocalX)}% ${Math.round(vfFocalY)}%`;
+        }
+
+        function setVfMode(mode) {
+            vfViewport.classList.remove('portrait', 'avatar-box');
+            vfWideBtn.classList.toggle('active', mode === 'wide');
+            vfTallBtn.classList.toggle('active', mode === 'tall');
+            if (mode === 'tall') vfViewport.classList.add('portrait');
+            else if (mode === 'avatar') vfViewport.classList.add('avatar-box');
+            vfSafeZone.style.display = mode === 'avatar' ? 'none' : 'flex';
+        }
+
+        vfWideBtn.addEventListener('click', () => setVfMode('wide'));
+        vfTallBtn.addEventListener('click', () => setVfMode('tall'));
+
+        function openViewfinder(imgSrc, initialFocal, titleText, mode, onApply) {
+            const m = String(initialFocal || '50% 50%').match(/(\d+(?:\.\d+)?)%?\s+(\d+(?:\.\d+)?)%?/);
+            vfFocalX = m ? Number(m[1]) : 50;
+            vfFocalY = m ? Number(m[2]) : 50;
+            vfCallback = onApply;
+            document.getElementById('vf-title').textContent = titleText || '固定中心視景窗 · 拖曳底層照片對位';
+            const showRatioToggle = mode !== 'avatar';
+            vfWideBtn.style.display = showRatioToggle ? 'inline-block' : 'none';
+            vfTallBtn.style.display = showRatioToggle ? 'inline-block' : 'none';
+            setVfMode(mode === 'avatar' ? 'avatar' : 'wide');
+            vfImg.src = resolveSrc(imgSrc);
+            applyVfPosition();
+            vfModal.classList.add('open');
+        }
+
+        vfViewport.addEventListener('pointerdown', (e) => {
+            vfDragging = true;
+            vfStartX = e.clientX;
+            vfStartY = e.clientY;
+            vfInitX = vfFocalX;
+            vfInitY = vfFocalY;
+            try { vfViewport.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+
+        vfViewport.addEventListener('pointermove', (e) => {
+            if (!vfDragging) return;
+            const rect = vfViewport.getBoundingClientRect();
+            const dxPct = ((e.clientX - vfStartX) / rect.width) * 115;
+            const dyPct = ((e.clientY - vfStartY) / rect.height) * 115;
+            vfFocalX = Math.max(0, Math.min(100, Math.round(vfInitX - dxPct)));
+            vfFocalY = Math.max(0, Math.min(100, Math.round(vfInitY - dyPct)));
+            applyVfPosition();
+        });
+
+        const endVfDrag = (e) => {
+            if (!vfDragging) return;
+            vfDragging = false;
+            try { vfViewport.releasePointerCapture(e.pointerId); } catch (err) {}
+        };
+        vfViewport.addEventListener('pointerup', endVfDrag);
+        vfViewport.addEventListener('pointercancel', endVfDrag);
+
+        document.getElementById('vf-center-btn').addEventListener('click', () => {
+            vfFocalX = 50; vfFocalY = 50; applyVfPosition();
+        });
+        document.getElementById('vf-cancel-btn').addEventListener('click', () => {
+            vfModal.classList.remove('open');
+            vfCallback = null;
+        });
+        vfModal.addEventListener('click', (e) => {
+            if (e.target === vfModal) {
+                vfModal.classList.remove('open');
+                vfCallback = null;
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (albumModal.classList.contains('open')) { closeAlbumPicker(); return; }
+            if (vfModal.classList.contains('open')) { vfModal.classList.remove('open'); vfCallback = null; return; }
+            if (mlbEl.classList.contains('show')) { mlbEl.classList.remove('show'); renderMirrorGallery(); return; }
+            if (document.getElementById('trash-drawer').classList.contains('open')) {
+                document.getElementById('trash-drawer').classList.remove('open');
+            }
+        });
+        document.getElementById('vf-apply-btn').addEventListener('click', () => {
+            const focalStr = `${Math.round(vfFocalX)}% ${Math.round(vfFocalY)}%`;
+            vfModal.classList.remove('open');
+            markDirty(true);
+            if (vfCallback) vfCallback(focalStr);
+            vfCallback = null;
+        });
+
+        // ==========================================
+        // 鏡像渲染與「快點兩下（Double-Click）」原地改字引擎
+        // ==========================================
+        function pickLang(enVal, zhVal) {
+            return editLang === 'zh' ? (zhVal || enVal || '') : (enVal || zhVal || '');
+        }
+
+        function setLangField(obj, keyBase, val) {
+            if (editLang === 'zh') obj[keyBase + 'Zh'] = val;
+            else obj[keyBase + 'En'] = val;
+            markDirty(true);
+        }
+
+        function renderMirror() {
+            const isCat = ['people', 'things', 'place'].includes(currentMirrorView);
+            const isMoment = currentMirrorView === 'moment';
+            const isAbout = currentMirrorView === 'about';
+            const isAll = currentMirrorView === 'all';
+
+            document.documentElement.setAttribute('data-site-lang', editLang);
+            document.querySelectorAll('#edit-lang-btn .lang-opt').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === editLang);
+            });
+
+            document.getElementById('cover-hero').classList.toggle('hide', !isAll);
+            document.getElementById('frontpage').classList.toggle('hide', !isAll);
+            document.getElementById('series-hero').classList.toggle('hide', !isCat);
+            document.getElementById('mirror-moment-banner').classList.toggle('show', isMoment);
+            document.getElementById('gallery-main').style.display = isAbout ? 'none' : 'block';
+            document.getElementById('about').style.display = (isAll || isAbout) ? 'block' : 'none';
+            document.getElementById('import-legacy-btn').style.display = isCat ? 'inline-block' : 'none';
+
+            // 首頁封面與雙幕
+            const hImg = document.getElementById('m-hero-img');
+            hImg.src = resolveSrc(state.home.heroImage);
+            hImg.style.objectPosition = state.home.heroFocal || '50% 55%';
+
+            ['act1', 'act2'].forEach((act, i) => {
+                const n = i + 1;
+                const d = state.home[act];
+                document.getElementById(`m-act${n}-img`).src = resolveSrc(d.image);
+                document.getElementById(`m-act${n}-plate`).textContent = pickLang(d.plateEn, d.plateZh);
+                document.getElementById(`m-act${n}-index`).textContent = pickLang(d.indexEn, d.indexZh);
+                const tEl = document.getElementById(`m-act${n}-title`);
+                tEl.classList.toggle('title-zh', editLang === 'zh');
+                tEl.innerHTML = formatRichHtml(pickLang(d.titleEn, d.titleZh));
+                const pEl = document.getElementById(`m-act${n}-prose`);
+                pEl.classList.toggle('prose-zh', editLang === 'zh');
+                pEl.innerHTML = formatRichHtml(pickLang(d.proseEn, d.proseZh));
+                document.getElementById(`m-act${n}-sub`).textContent = pickLang(d.subEn, d.subZh);
+            });
+
+            // 分類大封面與舊照匯入提示
+            const legacyBanner = document.getElementById('legacy-banner');
+            if (isCat) {
+                const cfg = state.galleries[currentMirrorView];
+                const sImg = document.getElementById('m-series-img');
+                sImg.src = resolveSrc(cfg.cover);
+                sImg.style.objectPosition = cfg.coverFocal || '50% 35%';
+                document.getElementById('m-series-title').textContent = pickLang(cfg.titleEn, cfg.titleZh);
+                document.getElementById('m-series-desc').textContent = pickLang(cfg.descEn, cfg.descZh);
+                legacyBanner.classList.toggle('show', cfg.useLegacyFolder !== false);
+            } else {
+                legacyBanner.classList.remove('show');
+            }
+
+            // Moment 標語
+            if (isMoment) {
+                document.getElementById('m-moment-top').innerHTML = formatRichHtml(pickLang(state.moment.headlineTopEn, state.moment.headlineTopZh));
+                document.getElementById('m-moment-bottom').innerHTML = formatRichHtml(pickLang(state.moment.headlineBottomEn, state.moment.headlineBottomZh));
+            }
+
+            // About（INFO 區塊）
+            const ab = state.about;
+            const aImg = document.getElementById('m-about-img');
+            aImg.src = resolveSrc(ab.avatar);
+            aImg.style.objectPosition = ab.avatarFocal || '50% 30%';
+            document.getElementById('m-about-eyebrow').textContent = pickLang(ab.eyebrowEn, ab.eyebrowZh);
+            document.getElementById('m-about-title').innerHTML = formatRichHtml(pickLang(ab.titleEn, ab.titleZh));
+            document.getElementById('m-about-sub').textContent = pickLang(ab.subtitleEn, ab.subtitleZh);
+            document.getElementById('m-about-body').textContent = pickLang(ab.bodyEn, ab.bodyZh);
+            document.getElementById('m-about-ig').textContent = ab.instagramHandle || '';
+            document.getElementById('m-about-mail').textContent = ab.email || '';
+
+            if (!isAbout) renderMirrorGallery();
+            renderTrashDrawer();
+            updateMirrorHeaderStyle();
+        }
+
+        // 雙擊原地編輯 ＋ 純文字貼上過濾 ＋ Esc 退出
+        const MULTILINE_SUFFIXES = ['.title', '.prose', '.body', '.desc', 'headlineTop', 'headlineBottom'];
+
+        function saveEditableElement(el) {
+            const path = el.getAttribute('data-edit-path');
+            if (!path) return;
+            const isRich = path.endsWith('.title') || path.endsWith('.prose') || path.endsWith('headlineTop') || path.endsWith('headlineBottom');
+            const val = isRich ? htmlToRichString(el) : (path.endsWith('.body') ? el.innerText.trim() : el.textContent.trim());
+
+            if (path.startsWith('act1.') || path.startsWith('act2.')) {
+                const [act, k] = path.split('.');
+                setLangField(state.home[act], k, val);
+            } else if (path.startsWith('series.')) {
+                const k = path.split('.')[1];
+                if (['people', 'things', 'place'].includes(currentMirrorView)) {
+                    setLangField(state.galleries[currentMirrorView], k, val);
+                }
+            } else if (path.startsWith('moment.')) {
+                const k = path.split('.')[1];
+                setLangField(state.moment, k, val);
+            } else if (path.startsWith('about.')) {
+                const k = path.split('.')[1];
+                if (k === 'instagramHandle') {
+                    state.about.instagramHandle = val;
+                    const cleanHandle = val.replace(/^@+/, '').trim();
+                    if (cleanHandle && !/\s/.test(cleanHandle)) {
+                        state.about.instagramUrl = `https://www.instagram.com/${cleanHandle}/`;
+                    }
+                    markDirty(true);
+                } else if (k === 'email') {
+                    state.about.email = val;
+                    markDirty(true);
+                } else {
+                    setLangField(state.about, k, val);
+                }
+            }
+        }
+
+        document.querySelectorAll('[data-edit-path]').forEach(el => {
+            el.setAttribute('contenteditable', 'false');
+
+            el.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                if (el.getAttribute('contenteditable') === 'true') return;
+                el.setAttribute('contenteditable', 'true');
+                el.classList.add('is-editing');
+                el.focus();
+            });
+
+            el.addEventListener('blur', () => {
+                if (el.getAttribute('contenteditable') !== 'true') return;
+                saveEditableElement(el);
+                el.setAttribute('contenteditable', 'false');
+                el.classList.remove('is-editing');
+            });
+
+            el.addEventListener('keydown', (e) => {
+                if (el.getAttribute('contenteditable') !== 'true') return;
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    el.blur();
+                    return;
+                }
+                const path = el.getAttribute('data-edit-path') || '';
+                const allowMultiline = MULTILINE_SUFFIXES.some(s => path.endsWith(s));
+                if (e.key === 'Enter' && !allowMultiline) {
+                    e.preventDefault();
+                    el.blur();
+                }
+            });
+
+            // 強制純文字貼上，避免外部 HTML 樣式汙染前台排版
+            el.addEventListener('paste', (e) => {
+                if (el.getAttribute('contenteditable') !== 'true') return;
+                e.preventDefault();
+                const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+                if (document.queryCommandSupported && document.queryCommandSupported('insertText')) {
+                    document.execCommand('insertText', false, text);
+                } else {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount) {
+                        const range = sel.getRangeAt(0);
+                        range.deleteContents();
+                        range.insertNode(document.createTextNode(text));
+                        range.collapse(false);
+                    }
+                }
+            });
+        });
+
+        // ==========================================
+        // 尋找既有照片的圖說與 EXIF（避免挑選精選時遺失原本寫好的資料）
+        // ==========================================
+        function findPhotoMetaInState(publicPath) {
+            const target = normalizePublicPath(publicPath).toLowerCase();
+            const pools = [
+                state.home.featuredPhotos || [],
+                state.galleries.people.photos || [],
+                state.galleries.things.photos || [],
+                state.galleries.place.photos || [],
+                state.moment.photos || []
+            ];
+            for (const arr of pools) {
+                const hit = arr.find(p => normalizePublicPath(p.image).toLowerCase() === target);
+                if (hit) return { ...hit, image: normalizePublicPath(publicPath) };
+            }
+            const cat = classifyRepoImagePath(target.replace(/^\.\//, ''));
+            const norm = normalizePublicPath(publicPath);
+            const exif = uploadedExifMap.get(norm) || '';
+            return {
+                image: norm,
+                captionEn: `${cat.toUpperCase()} · SELECTED PLATE`,
+                captionZh: `${ZH_CAT_MAP[cat] || '精選'} · 圖錄`,
+                metaEn: exif,
+                metaZh: exif
+            };
+        }
+
+        // ==========================================
+        // 鏡像三欄無框瀑布流（首頁精選自選 ＋ 分類頁作品管理）
+        // ==========================================
+        function renderMirrorGallery() {
+            const gallery = document.getElementById('m-gallery');
+            const isAll = currentMirrorView === 'all';
+            const isCatOrMoment = ['people', 'things', 'place', 'moment'].includes(currentMirrorView);
+
+            if (!Array.isArray(state.home.featuredPhotos)) state.home.featuredPhotos = [];
+
+            const list = isAll
+                ? state.home.featuredPhotos
+                : (currentMirrorView === 'moment' ? state.moment.photos : state.galleries[currentMirrorView].photos);
+
+            document.getElementById('m-pick-featured-btn').style.display = isAll ? 'inline-block' : 'none';
+            document.getElementById('m-batch-upload-btn').style.display = isCatOrMoment ? 'inline-block' : 'none';
+
+            document.getElementById('m-gallery-label').textContent = isAll
+                ? 'SELECTED PLATES · 首頁精選影像圖錄（拖曳排序 · 點擊進燈箱改圖說）'
+                : `${currentMirrorView.toUpperCase()} · 拖曳照片排序 · 點擊進燈箱改圖說與 EXIF`;
+            document.getElementById('m-gallery-count').textContent = `${list.length} PLATES`;
+
+            const colCount = window.innerWidth <= 640 ? 2 : 3;
+            gallery.innerHTML = '';
+            const cols = Array.from({ length: colCount }, () => {
+                const c = document.createElement('div');
+                c.className = 'masonry-col';
+                gallery.appendChild(c);
+                return c;
+            });
+
+            let colCursor = 0;
+            const addToCol = (node) => {
+                cols[colCursor % colCount].appendChild(node);
+                colCursor++;
+            };
+
+            // 首格快捷動作卡
+            const slot = document.createElement('div');
+            slot.className = 'upload-slot-card';
+            if (isAll) {
+                slot.innerHTML = `<span style="font-size:1.7rem; font-weight:300;">+</span><span>從相簿挑選精選</span><span class="upload-slot-sub">${list.length ? '點擊增減首頁精選作品' : '目前為空，前台將暫用自動保底'}</span>`;
+                slot.addEventListener('click', openFeaturedAlbumPicker);
+            } else {
+                slot.innerHTML = `<span style="font-size:1.7rem; font-weight:300;">+</span><span>UPLOAD PHOTO</span><span class="upload-slot-sub">自動讀取 EXIF 並轉 WebP</span>`;
+                slot.addEventListener('click', () => document.getElementById('hidden-gallery-files').click());
+            }
+            addToCol(slot);
+
+            let dragFrom = null;
+            list.forEach((photo, idx) => {
+                const card = document.createElement('div');
+                card.className = 'mirror-photo-card';
+                card.draggable = true;
+
+                card.addEventListener('dragstart', (e) => {
+                    dragFrom = idx;
+                    card.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    try { e.dataTransfer.setData('text/plain', String(idx)); } catch (err) {}
+                });
+                card.addEventListener('dragend', () => {
+                    card.classList.remove('dragging');
+                    gallery.querySelectorAll('.mirror-photo-card.drag-over').forEach(el => el.classList.remove('drag-over'));
+                });
+                card.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    card.classList.add('drag-over');
+                });
+                card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+                card.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    card.classList.remove('drag-over');
+                    if (dragFrom === null || dragFrom === idx) return;
+                    const moved = list.splice(dragFrom, 1)[0];
+                    list.splice(idx, 0, moved);
+                    dragFrom = null;
+                    markDirty(true);
+                    renderMirrorGallery();
+                });
+
+                const img = document.createElement('img');
+                img.src = resolveSrc(photo.image);
+                img.alt = photo.captionEn || '';
+                img.loading = 'lazy';
+                img.draggable = false; // 關鍵：避免瀏覽器原生拖曳圖片攔截卡片排序
+                img.addEventListener('click', () => openMirrorLightbox(list, idx));
+
+                const badge = document.createElement('span');
+                badge.className = 'mirror-card-index';
+                badge.textContent = `#${String(idx + 1).padStart(2, '0')}`;
+
+                card.appendChild(img);
+                card.appendChild(badge);
+
+                if (photo.metaEn || photo.metaZh) {
+                    const exifDot = document.createElement('span');
+                    exifDot.className = 'mirror-exif-dot';
+                    exifDot.textContent = 'EXIF';
+                    card.appendChild(exifDot);
+                }
+
+                const tools = document.createElement('div');
+                tools.className = 'mirror-card-tools';
+
+                const prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
+                prevBtn.className = 'mirror-mini-btn';
+                prevBtn.textContent = '←';
+                prevBtn.title = '往前移';
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (idx === 0) return;
+                    const moved = list.splice(idx, 1)[0];
+                    list.splice(idx - 1, 0, moved);
+                    markDirty(true);
+                    renderMirrorGallery();
+                });
+
+                const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
+                nextBtn.className = 'mirror-mini-btn';
+                nextBtn.textContent = '→';
+                nextBtn.title = '往後移';
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (idx >= list.length - 1) return;
+                    const moved = list.splice(idx, 1)[0];
+                    list.splice(idx + 1, 0, moved);
+                    markDirty(true);
+                    renderMirrorGallery();
+                });
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'mirror-mini-btn';
+                editBtn.textContent = '燈箱';
+                editBtn.addEventListener('click', (e) => { e.stopPropagation(); openMirrorLightbox(list, idx); });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'mirror-mini-btn del';
+                delBtn.textContent = isAll ? '移出' : '回收';
+                delBtn.title = isAll ? '僅從首頁精選移出（不刪除原檔）' : '移入 GitHub 回收站';
+                delBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isAll) {
+                        list.splice(idx, 1);
+                        markDirty(true);
+                        renderMirrorGallery();
+                        toast('已從首頁精選移出（原分類照片仍完整保留）。');
+                    } else {
+                        movePhotoToTrash(list, idx, currentMirrorView);
+                    }
+                });
+
+                tools.appendChild(prevBtn);
+                tools.appendChild(nextBtn);
+                tools.appendChild(editBtn);
+                tools.appendChild(delBtn);
+                card.appendChild(tools);
+
+                addToCol(card);
+            });
+        }
+
+        function openFeaturedAlbumPicker() {
+            const currentPaths = (state.home.featuredPhotos || []).map(p => p.image);
+            openAlbumPicker({
+                mode: 'multi',
+                title: '精選影像圖錄 · 多選挑片（不限張數）',
+                defaultCat: 'all',
+                uploadFolder: 'people',
+                initialSelection: currentPaths,
+                onConfirm: (pickedPaths) => {
+                    state.home.featuredPhotos = pickedPaths.map(p => findPhotoMetaInState(p));
+                    markDirty(true);
+                    renderMirrorGallery();
+                    toast(`已更新首頁精選圖錄（共 ${pickedPaths.length} 張），可拖曳卡片調整順序。`);
+                }
+            });
+        }
+
+        document.getElementById('m-pick-featured-btn').addEventListener('click', openFeaturedAlbumPicker);
+        document.getElementById('m-batch-upload-btn').addEventListener('click', () => {
+            document.getElementById('hidden-gallery-files').click();
+        });
+
+        // ==========================================
+        // 舊資料夾一鍵匯入
+        // ==========================================
+        async function importLegacyFolderForCurrentCat() {
+            if (!['people', 'things', 'place'].includes(currentMirrorView)) return;
+            const cat = currentMirrorView;
+            const cfg = state.galleries[cat];
+            toast(`正在掃描 GitHub images/${cat} 資料夾...`, 0);
+
+            try {
+                const contents = await ghApi(`/contents/images/${cat}?ref=${encodeURIComponent(activeSession.branch)}`);
+                const files = (Array.isArray(contents) ? contents : [])
+                    .filter(f => f.type === 'file' && /\.(jpe?g|png|webp|avif)$/i.test(f.name))
+                    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+                const existingSet = new Set(cfg.photos.map(p => (p.image || '').replace(/^\.\//, '').toLowerCase()));
+                const trashSet = new Set(trashItems.map(t => (t.fromPath || '').toLowerCase()));
+                let added = 0;
+
+                files.forEach(f => {
+                    const rel = `images/${cat}/${f.name}`;
+                    if (existingSet.has(rel.toLowerCase()) || trashSet.has(rel.toLowerCase())) return;
+                    existingSet.add(rel.toLowerCase());
+                    const num = String(cfg.photos.length + 1).padStart(2, '0');
+                    cfg.photos.push({
+                        image: `./${rel}`,
+                        captionEn: `${cat.toUpperCase()} · PLATE ${num}`,
+                        captionZh: `${ZH_CAT_MAP[cat] || cat} · 圖錄 ${num}`,
+                        metaEn: '',
+                        metaZh: ''
+                    });
+                    added++;
+                });
+
+                cfg.useLegacyFolder = false;
+                markDirty(true);
+                renderMirror();
+                toast(`已匯入 ${added} 張舊照，現在可自由排序、改備註或移入回收站。`);
+            } catch (err) {
+                toast('掃描失敗：' + err.message, 4500);
+            }
+        }
+
+        document.getElementById('import-legacy-btn').addEventListener('click', importLegacyFolderForCurrentCat);
+        document.getElementById('banner-import-btn').addEventListener('click', importLegacyFolderForCurrentCat);
+
+        // ==========================================
+        // GitHub 回收站機制（images/_trash/ + 防衝突保護）
+        // ==========================================
+        function movePhotoToTrash(list, idx, catKey) {
             const removed = list.splice(idx, 1)[0];
             if (!removed) return;
             const cleanRel = (removed.image || '').replace(/^\.\//, '');
 
-            // 剛上傳尚未發布的圖片：直接從待上傳佇列移除即可
+            // 從雲端相簿暫存與首頁精選中同步移除，避免發布後首頁破圖
+            cloudAlbumPhotos = cloudAlbumPhotos.filter(p => p.repoPath.toLowerCase() !== cleanRel.toLowerCase());
+            if (Array.isArray(state.home.featuredPhotos)) {
+                state.home.featuredPhotos = state.home.featuredPhotos.filter(
+                    p => normalizePublicPath(p.image).replace(/^\.\//, '').toLowerCase() !== cleanRel.toLowerCase()
+                );
+            }
+
+            // 若是本機剛上傳還沒推上 GitHub 的暫存，直接取消上傳即可
             if (pendingUploads.has(cleanRel)) {
                 pendingUploads.delete(cleanRel);
                 markDirty(true);
-                renderPhotoGrid(containerEl, list, catKey);
-                showStatus('已移除尚未發布的新增照片。');
+                renderMirrorGallery();
+                toast('已移除尚未發布的新增照片。');
                 return;
             }
 
@@ -1327,7 +2415,7 @@
             const subFolder = ['people', 'things', 'place'].includes(catKey) ? catKey : 'moment';
             const trashRepoPath = `images/_trash/${subFolder}/${fileName}`;
 
-            // 防護：避免同一輪發布中出現「同時還原又刪除」的衝突
+            // 防護：避免同輪發布出現「同時還原又刪除」的樹狀衝突
             pendingMoves.delete(trashRepoPath);
 
             trashItems.unshift({
@@ -1344,9 +2432,9 @@
             });
 
             markDirty(true);
-            renderPhotoGrid(containerEl, list, catKey);
+            renderMirrorGallery();
             renderTrashDrawer();
-            showStatus('已移入回收站（發布後將安全搬移至 images/_trash/）。');
+            toast('已移入回收站（發布後將安全搬移至 images/_trash/）。');
         }
 
         function renderTrashDrawer() {
@@ -1362,12 +2450,12 @@
                 row.className = 'trash-row';
 
                 const img = document.createElement('img');
-                img.src = resolvePreviewSrc(item.image);
+                img.src = resolveSrc(item.image);
                 img.alt = '';
                 img.onerror = function() {
                     if (!this.dataset.fallback && item.fromPath) {
                         this.dataset.fallback = '1';
-                        this.src = resolvePreviewSrc('./' + item.fromPath);
+                        this.src = resolveSrc('./' + item.fromPath);
                     }
                 };
 
@@ -1380,12 +2468,13 @@
 
                 const restoreBtn = document.createElement('button');
                 restoreBtn.type = 'button';
-                restoreBtn.className = 'btn btn-gold btn-sm';
+                restoreBtn.className = 'dock-btn gold';
                 restoreBtn.textContent = '還原';
                 restoreBtn.addEventListener('click', () => {
                     trashItems.splice(idx, 1);
-                    const isCat = ['people', 'things', 'place'].includes(item.category);
-                    const targetArr = isCat ? state.galleries[item.category].photos : state.moment.photos;
+                    const targetArr = ['people', 'things', 'place'].includes(item.category)
+                        ? state.galleries[item.category].photos
+                        : state.moment.photos;
                     targetArr.unshift({
                         image: `./${item.fromPath}`,
                         captionEn: item.captionEn,
@@ -1393,14 +2482,14 @@
                         metaEn: item.metaEn,
                         metaZh: item.metaZh
                     });
+                    if (item.fromPath) registerPhotoInCloudAlbum(item.fromPath);
                     if (item.trashPath && item.fromPath && item.trashPath !== item.fromPath) {
                         pendingMoves.set(item.trashPath, item.fromPath);
                     }
                     markDirty(true);
-                    const listEl = document.getElementById(isCat ? `${item.category}-photo-list` : 'moment-photo-list');
-                    if (listEl) renderPhotoGrid(listEl, targetArr, item.category);
+                    renderMirrorGallery();
                     renderTrashDrawer();
-                    showStatus('已還原至原分類清單，記得按右上角「發布更新」。');
+                    toast('已還原至原分類清單，記得按「發布更新」。');
                 });
 
                 row.appendChild(img);
@@ -1418,379 +2507,238 @@
         });
 
         // ==========================================
-        // 作品卡片網格（修正圖片拖曳攔截 + 視覺落點 + 快捷左右排序）
+        // 鏡像燈箱（圖說與 EXIF 即時編修）
         // ==========================================
-        function renderPhotoGrid(containerEl, list, catKey) {
-            if (!containerEl) return;
-            containerEl.innerHTML = '';
-            if (!list.length) {
-                containerEl.innerHTML = `<p class="hint" style="padding:18px 0;">此清單目前沒有照片。請點擊上方「掃描並匯入舊資料夾照片」或「上傳新作品」。</p>`;
-                return;
+        const mlbEl = document.getElementById('mirror-lightbox');
+        const mlbImg = document.getElementById('mlb-img');
+        const mlbCapEn = document.getElementById('mlb-cap-en');
+        const mlbCapZh = document.getElementById('mlb-cap-zh');
+        const mlbMeta = document.getElementById('mlb-meta');
+
+        function syncLightboxFields() {
+            const item = lbList[lbIndex];
+            if (!item) return;
+            document.getElementById('mlb-plate-id').textContent = `PLATE ${String(lbIndex + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
+            mlbImg.src = resolveSrc(item.image);
+            mlbCapEn.value = item.captionEn || '';
+            mlbCapZh.value = item.captionZh || '';
+            mlbMeta.value = editLang === 'zh' ? (item.metaZh || item.metaEn || '') : (item.metaEn || item.metaZh || '');
+        }
+
+        function openMirrorLightbox(list, idx) {
+            lbList = list;
+            lbIndex = idx;
+            syncLightboxFields();
+            mlbEl.classList.add('show');
+        }
+
+        function bindLbInput(inp, setter) {
+            inp.addEventListener('input', () => {
+                const item = lbList[lbIndex];
+                if (!item) return;
+                setter(item, inp.value);
+                markDirty(true);
+            });
+        }
+        bindLbInput(mlbCapEn, (it, v) => { it.captionEn = v; });
+        bindLbInput(mlbCapZh, (it, v) => { it.captionZh = v; });
+        bindLbInput(mlbMeta, (it, v) => {
+            if (editLang === 'zh') it.metaZh = v;
+            else it.metaEn = v;
+        });
+
+        document.getElementById('mlb-prev-btn').addEventListener('click', () => {
+            if (!lbList.length) return;
+            lbIndex = (lbIndex - 1 + lbList.length) % lbList.length;
+            syncLightboxFields();
+        });
+        document.getElementById('mlb-next-btn').addEventListener('click', () => {
+            if (!lbList.length) return;
+            lbIndex = (lbIndex + 1) % lbList.length;
+            syncLightboxFields();
+        });
+        document.getElementById('mlb-close-btn').addEventListener('click', () => {
+            mlbEl.classList.remove('show');
+            renderMirrorGallery();
+        });
+
+        // ==========================================
+        // 封面、雙幕與形象照：全面接軌 IG 雲端相簿選片器
+        // ==========================================
+        document.getElementById('m-reframe-hero-btn').addEventListener('click', () => {
+            openViewfinder(state.home.heroImage, state.home.heroFocal, '首頁主封面 · 拖曳底層照片對位', 'wide', (focal) => {
+                state.home.heroFocal = focal;
+                document.getElementById('m-hero-img').style.objectPosition = focal;
+            });
+        });
+        document.getElementById('m-replace-hero-btn').addEventListener('click', () => {
+            openAlbumPicker({
+                mode: 'single',
+                title: '更換首頁主封面 · 從相簿挑選或上傳',
+                defaultCat: 'covers',
+                uploadFolder: 'place',
+                initialSelection: [state.home.heroImage],
+                onConfirm: ([picked]) => {
+                    if (!picked) return;
+                    state.home.heroImage = picked;
+                    document.getElementById('m-hero-img').src = resolveSrc(picked);
+                    markDirty(true);
+                    openViewfinder(picked, state.home.heroFocal, '首頁主封面 · 拖曳底層照片對位', 'wide', (focal) => {
+                        state.home.heroFocal = focal;
+                        document.getElementById('m-hero-img').style.objectPosition = focal;
+                    });
+                }
+            });
+        });
+
+        document.getElementById('m-reframe-series-btn').addEventListener('click', () => {
+            const cfg = state.galleries[currentMirrorView];
+            if (!cfg) return;
+            openViewfinder(cfg.cover, cfg.coverFocal, `${cfg.titleZh || cfg.titleEn} 封面 · 拖曳底層照片對位`, 'wide', (focal) => {
+                cfg.coverFocal = focal;
+                document.getElementById('m-series-img').style.objectPosition = focal;
+            });
+        });
+        document.getElementById('m-replace-series-btn').addEventListener('click', () => {
+            const cfg = state.galleries[currentMirrorView];
+            if (!cfg) return;
+            openAlbumPicker({
+                mode: 'single',
+                title: `更換 ${cfg.titleZh || cfg.titleEn} 系列封面`,
+                defaultCat: currentMirrorView,
+                uploadFolder: currentMirrorView,
+                initialSelection: [cfg.cover],
+                onConfirm: ([picked]) => {
+                    if (!picked) return;
+                    cfg.cover = picked;
+                    document.getElementById('m-series-img').src = resolveSrc(picked);
+                    markDirty(true);
+                    openViewfinder(picked, cfg.coverFocal, `${cfg.titleZh || cfg.titleEn} 封面 · 拖曳底層照片對位`, 'wide', (focal) => {
+                        cfg.coverFocal = focal;
+                        document.getElementById('m-series-img').style.objectPosition = focal;
+                    });
+                }
+            });
+        });
+
+        document.getElementById('m-replace-act1-btn').addEventListener('click', () => {
+            openAlbumPicker({
+                mode: 'single',
+                title: '更換第 1 幕敘事照片（Act 01）',
+                defaultCat: 'people',
+                uploadFolder: 'people',
+                initialSelection: [state.home.act1.image],
+                onConfirm: ([picked]) => {
+                    if (!picked) return;
+                    state.home.act1.image = picked;
+                    document.getElementById('m-act1-img').src = resolveSrc(picked);
+                    markDirty(true);
+                    toast('已更新第 1 幕照片。');
+                }
+            });
+        });
+
+        document.getElementById('m-replace-act2-btn').addEventListener('click', () => {
+            openAlbumPicker({
+                mode: 'single',
+                title: '更換第 2 幕敘事照片（Act 02）',
+                defaultCat: 'place',
+                uploadFolder: 'place',
+                initialSelection: [state.home.act2.image],
+                onConfirm: ([picked]) => {
+                    if (!picked) return;
+                    state.home.act2.image = picked;
+                    document.getElementById('m-act2-img').src = resolveSrc(picked);
+                    markDirty(true);
+                    toast('已更新第 2 幕照片。');
+                }
+            });
+        });
+
+        document.getElementById('m-reframe-about-btn').addEventListener('click', () => {
+            openViewfinder(state.about.avatar, state.about.avatarFocal, '關於宣言形象照 · 拖曳底層照片對位', 'avatar', (focal) => {
+                state.about.avatarFocal = focal;
+                document.getElementById('m-about-img').style.objectPosition = focal;
+            });
+        });
+        document.getElementById('m-replace-about-btn').addEventListener('click', () => {
+            openAlbumPicker({
+                mode: 'single',
+                title: '更換 INFO 個人形象照',
+                defaultCat: 'people',
+                uploadFolder: 'people',
+                initialSelection: [state.about.avatar],
+                onConfirm: ([picked]) => {
+                    if (!picked) return;
+                    state.about.avatar = picked;
+                    document.getElementById('m-about-img').src = resolveSrc(picked);
+                    markDirty(true);
+                    openViewfinder(picked, state.about.avatarFocal, '關於宣言形象照 · 拖曳底層照片對位', 'avatar', (focal) => {
+                        state.about.avatarFocal = focal;
+                        document.getElementById('m-about-img').style.objectPosition = focal;
+                    });
+                }
+            });
+        });
+
+        // 分類畫廊批次上傳
+        document.getElementById('hidden-gallery-files').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            e.target.value = '';
+            if (!files.length) return;
+
+            const folder = ['people', 'things', 'place', 'moment'].includes(currentMirrorView) ? currentMirrorView : 'people';
+            const targetArr = currentMirrorView === 'moment' ? state.moment.photos : state.galleries[folder].photos;
+            toast(`正在讀取 EXIF 並壓縮 ${files.length} 張照片...`, 0);
+
+            let exifHitCount = 0;
+            for (const f of files) {
+                const { path, exifNote } = await fileToCategoryWebP(f, folder);
+                if (exifNote) exifHitCount++;
+                const num = String(targetArr.length + 1).padStart(2, '0');
+                targetArr.unshift({
+                    image: path,
+                    captionEn: `${folder.toUpperCase()} · PLATE ${num}`,
+                    captionZh: `${ZH_CAT_MAP[folder] || folder} · 圖錄 ${num}`,
+                    metaEn: exifNote,
+                    metaZh: exifNote
+                });
             }
+            markDirty(true);
+            renderMirrorGallery();
+            toast(`已新增 ${files.length} 張照片（自動讀取 ${exifHitCount} 張 EXIF），已歸位至 images/${folder}/。`);
+        });
 
-            let dragIdx = null;
-
-            list.forEach((item, idx) => {
-                const card = document.createElement('div');
-                card.className = 'photo-item';
-                card.draggable = true;
-
-                card.addEventListener('dragstart', (e) => {
-                    // 若正在編輯文字輸入框，不觸發卡片拖曳
-                    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
-                        e.preventDefault();
-                        return;
-                    }
-                    dragIdx = idx;
-                    card.classList.add('dragging');
-                    e.dataTransfer.effectAllowed = 'move';
-                    try { e.dataTransfer.setData('text/plain', String(idx)); } catch (err) {}
+        // ==========================================
+        // 頁首分頁切換與語系切換
+        // ==========================================
+        document.querySelectorAll('[data-view]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (document.activeElement && document.activeElement.hasAttribute('data-edit-path')) {
+                    document.activeElement.blur();
+                }
+                const target = btn.getAttribute('data-view');
+                currentMirrorView = target;
+                document.querySelectorAll('#mirror-header .filter-btn').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-view') === target);
                 });
-                card.addEventListener('dragend', () => {
-                    card.classList.remove('dragging');
-                    containerEl.querySelectorAll('.photo-item.drag-over').forEach(el => el.classList.remove('drag-over'));
-                });
-                card.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = 'move';
-                    card.classList.add('drag-over');
-                });
-                card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
-                card.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    card.classList.remove('drag-over');
-                    if (dragIdx === null || dragIdx === idx) return;
-                    const moved = list.splice(dragIdx, 1)[0];
-                    list.splice(idx, 0, moved);
-                    dragIdx = null;
-                    markDirty(true);
-                    renderPhotoGrid(containerEl, list, catKey);
-                });
-
-                card.innerHTML = `
-                    <div class="photo-thumb-wrap">
-                        <img src="${resolvePreviewSrc(item.image)}" alt="" draggable="false" loading="lazy">
-                        <span class="photo-badge">#${idx + 1} · 拖曳排序</span>
-                        <div class="photo-actions">
-                            <button type="button" class="photo-mini-btn move-prev" title="往前移">←</button>
-                            <button type="button" class="photo-mini-btn move-next" title="往後移">→</button>
-                            <button type="button" class="photo-mini-btn del" title="移入回收站">回收</button>
-                        </div>
-                        <span class="photo-path-tag">${item.image || ''}</span>
-                    </div>
-                    <div class="photo-fields">
-                        <input type="text" data-k="captionEn" placeholder="英文圖說 (e.g. PEOPLE · PLATE 01)">
-                        <input type="text" data-k="captionZh" placeholder="中文圖說 (e.g. 人物 · 圖錄 01)">
-                        <input type="text" data-k="metaEn" placeholder="EXIF / 視角備註 EN（自動讀取或手填）">
-                        <input type="text" data-k="metaZh" placeholder="EXIF / 視角備註 中文（自動讀取或手填）">
-                    </div>
-                `;
-
-                card.querySelector('.move-prev').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    if (idx === 0) return;
-                    const moved = list.splice(idx, 1)[0];
-                    list.splice(idx - 1, 0, moved);
-                    markDirty(true);
-                    renderPhotoGrid(containerEl, list, catKey);
-                });
-                card.querySelector('.move-next').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    if (idx >= list.length - 1) return;
-                    const moved = list.splice(idx, 1)[0];
-                    list.splice(idx + 1, 0, moved);
-                    markDirty(true);
-                    renderPhotoGrid(containerEl, list, catKey);
-                });
-                card.querySelector('.del').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    movePhotoToTrash(list, idx, catKey, containerEl);
-                });
-
-                card.querySelectorAll('input[data-k]').forEach(inp => {
-                    const k = inp.getAttribute('data-k');
-                    inp.value = item[k] || '';
-                    inp.addEventListener('input', () => {
-                        item[k] = inp.value;
-                        markDirty(true);
-                    });
-                });
-
-                containerEl.appendChild(card);
+                renderMirror();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
-        }
+        });
 
-        // ==========================================
-        // 掃描並匯入 GitHub 舊資料夾所有照片
-        // ==========================================
-        async function scanAndImportLegacyFolder(catKey, silent = false) {
-            const isCat = ['people', 'things', 'place'].includes(catKey);
-            const targetArr = isCat ? state.galleries[catKey].photos : state.moment.photos;
-            if (!silent) showStatus(`正在掃描 GitHub images/${catKey}/ 資料夾...`, 0);
-
-            try {
-                const contents = await ghApi(`/contents/images/${catKey}?ref=${encodeURIComponent(activeSession.branch)}`);
-                const files = (Array.isArray(contents) ? contents : [])
-                    .filter(f => f.type === 'file' && /\.(jpe?g|png|webp|avif)$/i.test(f.name))
-                    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-
-                const existingSet = new Set(targetArr.map(p => (p.image || '').replace(/^\.\//, '').toLowerCase()));
-                const trashSet = new Set(trashItems.map(t => (t.fromPath || '').toLowerCase()));
-                let added = 0;
-
-                files.forEach(f => {
-                    const rel = `images/${catKey}/${f.name}`;
-                    if (existingSet.has(rel.toLowerCase()) || trashSet.has(rel.toLowerCase())) return;
-                    existingSet.add(rel.toLowerCase());
-                    const num = String(targetArr.length + 1).padStart(2, '0');
-                    targetArr.push({
-                        image: `./${rel}`,
-                        captionEn: `${catKey.toUpperCase()} · PLATE ${num}`,
-                        captionZh: `${ZH_CAT_MAP[catKey] || catKey} · 圖錄 ${num}`,
-                        metaEn: '',
-                        metaZh: ''
-                    });
-                    added++;
-                });
-
-                if (isCat) {
-                    state.galleries[catKey].useLegacyFolder = false;
-                    buildCategoryPane(catKey, ZH_CAT_MAP[catKey]);
-                } else {
-                    renderPhotoGrid(document.getElementById('moment-photo-list'), targetArr, 'moment');
-                }
-
-                if (added > 0 || isCat) markDirty(true);
-                if (!silent) {
-                    showStatus(added > 0
-                        ? `已匯入 ${added} 張舊照片！現在可直接拖曳排序、編輯圖說或回收管理。`
-                        : `掃描完成，images/${catKey}/ 的照片都已經在清單內了。`, 4500);
-                }
-            } catch (err) {
-                if (!silent) showStatus(`掃描 images/${catKey}/ 失敗：` + err.message, 5000);
+        document.getElementById('edit-lang-btn').addEventListener('click', () => {
+            if (document.activeElement && document.activeElement.hasAttribute('data-edit-path')) {
+                document.activeElement.blur();
             }
-        }
-
-        function buildCategoryPane(catKey, labelZh) {
-            const pane = document.getElementById(`tab-${catKey}`);
-            const cfg = state.galleries[catKey];
-            const isLegacyPending = cfg.useLegacyFolder !== false || cfg.photos.length === 0;
-
-            pane.innerHTML = `
-                <div class="section-card">
-                    <h2 class="card-title">${labelZh}（${catKey.toUpperCase()}）封面與簡介</h2>
-                    <div class="grid-2">
-                        <div>
-                            <label>系列大封面路徑 / 上傳新封面（自動歸位至 images/${catKey}/）</label>
-                            <input type="text" id="${catKey}-cover" value="${cfg.cover || ''}">
-                            <input type="file" id="upload-${catKey}-cover" accept="image/*" style="margin-top:8px;">
-                            <label style="margin-top:10px;">封面焦點座標（直接在下方預覽圖按住拖曳）</label>
-                            <input type="text" id="${catKey}-coverFocal" value="${cfg.coverFocal || '50% 35%'}">
-                            <div class="focal-toolbar">
-                                <div class="focal-ratio-group">
-                                    <button type="button" class="focal-chip active" data-ratio-for="focal-box-${catKey}" data-ratio="wide">桌機 16:10</button>
-                                    <button type="button" class="focal-chip" data-ratio-for="focal-box-${catKey}" data-ratio="tall">手機 9:16</button>
-                                </div>
-                                <button type="button" class="focal-chip" id="reset-focal-${catKey}">置中 50% 50%</button>
-                            </div>
-                            <div class="focal-box" id="focal-box-${catKey}">
-                                <img id="preview-${catKey}-cover" src="${resolvePreviewSrc(cfg.cover)}" alt="" draggable="false">
-                                <div class="focal-grid-lines"></div>
-                                <div class="focal-dot" id="dot-${catKey}"></div>
-                                <span class="focal-hint-pill">按住拖曳調整構圖焦點</span>
-                            </div>
-                        </div>
-                        <div>
-                            <label>標題（英 / 中）</label>
-                            <div class="grid-2">
-                                <input type="text" id="${catKey}-titleEn" value="${cfg.titleEn || ''}">
-                                <input type="text" id="${catKey}-titleZh" value="${cfg.titleZh || ''}">
-                            </div>
-                            <label style="margin-top:10px;">引言描述（英 / 中）</label>
-                            <div class="grid-2">
-                                <textarea id="${catKey}-descEn">${cfg.descEn || ''}</textarea>
-                                <textarea id="${catKey}-descZh">${cfg.descZh || ''}</textarea>
-                            </div>
-                            <div class="grid-2" style="margin-top:10px;">
-                                <div>
-                                    <label>舊資料夾相容模式</label>
-                                    <select id="${catKey}-useLegacy">
-                                        <option value="true" ${cfg.useLegacyFolder !== false ? 'selected' : ''}>開啟（自動掃描編號檔）</option>
-                                        <option value="false" ${cfg.useLegacyFolder === false ? 'selected' : ''}>關閉（完全由下方清單控制排序與顯示）</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label>舊資料夾最大掃描張數</label>
-                                    <input type="number" id="${catKey}-legacyCount" value="${cfg.legacyCount || 30}">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="section-card">
-                    <h2 class="card-title">${labelZh} 作品管理（共 ${cfg.photos.length} 張）</h2>
-                    <div class="legacy-banner ${isLegacyPending ? '' : 'synced'}">
-                        <span>${isLegacyPending
-                            ? `尚未把 GitHub <code>images/${catKey}/</code> 裡的舊照片匯入清單！點擊右側按鈕，即可一次載入所有以前上傳的照片進行拖曳排序與管理。`
-                            : `已啟用統一清單管理模式（共 ${cfg.photos.length} 張）。如需補抓手動丟進 GitHub 資料夾的檔案，可隨時再掃描一次。`}</span>
-                        <button type="button" class="btn btn-gold btn-sm" id="scan-${catKey}-legacy-btn">一鍵掃描並匯入舊照片</button>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                        <label class="btn btn-gold" style="margin:0; cursor:pointer;">
-                            + 上傳新作品（自動讀 EXIF 轉 WebP）
-                            <input type="file" id="upload-${catKey}-photos" accept="image/*" multiple style="display:none;">
-                        </label>
-                        <span class="hint">按住卡片縮圖即可拖曳排序，或點擊 ← / → 微調位置；按「回收」會安全移入回收站。</span>
-                    </div>
-                    <div class="photo-list" id="${catKey}-photo-list"></div>
-                </div>
-            `;
-
-            const bind = (id, fn) => document.getElementById(id).addEventListener('input', (e) => { fn(e.target.value); markDirty(true); });
-            bind(`${catKey}-cover`, v => {
-                cfg.cover = v;
-                document.getElementById(`preview-${catKey}-cover`).src = resolvePreviewSrc(v);
-            });
-            bind(`${catKey}-coverFocal`, v => { cfg.coverFocal = v; });
-            bind(`${catKey}-titleEn`, v => { cfg.titleEn = v; });
-            bind(`${catKey}-titleZh`, v => { cfg.titleZh = v; });
-            bind(`${catKey}-descEn`, v => { cfg.descEn = v; });
-            bind(`${catKey}-descZh`, v => { cfg.descZh = v; });
-            document.getElementById(`${catKey}-useLegacy`).addEventListener('change', e => {
-                cfg.useLegacyFolder = e.target.value === 'true';
-                markDirty(true);
-            });
-            bind(`${catKey}-legacyCount`, v => { cfg.legacyCount = Number(v) || 30; });
-
-            bindFocalPicker(`focal-box-${catKey}`, `dot-${catKey}`, `${catKey}-coverFocal`, v => { cfg.coverFocal = v; });
-            bindRatioToggles(pane);
-
-            document.getElementById(`reset-focal-${catKey}`).addEventListener('click', () => {
-                cfg.coverFocal = '50% 50%';
-                document.getElementById(`${catKey}-coverFocal`).value = '50% 50%';
-                setFocalVisual(document.getElementById(`focal-box-${catKey}`), document.getElementById(`dot-${catKey}`), '50% 50%');
-                markDirty(true);
-            });
-
-            document.getElementById(`scan-${catKey}-legacy-btn`).addEventListener('click', () => {
-                scanAndImportLegacyFolder(catKey, false);
-            });
-
-            document.getElementById(`upload-${catKey}-cover`).addEventListener('change', async (e) => {
-                const file = e.target.files[0];
-                e.target.value = '';
-                if (!file) return;
-                showStatus('正在壓縮封面為 WebP...');
-                const { path } = await compressToCategoryWebP(file, catKey);
-                cfg.cover = path;
-                document.getElementById(`${catKey}-cover`).value = path;
-                document.getElementById(`preview-${catKey}-cover`).src = resolvePreviewSrc(path);
-                markDirty(true);
-                showStatus('封面已就緒，可直接在預覽圖拖曳焦點，完成後按「發布更新至 GitHub」。');
-            });
-
-            const listEl = document.getElementById(`${catKey}-photo-list`);
-            renderPhotoGrid(listEl, cfg.photos, catKey);
-
-            document.getElementById(`upload-${catKey}-photos`).addEventListener('change', async (e) => {
-                const files = Array.from(e.target.files || []);
-                e.target.value = '';
-                if (!files.length) return;
-                showStatus(`正在讀取 EXIF 並處理 ${files.length} 張照片...`, 0);
-                let exifHits = 0;
-                for (const f of files) {
-                    const { path, exifNote } = await compressToCategoryWebP(f, catKey);
-                    if (exifNote) exifHits++;
-                    const num = String(cfg.photos.length + 1).padStart(2, '0');
-                    cfg.photos.unshift({
-                        image: path,
-                        captionEn: `${catKey.toUpperCase()} · PLATE ${num}`,
-                        captionZh: `${labelZh} · 圖錄 ${num}`,
-                        metaEn: exifNote,
-                        metaZh: exifNote
-                    });
-                }
-                markDirty(true);
-                renderPhotoGrid(listEl, cfg.photos, catKey);
-                showStatus(`已加入 ${files.length} 張照片（自動讀取 ${exifHits} 張 EXIF），已歸位至 images/${catKey}/。`);
-            });
-        }
-
-        function hydrateFormFromState() {
-            document.getElementById('home-hero-img').value = state.home.heroImage || '';
-            document.getElementById('home-hero-focal').value = state.home.heroFocal || '50% 55%';
-            document.getElementById('preview-home-hero').src = resolvePreviewSrc(state.home.heroImage);
-            bindFocalPicker('focal-box-hero', 'dot-home-hero', 'home-hero-focal', v => { state.home.heroFocal = v; });
-
-            ['act1', 'act2'].forEach(act => {
-                const d = state.home[act];
-                document.getElementById(`${act}-image`).value = d.image || '';
-                document.getElementById(`${act}-plateEn`).value = d.plateEn || '';
-                document.getElementById(`${act}-plateZh`).value = d.plateZh || '';
-                document.getElementById(`${act}-titleEn`).value = d.titleEn || '';
-                document.getElementById(`${act}-titleZh`).value = d.titleZh || '';
-                document.getElementById(`${act}-proseEn`).value = d.proseEn || '';
-                document.getElementById(`${act}-proseZh`).value = d.proseZh || '';
-            });
-
-            buildCategoryPane('people', '人物');
-            buildCategoryPane('things', '靜物');
-            buildCategoryPane('place', '風景');
-
-            document.getElementById('moment-topEn').value = state.moment.headlineTopEn || '';
-            document.getElementById('moment-bottomEn').value = state.moment.headlineBottomEn || '';
-            document.getElementById('moment-topZh').value = state.moment.headlineTopZh || '';
-            document.getElementById('moment-bottomZh').value = state.moment.headlineBottomZh || '';
-            renderPhotoGrid(document.getElementById('moment-photo-list'), state.moment.photos, 'moment');
-
-            const ab = state.about;
-            document.getElementById('about-avatar').value = ab.avatar || '';
-            document.getElementById('about-avatarFocal').value = ab.avatarFocal || '50% 30%';
-            document.getElementById('preview-about-avatar').src = resolvePreviewSrc(ab.avatar);
-            bindFocalPicker('focal-box-about', 'dot-about-avatar', 'about-avatarFocal', v => { state.about.avatarFocal = v; });
-            document.getElementById('about-titleEn').value = ab.titleEn || '';
-            document.getElementById('about-titleZh').value = ab.titleZh || '';
-            document.getElementById('about-bodyEn').value = ab.bodyEn || '';
-            document.getElementById('about-bodyZh').value = ab.bodyZh || '';
-            document.getElementById('about-igHandle').value = ab.instagramHandle || '';
-            document.getElementById('about-igUrl').value = ab.instagramUrl || '';
-            document.getElementById('about-email').value = ab.email || '';
-
-            bindRatioToggles(document);
-            renderTrashDrawer();
-        }
-
-        function collectFormToState() {
-            state.home.heroImage = document.getElementById('home-hero-img').value.trim();
-            state.home.heroFocal = document.getElementById('home-hero-focal').value.trim();
-            ['act1', 'act2'].forEach(act => {
-                state.home[act].image = document.getElementById(`${act}-image`).value.trim();
-                state.home[act].plateEn = document.getElementById(`${act}-plateEn`).value;
-                state.home[act].plateZh = document.getElementById(`${act}-plateZh`).value;
-                state.home[act].titleEn = document.getElementById(`${act}-titleEn`).value;
-                state.home[act].titleZh = document.getElementById(`${act}-titleZh`).value;
-                state.home[act].proseEn = document.getElementById(`${act}-proseEn`).value;
-                state.home[act].proseZh = document.getElementById(`${act}-proseZh`).value;
-            });
-
-            state.moment.headlineTopEn = document.getElementById('moment-topEn').value;
-            state.moment.headlineBottomEn = document.getElementById('moment-bottomEn').value;
-            state.moment.headlineTopZh = document.getElementById('moment-topZh').value;
-            state.moment.headlineBottomZh = document.getElementById('moment-bottomZh').value;
-
-            state.about.avatar = document.getElementById('about-avatar').value.trim();
-            state.about.avatarFocal = document.getElementById('about-avatarFocal').value.trim();
-            state.about.titleEn = document.getElementById('about-titleEn').value;
-            state.about.titleZh = document.getElementById('about-titleZh').value;
-            state.about.bodyEn = document.getElementById('about-bodyEn').value;
-            state.about.bodyZh = document.getElementById('about-bodyZh').value;
-            state.about.instagramHandle = document.getElementById('about-igHandle').value.trim();
-            state.about.instagramUrl = document.getElementById('about-igUrl').value.trim();
-            state.about.email = document.getElementById('about-email').value.trim();
-        }
+            editLang = editLang === 'zh' ? 'en' : 'zh';
+            renderMirror();
+            toast(editLang === 'zh' ? '已切換為「繁中」編輯模式' : 'Switched to English editing');
+        });
 
         // ==========================================
-        // GitHub API 讀寫與登入驗證
+        // GitHub API 讀寫與單次 Commit 發布
         // ==========================================
         async function ghApi(path, opts = {}) {
             const { owner, repo, token } = activeSession;
@@ -1810,8 +2758,8 @@
         async function fetchExistingJson(repoPath) {
             try {
                 const data = await ghApi(`/contents/${repoPath}?ref=${encodeURIComponent(activeSession.branch)}`);
-                const binary = atob(data.content.replace(/\n/g, ''));
-                const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+                const bin = atob(data.content.replace(/\n/g, ''));
+                const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
                 return JSON.parse(new TextDecoder().decode(bytes));
             } catch (e) {
                 return null;
@@ -1820,9 +2768,9 @@
 
         async function verifyAndEnterStudio(owner, repo, branch, token) {
             activeSession = { owner, repo, branch, token };
-            const repoInfo = await ghApi('');
-            if (repoInfo.permissions && repoInfo.permissions.push === false) {
-                throw new Error('此 Token 僅有唯讀權限，請勾選 Contents Read & Write 權限。');
+            const info = await ghApi('');
+            if (info.permissions && info.permissions.push === false) {
+                throw new Error('此 Token 僅有唯讀權限，請勾選 Contents Read & Write。');
             }
 
             const [home, galleries, moment, about, trash] = await Promise.all([
@@ -1837,6 +2785,7 @@
                 state.home = {
                     ...state.home,
                     ...home,
+                    featuredPhotos: Array.isArray(home.featuredPhotos) ? home.featuredPhotos : [],
                     act1: { ...state.home.act1, ...(home.act1 || {}) },
                     act2: { ...state.home.act2, ...(home.act2 || {}) }
                 };
@@ -1850,139 +2799,37 @@
             if (about) state.about = { ...state.about, ...about };
             if (Array.isArray(trash)) trashItems = trash;
 
-            hydrateFormFromState();
+            // 背景一次性載入 GitHub 雲端相簿
+            await loadCloudAlbumFromGitHub(false);
+
+            processMirrorCoverLogo();
+            renderMirror();
             markDirty(false);
-            document.getElementById('studio-app').classList.add('ready');
+            document.getElementById('studio-mirror').classList.add('ready');
             document.getElementById('login-gate').classList.add('unlocked');
-            showStatus('歡迎回來，已同步最新檔案館設定。');
+            toast('已進入 WYSIWYG 前台鏡像工作台！快點兩下任一文字即可原地編輯。', 4200);
         }
 
-        // ==========================================
-        // 登入門控制
-        // ==========================================
-        const autoLoadingBox = document.getElementById('auto-loading-box');
-        const pinUnlockForm = document.getElementById('pin-unlock-form');
-        const tokenLoginForm = document.getElementById('token-login-form');
-
-        function showPinMode() {
-            autoLoadingBox.style.display = 'none';
-            tokenLoginForm.style.display = 'none';
-            pinUnlockForm.style.display = 'flex';
-            setGateMsg('');
-            setTimeout(() => document.getElementById('pin-unlock-input').focus(), 80);
-        }
-
-        function showTokenMode(allowBackToPin = false) {
-            autoLoadingBox.style.display = 'none';
-            pinUnlockForm.style.display = 'none';
-            tokenLoginForm.style.display = 'flex';
-            document.getElementById('back-to-pin-row').style.display = allowBackToPin ? 'flex' : 'none';
-            setGateMsg('');
-        }
-
-        document.getElementById('toggle-adv-btn').addEventListener('click', () => {
-            document.getElementById('gate-advanced').classList.toggle('open');
-        });
-        document.getElementById('switch-to-token-btn').addEventListener('click', () => showTokenMode(true));
-        document.getElementById('back-to-pin-btn').addEventListener('click', () => showPinMode());
-        document.getElementById('wipe-vault-btn').addEventListener('click', () => {
-            localStorage.removeItem(VAULT_KEY);
-            localStorage.removeItem('taihai_gh_cfg');
-            showTokenMode(false);
-            setGateMsg('已清除本機儲存的金鑰與密碼。');
-        });
-
-        tokenLoginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const token = document.getElementById('gate-token').value.trim();
-            const pinSetup = document.getElementById('gate-pin-setup').value.trim();
-            const remember = document.getElementById('gate-remember').checked;
-            const owner = document.getElementById('gh-owner').value.trim() || 'seanmendes9066';
-            const repo = document.getElementById('gh-repo').value.trim() || 'sun-of-beach-photography';
-            const branch = document.getElementById('gh-branch').value.trim() || 'main';
-            if (!token) { setGateMsg('請輸入 GitHub Personal Access Token。', true); return; }
-
-            const btn = document.getElementById('token-login-btn');
-            btn.disabled = true;
-            setGateMsg('正在驗證金鑰並載入資料...');
-            try {
-                await verifyAndEnterStudio(owner, repo, branch, token);
-                const existing = readVault() || {};
-                const encryptedObj = pinSetup ? await encryptTokenWithPin(token, pinSetup) : (existing.encrypted || null);
-                if (remember || encryptedObj) {
-                    writeVault({ owner, repo, branch, autoLogin: remember, plainToken: remember ? token : '', encrypted: encryptedObj });
-                } else {
-                    localStorage.removeItem(VAULT_KEY);
-                }
-                document.getElementById('gate-token').value = '';
-                document.getElementById('gate-pin-setup').value = '';
-            } catch (err) {
-                setGateMsg('驗證失敗：' + err.message, true);
-            } finally {
-                btn.disabled = false;
-            }
-        });
-
-        pinUnlockForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const pin = document.getElementById('pin-unlock-input').value.trim();
-            const keepAuto = document.getElementById('pin-remember-auto').checked;
-            const vault = readVault();
-            if (!vault || !vault.encrypted) { showTokenMode(false); setGateMsg('找不到已加密的金鑰，請重新輸入 Token。', true); return; }
-            if (!pin) { setGateMsg('請輸入自訂短密碼。', true); return; }
-
-            const btn = document.getElementById('pin-unlock-btn');
-            btn.disabled = true;
-            setGateMsg('正在解密金鑰並連線...');
-            try {
-                const token = await decryptTokenWithPin(vault.encrypted, pin);
-                await verifyAndEnterStudio(vault.owner, vault.repo, vault.branch, token);
-                writeVault({ ...vault, autoLogin: keepAuto, plainToken: keepAuto ? token : '' });
-                document.getElementById('pin-unlock-input').value = '';
-            } catch (err) {
-                setGateMsg('短密碼錯誤或金鑰已失效，請重試。', true);
-            } finally {
-                btn.disabled = false;
-            }
-        });
-
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            const vault = readVault();
-            activeSession.token = '';
-            document.getElementById('studio-app').classList.remove('ready');
-            document.getElementById('login-gate').classList.remove('unlocked');
-            if (vault && vault.encrypted) {
-                writeVault({ ...vault, autoLogin: false, plainToken: '' });
-                showPinMode();
-                setGateMsg('已鎖定工作台。下次輸入短密碼即可解鎖。');
-            } else {
-                localStorage.removeItem(VAULT_KEY);
-                showTokenMode(false);
-                setGateMsg('已登出並清除本機金鑰。');
-            }
-        });
-
-        // ==========================================
-        // 單次 Commit 發布更新（含回收站搬移、還原、新照片、JSON）
-        // ==========================================
         document.getElementById('publish-btn').addEventListener('click', async () => {
+            if (document.activeElement && document.activeElement.hasAttribute('data-edit-path')) {
+                document.activeElement.blur();
+            }
             const btn = document.getElementById('publish-btn');
             btn.disabled = true;
-            collectFormToState();
-            showStatus('正在打包圖片、回收站搬移與 JSON 並建立單次 Commit...', 0);
+            toast('正在打包照片、回收站搬移與 JSON 並建立單次 Commit...', 0);
 
             try {
                 const branch = activeSession.branch;
                 const refData = await ghApi(`/git/ref/heads/${encodeURIComponent(branch)}`);
-                const latestCommitSha = refData.object.sha;
-                const commitData = await ghApi(`/git/commits/${latestCommitSha}`);
+                const latestSha = refData.object.sha;
+                const commitData = await ghApi(`/git/commits/${latestSha}`);
                 const baseTreeSha = commitData.tree.sha;
                 const treeData = await ghApi(`/git/trees/${baseTreeSha}?recursive=1`);
                 const repoTreeMap = new Map((treeData.tree || []).map(item => [item.path, item]));
 
                 const treeItems = [];
 
-                // 1. 刪除項目搬移至 images/_trash/（零損耗沿用原 blob sha）
+                // 1. 刪除項目搬移至 images/_trash/（直接沿用原 blob sha，零畫質損耗）
                 for (const tItem of trashItems) {
                     if (tItem.fromPath && tItem.trashPath && repoTreeMap.has(tItem.fromPath)) {
                         const orig = repoTreeMap.get(tItem.fromPath);
@@ -2018,14 +2865,14 @@
                 }
 
                 // 4. 更新站點設定與回收站清單 JSON
-                const jsonFiles = {
+                const jsonPayloads = {
                     'data/home.json': JSON.stringify(state.home, null, 2),
                     'data/galleries.json': JSON.stringify(state.galleries, null, 2),
                     'data/moment.json': JSON.stringify(state.moment, null, 2),
                     'data/about.json': JSON.stringify(state.about, null, 2),
                     'data/trash.json': JSON.stringify(trashItems, null, 2)
                 };
-                for (const [path, content] of Object.entries(jsonFiles)) {
+                for (const [path, content] of Object.entries(jsonPayloads)) {
                     treeItems.push({ path, mode: '100644', type: 'blob', content });
                 }
 
@@ -2037,9 +2884,9 @@
                 const newCommit = await ghApi('/git/commits', {
                     method: 'POST',
                     body: JSON.stringify({
-                        message: `Update TAIHAI gallery via Studio CMS (${new Date().toISOString().slice(0, 16)})`,
+                        message: `Publish TAIHAI Mirror CMS (${new Date().toISOString().slice(0, 16)})`,
                         tree: newTree.sha,
-                        parents: [latestCommitSha]
+                        parents: [latestSha]
                     })
                 });
 
@@ -2051,120 +2898,137 @@
                 pendingUploads.clear();
                 pendingMoves.clear();
                 markDirty(false);
-                showStatus('發布成功！GitHub Pages 約 30～60 秒後同步完成。', 5000);
+                toast('發布成功！GitHub Pages 約 30～60 秒後完成同步。', 4500);
             } catch (err) {
-                showStatus('發布失敗：' + err.message, 6000);
+                toast('發布失敗：' + err.message, 6000);
             } finally {
                 btn.disabled = false;
             }
         });
 
-        // 分頁切換與表單事件
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn, .tab-pane').forEach(el => el.classList.remove('active'));
-                btn.classList.add('active');
-                document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
-            });
+        // ==========================================
+        // 登入門控制
+        // ==========================================
+        const autoBox = document.getElementById('auto-loading-box');
+        const pinForm = document.getElementById('pin-unlock-form');
+        const tokenForm = document.getElementById('token-login-form');
+
+        function showPinMode() {
+            autoBox.style.display = 'none';
+            tokenForm.style.display = 'none';
+            pinForm.style.display = 'flex';
+            setGateMsg('');
+            setTimeout(() => document.getElementById('pin-unlock-input').focus(), 80);
+        }
+
+        function showTokenMode(allowBack = false) {
+            autoBox.style.display = 'none';
+            pinForm.style.display = 'none';
+            tokenForm.style.display = 'flex';
+            document.getElementById('back-to-pin-row').style.display = allowBack ? 'flex' : 'none';
+            setGateMsg('');
+        }
+
+        document.getElementById('toggle-adv-btn').addEventListener('click', () => {
+            document.getElementById('gate-advanced').classList.toggle('open');
+        });
+        document.getElementById('switch-to-token-btn').addEventListener('click', () => showTokenMode(true));
+        document.getElementById('back-to-pin-btn').addEventListener('click', () => showPinMode());
+        document.getElementById('wipe-vault-btn').addEventListener('click', () => {
+            localStorage.removeItem(VAULT_KEY);
+            localStorage.removeItem('taihai_gh_cfg');
+            showTokenMode(false);
+            setGateMsg('已清除本機金鑰。');
         });
 
-        document.getElementById('reset-focal-hero').addEventListener('click', () => {
-            state.home.heroFocal = '50% 50%';
-            document.getElementById('home-hero-focal').value = '50% 50%';
-            setFocalVisual(document.getElementById('focal-box-hero'), document.getElementById('dot-home-hero'), '50% 50%');
-            markDirty(true);
-        });
-        document.getElementById('reset-focal-about').addEventListener('click', () => {
-            state.about.avatarFocal = '50% 30%';
-            document.getElementById('about-avatarFocal').value = '50% 30%';
-            setFocalVisual(document.getElementById('focal-box-about'), document.getElementById('dot-about-avatar'), '50% 30%');
-            markDirty(true);
-        });
+        tokenForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = document.getElementById('gate-token').value.trim();
+            const pinSetup = document.getElementById('gate-pin-setup').value.trim();
+            const remember = document.getElementById('gate-remember').checked;
+            const owner = document.getElementById('gh-owner').value.trim() || 'seanmendes9066';
+            const repo = document.getElementById('gh-repo').value.trim() || 'sun-of-beach-photography';
+            const branch = document.getElementById('gh-branch').value.trim() || 'main';
+            if (!token) { setGateMsg('請輸入 GitHub Token。', true); return; }
 
-        document.getElementById('home-hero-img').addEventListener('input', (e) => {
-            document.getElementById('preview-home-hero').src = resolvePreviewSrc(e.target.value);
-            markDirty(true);
-        });
-        document.getElementById('about-avatar').addEventListener('input', (e) => {
-            document.getElementById('preview-about-avatar').src = resolvePreviewSrc(e.target.value);
-            markDirty(true);
-        });
-
-        document.getElementById('upload-home-hero').addEventListener('change', async (e) => {
-            if (!e.target.files[0]) return;
-            const { path } = await compressToCategoryWebP(e.target.files[0], 'place');
-            e.target.value = '';
-            document.getElementById('home-hero-img').value = path;
-            document.getElementById('preview-home-hero').src = resolvePreviewSrc(path);
-            markDirty(true);
-            showStatus('首頁封面已壓縮並加入待發布佇列。');
-        });
-        document.getElementById('upload-act1').addEventListener('change', async (e) => {
-            if (!e.target.files[0]) return;
-            const { path } = await compressToCategoryWebP(e.target.files[0], 'people');
-            e.target.value = '';
-            document.getElementById('act1-image').value = path;
-            markDirty(true);
-            showStatus('Act 01 圖片已加入待發布佇列。');
-        });
-        document.getElementById('upload-act2').addEventListener('change', async (e) => {
-            if (!e.target.files[0]) return;
-            const { path } = await compressToCategoryWebP(e.target.files[0], 'place');
-            e.target.value = '';
-            document.getElementById('act2-image').value = path;
-            markDirty(true);
-            showStatus('Act 02 圖片已加入待發布佇列。');
-        });
-        document.getElementById('upload-about-avatar').addEventListener('change', async (e) => {
-            if (!e.target.files[0]) return;
-            const { path } = await compressToCategoryWebP(e.target.files[0], 'people');
-            e.target.value = '';
-            document.getElementById('about-avatar').value = path;
-            document.getElementById('preview-about-avatar').src = resolvePreviewSrc(path);
-            markDirty(true);
-            showStatus('形象照已加入待發布佇列。');
-        });
-        document.getElementById('upload-moment-photos').addEventListener('change', async (e) => {
-            const files = Array.from(e.target.files || []);
-            e.target.value = '';
-            if (!files.length) return;
-            showStatus(`正在讀取 EXIF 並處理 ${files.length} 張 Moment 照片...`, 0);
-            for (const f of files) {
-                const { path, exifNote } = await compressToCategoryWebP(f, 'moment');
-                const num = String(state.moment.photos.length + 1).padStart(2, '0');
-                state.moment.photos.unshift({
-                    image: path,
-                    captionEn: `MOMENT · PLATE ${num}`,
-                    captionZh: `瞬間 · 圖錄 ${num}`,
-                    metaEn: exifNote,
-                    metaZh: exifNote
-                });
+            const btn = document.getElementById('token-login-btn');
+            btn.disabled = true;
+            setGateMsg('正在驗證金鑰並掃描雲端相簿...');
+            try {
+                await verifyAndEnterStudio(owner, repo, branch, token);
+                const prev = readVault() || {};
+                const encrypted = pinSetup ? await encryptTokenWithPin(token, pinSetup) : (prev.encrypted || null);
+                if (remember || encrypted) {
+                    writeVault({ owner, repo, branch, autoLogin: remember, plainToken: remember ? token : '', encrypted });
+                } else {
+                    localStorage.removeItem(VAULT_KEY);
+                }
+                document.getElementById('gate-token').value = '';
+                document.getElementById('gate-pin-setup').value = '';
+            } catch (err) {
+                setGateMsg('驗證失敗：' + err.message, true);
+            } finally {
+                btn.disabled = false;
             }
-            markDirty(true);
-            renderPhotoGrid(document.getElementById('moment-photo-list'), state.moment.photos, 'moment');
-            showStatus(`已加入 ${files.length} 張 Moment 照片。`);
         });
-        document.getElementById('scan-moment-folder-btn').addEventListener('click', () => {
-            scanAndImportLegacyFolder('moment', false);
+
+        pinForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pin = document.getElementById('pin-unlock-input').value.trim();
+            const keepAuto = document.getElementById('pin-remember-auto').checked;
+            const vault = readVault();
+            if (!vault || !vault.encrypted) { showTokenMode(false); return; }
+            if (!pin) { setGateMsg('請輸入短密碼。', true); return; }
+
+            const btn = document.getElementById('pin-unlock-btn');
+            btn.disabled = true;
+            setGateMsg('正在解密金鑰...');
+            try {
+                const token = await decryptTokenWithPin(vault.encrypted, pin);
+                await verifyAndEnterStudio(vault.owner, vault.repo, vault.branch, token);
+                writeVault({ ...vault, autoLogin: keepAuto, plainToken: keepAuto ? token : '' });
+                document.getElementById('pin-unlock-input').value = '';
+            } catch (err) {
+                setGateMsg('短密碼錯誤，請重試。', true);
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            const vault = readVault();
+            activeSession.token = '';
+            document.getElementById('studio-mirror').classList.remove('ready');
+            document.getElementById('login-gate').classList.remove('unlocked');
+            if (vault && vault.encrypted) {
+                writeVault({ ...vault, autoLogin: false, plainToken: '' });
+                showPinMode();
+                setGateMsg('已鎖定，下次輸入短密碼即可解鎖。');
+            } else {
+                localStorage.removeItem(VAULT_KEY);
+                showTokenMode(false);
+                setGateMsg('已登出並清除本機金鑰。');
+            }
         });
 
         // 啟動檢查
-        (async function bootGate() {
+        (async function boot() {
             const vault = readVault();
             if (vault) {
                 document.getElementById('gh-owner').value = vault.owner || 'seanmendes9066';
                 document.getElementById('gh-repo').value = vault.repo || 'sun-of-beach-photography';
                 document.getElementById('gh-branch').value = vault.branch || 'main';
                 if (vault.autoLogin && vault.plainToken) {
-                    tokenLoginForm.style.display = 'none';
-                    pinUnlockForm.style.display = 'none';
-                    autoLoadingBox.style.display = 'flex';
+                    tokenForm.style.display = 'none';
+                    pinForm.style.display = 'none';
+                    autoBox.style.display = 'flex';
                     try {
                         await verifyAndEnterStudio(vault.owner, vault.repo, vault.branch, vault.plainToken);
                         return;
                     } catch (err) {
-                        if (vault.encrypted) { showPinMode(); setGateMsg('自動連線失敗，請輸入短密碼或重新登入。', true); }
-                        else { showTokenMode(false); setGateMsg('自動連線失敗，請重新輸入 Token。', true); }
+                        if (vault.encrypted) showPinMode();
+                        else showTokenMode(false);
+                        setGateMsg('自動連線失敗，請重新驗證。', true);
                         return;
                     }
                 }

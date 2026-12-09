@@ -7,6 +7,7 @@ const DEFAULT_SITE_DATA = {
     home: {
         heroImage: './hero-bridge.jpg',
         heroFocal: '50% 55%',
+        featuredPhotos: [],
         act1: {
             image: './images/people/people (3).jpg',
             plateEn: 'FIG. 01 — UNHURRIED GAZE, 35MM',
@@ -188,6 +189,7 @@ async function loadAllSiteData() {
         siteData.home = {
             ...siteData.home,
             ...home,
+            featuredPhotos: Array.isArray(home.featuredPhotos) ? home.featuredPhotos : [],
             act1: { ...siteData.home.act1, ...(home.act1 || {}) },
             act2: { ...siteData.home.act2, ...(home.act2 || {}) }
         };
@@ -645,6 +647,28 @@ function getFeaturedSourceList() {
     const zhCatMap = { people: '人物', things: '靜物', place: '風景' };
     const picked = [];
     const seen = new Set();
+
+    // 0. 優先讀取後台在 data/home.json 親手挑選的精選影像圖錄（不限張數）
+    if (Array.isArray(siteData.home.featuredPhotos) && siteData.home.featuredPhotos.length > 0) {
+        const custom = [];
+        siteData.home.featuredPhotos.forEach((p, idx) => {
+            const src = normalizePath(p.image);
+            const key = src.toLowerCase();
+            if (!src || seen.has(key)) return;
+            seen.add(key);
+            const num = String(idx + 1).padStart(2, '0');
+            custom.push({
+                src,
+                category: 'featured',
+                captionEn: p.captionEn || `SELECTED · PLATE ${num}`,
+                captionZh: p.captionZh || `精選 · 圖錄 ${num}`,
+                metaEn: p.metaEn || p.meta || '',
+                metaZh: p.metaZh || p.meta || '',
+                isCms: true
+            });
+        });
+        if (custom.length > 0) return custom;
+    }
 
     ['people', 'things', 'place'].forEach((cat) => {
         const photos = siteData.galleries[cat]?.photos || [];
@@ -1421,10 +1445,236 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
+    // 左上角 Logo：單點回首頁；連點 Cyclops 圖示 3 下觸發像素崩解特效並開新分頁進後台
+    let cyclopsTapCount = 0;
+    let cyclopsTapTimer = null;
+    let isCyclopsDisintegrating = false;
+
+    function openAdminInNewTab() {
+        const adminUrl = new URL('./admin/index.html', window.location.href).href;
+        // 指定視窗名稱但不帶 noopener，確保回傳有效視窗且保留前台分頁不跳轉
+        const win = window.open(adminUrl, 'taihai_studio_admin');
+        if (win) {
+            try { win.focus(); } catch (err) {}
+            return true;
+        }
+        // 若瀏覽器嚴格阻擋延遲彈窗，顯示極簡黑金手動開啟提示（絕不覆蓋前台）
+        const fallback = document.createElement('button');
+        fallback.type = 'button';
+        fallback.textContent = '開啟 TAIHAI STUDIO 後台 ↗';
+        Object.assign(fallback.style, {
+            position: 'fixed', top: '76px', left: '24px', zIndex: '99999',
+            background: '#111215', color: '#d4af63', border: '1px solid #d4af63',
+            borderRadius: '999px', padding: '10px 18px', fontSize: '0.78rem',
+            fontWeight: '600', letterSpacing: '0.12em', cursor: 'pointer',
+            boxShadow: '0 12px 32px rgba(0,0,0,0.55)'
+        });
+        fallback.addEventListener('click', () => {
+            window.open(adminUrl, 'taihai_studio_admin');
+            fallback.remove();
+        });
+        document.body.appendChild(fallback);
+        setTimeout(() => fallback.remove(), 6000);
+        return false;
+    }
+
+    function playCyclopsPixelDisintegration(iconEl, onPeak) {
+        if (isCyclopsDisintegrating) return;
+        isCyclopsDisintegrating = true;
+
+        const rect = iconEl.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+
+        const canvas = document.createElement('canvas');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        canvas.width = Math.floor(vw * dpr);
+        canvas.height = Math.floor(vh * dpr);
+        Object.assign(canvas.style, {
+            position: 'fixed',
+            inset: '0',
+            width: '100vw',
+            height: '100vh',
+            zIndex: '99999',
+            pointerEvents: 'none',
+            transition: 'opacity 0.35s ease'
+        });
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const particles = [];
+
+        // 1. 取樣 Cyclops 圖示真實像素，讓徽章本體崩解為金色與暗房粒子
+        let sampledIcon = false;
+        try {
+            const sampleSize = 36;
+            const off = document.createElement('canvas');
+            off.width = sampleSize;
+            off.height = sampleSize;
+            const octx = off.getContext('2d');
+            octx.drawImage(iconEl, 0, 0, sampleSize, sampleSize);
+            const data = octx.getImageData(0, 0, sampleSize, sampleSize).data;
+            const step = 2;
+            const cellW = rect.width / sampleSize;
+            const cellH = rect.height / sampleSize;
+
+            for (let py = 0; py < sampleSize; py += step) {
+                for (let px = 0; px < sampleSize; px += step) {
+                    const i = (py * sampleSize + px) * 4;
+                    const a = data[i + 3];
+                    if (a < 40) continue;
+                    const r = data[i], g = data[i + 1], b = data[i + 2];
+                    const angle = Math.atan2(py - sampleSize / 2, px - sampleSize / 2) + (Math.random() - 0.5) * 1.1;
+                    const speed = 1.6 + Math.random() * 7.5;
+                    particles.push({
+                        x: rect.left + px * cellW,
+                        y: rect.top + py * cellH,
+                        vx: Math.cos(angle) * speed + Math.random() * 3.2,
+                        vy: Math.sin(angle) * speed - Math.random() * 1.6,
+                        size: Math.max(2.5, cellW * step * (0.9 + Math.random() * 0.5)),
+                        color: `rgb(${r},${g},${b})`,
+                        alpha: 1,
+                        decay: 0.015 + Math.random() * 0.018,
+                        delay: Math.random() * 80
+                    });
+                }
+            }
+            sampledIcon = particles.length > 0;
+        } catch (err) {
+            sampledIcon = false;
+        }
+
+        // 若因 file:// 跨網域無法取樣像素，使用黑金配色粒子備援
+        if (!sampledIcon) {
+            const fallbackPalette = ['#d4af63', '#f5f0e1', '#b89246', '#1b1e25', '#0b0c0e'];
+            for (let k = 0; k < 220; k++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.8 + Math.random() * 8;
+                particles.push({
+                    x: rect.left + Math.random() * rect.width,
+                    y: rect.top + Math.random() * rect.height,
+                    vx: Math.cos(angle) * speed + Math.random() * 2.5,
+                    vy: Math.sin(angle) * speed - Math.random() * 1.5,
+                    size: 2.5 + Math.random() * 4,
+                    color: fallbackPalette[k % fallbackPalette.length],
+                    alpha: 1,
+                    decay: 0.016 + Math.random() * 0.018,
+                    delay: Math.random() * 70
+                });
+            }
+        }
+
+        // 2. 加入由左上角 Cyclops 向全畫面擴散的數位像素碎片波
+        const wavePalette = ['#d4af63', '#e3c17a', '#f5f0e1', '#14161b', '#0b0c0e'];
+        for (let w = 0; w < 180; w++) {
+            const angle = Math.random() * Math.PI * 0.65 - 0.15;
+            const speed = 5 + Math.random() * 18;
+            particles.push({
+                x: originX + (Math.random() - 0.5) * rect.width,
+                y: originY + (Math.random() - 0.5) * rect.height,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                size: 3 + Math.random() * 7,
+                color: wavePalette[w % wavePalette.length],
+                alpha: 0.85,
+                decay: 0.014 + Math.random() * 0.02,
+                delay: 30 + Math.random() * 140
+            });
+        }
+
+        // 暫時隱藏原圖示，營造真實崩解感
+        iconEl.style.transition = 'opacity 0.12s ease';
+        iconEl.style.opacity = '0';
+
+        const startTime = performance.now();
+        const peakMs = 600;
+        let peakFired = false;
+
+        function tick(now) {
+            const elapsed = now - startTime;
+            ctx.clearRect(0, 0, vw, vh);
+
+            // 短暫暗房微暗遮罩（於崩解高潮淡入再淡出）
+            const veilProgress = Math.min(1, elapsed / peakMs);
+            const veilAlpha = elapsed < peakMs
+                ? Math.sin(veilProgress * Math.PI * 0.5) * 0.38
+                : Math.max(0, 0.38 * (1 - (elapsed - peakMs) / 320));
+            if (veilAlpha > 0.005) {
+                ctx.fillStyle = `rgba(9, 10, 12, ${veilAlpha.toFixed(3)})`;
+                ctx.fillRect(0, 0, vw, vh);
+            }
+
+            // 繪製並推進所有像素方塊
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                if (elapsed < p.delay) {
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+                    continue;
+                }
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.982;
+                p.vy = p.vy * 0.982 + 0.08; // 輕微重力飄散
+                p.alpha = Math.max(0, p.alpha - p.decay);
+
+                if (p.alpha > 0.01) {
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+                }
+            }
+            ctx.globalAlpha = 1;
+
+            if (!peakFired && elapsed >= peakMs) {
+                peakFired = true;
+                if (onPeak) onPeak();
+            }
+
+            if (elapsed < peakMs + 340) {
+                requestAnimationFrame(tick);
+            } else {
+                canvas.style.opacity = '0';
+                setTimeout(() => {
+                    canvas.remove();
+                    iconEl.style.opacity = '';
+                    isCyclopsDisintegrating = false;
+                }, 360);
+            }
+        }
+
+        requestAnimationFrame(tick);
+    }
+
     document.getElementById('logo-btn')?.addEventListener('click', (e) => {
         e.preventDefault();
         setDrawerState(false);
-        switchView('all');
+
+        const clickedIcon = e.target.closest('.header-icon');
+        if (clickedIcon) {
+            cyclopsTapCount++;
+            clearTimeout(cyclopsTapTimer);
+
+            if (cyclopsTapCount >= 3) {
+                cyclopsTapCount = 0;
+                playCyclopsPixelDisintegration(clickedIcon, () => {
+                    openAdminInNewTab();
+                });
+                return;
+            }
+            cyclopsTapTimer = setTimeout(() => { cyclopsTapCount = 0; }, 900);
+        }
+
+        // 防閃爍：若已在首頁頂部則不重刷畫廊，讓連點三下更順手
+        if (currentViewTarget !== 'all') {
+            switchView('all');
+        } else if (window.scrollY > 12) {
+            lenis.scrollTo(0);
+        }
     });
 
     document.getElementById('hamburger-btn')?.addEventListener('click', () => setDrawerState(true));
@@ -1474,24 +1724,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    // 隱藏式後台入口：連續點擊頁尾 TAIHAI 3 下開啟 ./admin/index.html
-    const secretTrigger = document.getElementById('studio-secret-trigger');
-    if (secretTrigger) {
-        let tapCount = 0;
-        let tapTimer = null;
-        secretTrigger.addEventListener('click', () => {
-            tapCount++;
-            clearTimeout(tapTimer);
-            if (tapCount >= 3) {
-                tapCount = 0;
-                const adminUrl = new URL('./admin/index.html', window.location.href).href;
-                const win = window.open(adminUrl, '_blank', 'noopener');
-                if (!win) window.location.href = adminUrl;
-            } else {
-                tapTimer = setTimeout(() => { tapCount = 0; }, 1000);
-            }
-        });
-    }
+    // 後台入口已整合至左上角 Cyclops 徽章（連點 3 下觸發像素崩解並開新分頁）
 
     // 初始渲染首頁精選作品
     renderPhotos(getFeaturedSourceList(), true);
