@@ -8,11 +8,19 @@
     <meta name="description"
         content="TAIHAI 太海 — Between the resistance of a manual lens and the shifting tide. Photography archive by Sean Huang.">
 
-    <link rel="icon" type="image/png" href="./favicon.png">
+    <link rel="icon" type="image/png" href="./favicon.png?v=45">
+    <link rel="apple-touch-icon" href="./favicon.png?v=45">
+
     <meta property="og:title" content="TAIHAI · Sean Huang Photography">
     <meta property="og:description" content="Between the resistance of a manual lens and the shifting tide.">
-    <meta property="og:image" content="https://seanmendes9066.github.io/sun-of-beach-photography/og-image-v2.jpg">
+    <meta property="og:image" content="https://seanmendes9066.github.io/sun-of-beach-photography/og-taihai.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TAIHAI · Sean Huang Photography">
+    <meta name="twitter:description" content="Between the resistance of a manual lens and the shifting tide.">
+    <meta name="twitter:image" content="https://seanmendes9066.github.io/sun-of-beach-photography/og-taihai.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +28,7 @@
         href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="./styles.css?v=43">
+    <link rel="stylesheet" href="./styles.css?v=45">
 </head>
 
 <body>
@@ -28,7 +36,7 @@
     <!-- 1.1 秒底片過片進場幕（同次造訪僅播一次） -->
     <div id="film-preloader" aria-hidden="true">
         <div class="preloader-inner">
-            <img src="./favicon.png" alt="TAIHAI" class="preloader-icon">
+            <img src="./favicon.png?v=45" alt="TAIHAI" class="preloader-icon">
             <div class="preloader-meta">
                 <span class="preloader-label">TAIHAI ARCHIVE</span>
                 <span id="preloader-counter">00%</span>
@@ -39,11 +47,11 @@
         </div>
     </div>
 
-    <!-- 頂部導覽列（<=1024px 自動收斂為 60px 單列：Logo + 單鍵膠囊語言切換 + 漢堡選單） -->
+    <!-- 頂部導覽列（<=1024px 自動收斂為 60px 單列：金色獨眼巨人徽章 + 單鍵膠囊語言切換 + 漢堡選單） -->
     <header id="main-header" class="on-cover">
         <div class="header-inner">
             <a href="#top" id="logo-btn" class="header-logo">
-                <img src="./favicon.png" alt="TAIHAI Icon" class="header-icon">
+                <img src="./favicon.png?v=45" alt="TAIHAI Icon" class="header-icon">
                 <span class="header-brand">TAIHAI</span>
             </a>
 
@@ -169,7 +177,7 @@
         </div>
     </section>
 
-    <!-- MOMENT：純黑極簡 3D 恆速流動畫廊 -->
+    <!-- MOMENT：深海暮色暗房 3D 恆速流動畫廊 -->
     <section id="moment-stage" class="hide" tabindex="0">
         <div class="tornado-center-text" aria-hidden="true">
             <div class="stream-headline" data-lang="en">
@@ -300,10 +308,10 @@
     </section>
 
     <footer class="footer-dark">
-        <p>&copy; 2026 <span id="studio-secret-trigger" style="user-select:none; -webkit-user-select:none;">TAIHAI</span> · SEAN HUANG. ALL RIGHTS RESERVED.</p>
+        <p>&copy; 2026 <span id="studio-secret-trigger" style="user-select:none; -webkit-user-select:none; cursor:default;">TAIHAI</span> · SEAN HUANG. ALL RIGHTS RESERVED.</p>
     </footer>
 
-    <!-- 極簡策展燈箱（所有圖錄編號與底片圖說集中於此呈現） -->
+    <!-- 極簡策展燈箱（圖錄編號、底片圖說與選填攝影師視角筆記集中於此呈現） -->
     <div id="lightbox" class="lightbox">
         <div class="lightbox-top-bar">
             <span id="lightbox-plate-id">PLATE 01 / 06</span>
@@ -320,7 +328,10 @@
                 <span data-lang="en">PREV</span>
                 <span data-lang="zh">上一張</span>
             </button>
-            <span id="lightbox-caption">TAIHAI ARCHIVE · MANUAL FOCUS</span>
+            <div class="lightbox-meta-group">
+                <span id="lightbox-caption">TAIHAI ARCHIVE · MANUAL FOCUS</span>
+                <span id="lightbox-meta" class="lightbox-meta"></span>
+            </div>
             <button id="lightbox-next" class="lightbox-text-btn">
                 <span data-lang="en">NEXT</span>
                 <span data-lang="zh">下一張</span>
@@ -331,7 +342,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="./script.js?v=43"></script>
+    <script src="./script.js?v=45"></script>
 </body>
 
 </html>

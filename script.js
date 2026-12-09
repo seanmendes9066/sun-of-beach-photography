@@ -608,6 +608,8 @@ function buildCategorySourceList(categoryKey) {
                 category: categoryKey,
                 captionEn: p.captionEn || `${categoryKey.toUpperCase()} · PLATE ${num}`,
                 captionZh: p.captionZh || `${zhCatMap[categoryKey] || categoryKey} · 圖錄 ${num}`,
+                metaEn: p.metaEn || p.meta || '',
+                metaZh: p.metaZh || p.meta || '',
                 isCms: true
             });
         });
@@ -627,6 +629,8 @@ function buildCategorySourceList(categoryKey) {
                 category: categoryKey,
                 captionEn: `${categoryKey.toUpperCase()} · PLATE ${num}`,
                 captionZh: `${zhCatMap[categoryKey] || categoryKey} · 圖錄 ${num}`,
+                metaEn: '',
+                metaZh: '',
                 isCms: false
             });
         }
@@ -637,17 +641,17 @@ function buildCategorySourceList(categoryKey) {
 
 function getFeaturedSourceList() {
     return [
-        { src: './images/people/people (3).jpg', category: 'people', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視', isCms: false },
-        { src: './images/things/things (3).JPG', category: 'things', captionEn: 'THINGS · STILLNESS & FORM', captionZh: '靜物 · 靜止與形體', isCms: false },
-        { src: './images/place/place (10).JPG', category: 'place', captionEn: 'PLACE · TIDE & HORIZON', captionZh: '風景 · 潮汐與海平面', isCms: false },
-        { src: './images/people/people (4).jpg', category: 'people', captionEn: 'PEOPLE · QUIET PRESENCE', captionZh: '人物 · 安靜的存在', isCms: false },
-        { src: './images/place/place (2).JPG', category: 'place', captionEn: 'PLACE · STEEL & WATER', captionZh: '風景 · 鋼鐵與海面', isCms: false },
-        { src: './images/things/things (1).JPG', category: 'things', captionEn: 'THINGS · AFTERGLOW', captionZh: '靜物 · 餘暉微光', isCms: false }
+        { src: './images/people/people (3).jpg', category: 'people', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視', metaEn: 'MANUAL FOCUS · NATURAL LIGHT', metaZh: '手動對焦 · 自然光', isCms: false },
+        { src: './images/things/things (25).JPG', category: 'things', captionEn: 'THINGS · STILLNESS & FORM', captionZh: '靜物 · 靜止與形體', metaEn: 'MANUAL FOCUS · STILL LIFE', metaZh: '手動對焦 · 靜物光影', isCms: false },
+        { src: './images/place/place (10).JPG', category: 'place', captionEn: 'PLACE · TIDE & HORIZON', captionZh: '風景 · 潮汐與海平面', metaEn: 'MANUAL FOCUS · OPEN WATER', metaZh: '手動對焦 · 海平面', isCms: false },
+        { src: './images/people/people (4).jpg', category: 'people', captionEn: 'PEOPLE · QUIET PRESENCE', captionZh: '人物 · 安靜的存在', metaEn: 'MANUAL FOCUS · PORTRAIT', metaZh: '手動對焦 · 人物凝視', isCms: false },
+        { src: './images/place/place (2).JPG', category: 'place', captionEn: 'PLACE · STEEL & WATER', captionZh: '風景 · 鋼鐵與海面', metaEn: 'MANUAL FOCUS · COASTAL DUSK', metaZh: '手動對焦 · 暮色海岸', isCms: false },
+        { src: './images/things/things (1).JPG', category: 'things', captionEn: 'THINGS · AFTERGLOW', captionZh: '靜物 · 餘暉微光', metaEn: 'MANUAL FOCUS · FADING LIGHT', metaZh: '手動對焦 · 餘暉微光', isCms: false }
     ];
 }
 
 // ==========================================
-// MOMENT：純黑 3D 恆速流動畫廊（Delta Time 防 120Hz 漂移 + 長焦均速透視）
+// MOMENT：深海暮色 3D 恆速流動畫廊（Delta Time 防 120Hz 漂移 + 長焦均速透視）
 // ==========================================
 let streamInitialized = false;
 let streamCards = [];
@@ -699,13 +703,15 @@ function initMomentStream() {
         const streamPhotos = rawPhotos.map((p, idx) => ({
             src: normalizePath(p.image),
             captionEn: p.captionEn || `MOMENT · PLATE ${idx + 1}`,
-            captionZh: p.captionZh || `瞬間 · 圖錄 ${idx + 1}`
+            captionZh: p.captionZh || `瞬間 · 圖錄 ${idx + 1}`,
+            metaEn: p.metaEn || p.meta || '',
+            metaZh: p.metaZh || p.meta || ''
         }));
 
         const fallbackPool = [
             './images/people/people (3).jpg',
             './images/place/place (2).JPG',
-            './images/things/things (3).JPG',
+            './images/things/things (25).JPG',
             './images/people/people (4).jpg',
             './images/place/place (10).JPG',
             './images/things/things (1).JPG'
@@ -1088,11 +1094,12 @@ window.addEventListener('resize', () => {
 });
 
 // ==========================================
-// 策展燈箱（含觸控左右滑動切換）
+// 策展燈箱（含觸控左右滑動切換 ＋ 選填攝影師視角筆記）
 // ==========================================
 function updateLightboxMetadata() {
     const plateEl = document.getElementById('lightbox-plate-id');
     const captionEl = document.getElementById('lightbox-caption');
+    const metaEl = document.getElementById('lightbox-meta');
     const currentItem = currentPhotoList[activePhotoIndex];
     const currNum = (activePhotoIndex + 1) < 10 ? `0${activePhotoIndex + 1}` : `${activePhotoIndex + 1}`;
     const totalNum = currentPhotoList.length < 10 ? `0${currentPhotoList.length}` : `${currentPhotoList.length}`;
@@ -1106,6 +1113,12 @@ function updateLightboxMetadata() {
         captionEl.textContent = currentItem
             ? (currentLang === 'zh' ? (currentItem.captionZh || '太海影像檔案館') : (currentItem.captionEn || 'TAIHAI ARCHIVE'))
             : (currentLang === 'zh' ? '太海影像檔案館' : 'TAIHAI ARCHIVE');
+    }
+    if (metaEl) {
+        const note = currentItem
+            ? (currentLang === 'zh' ? (currentItem.metaZh || currentItem.meta || '') : (currentItem.metaEn || currentItem.meta || ''))
+            : '';
+        metaEl.textContent = note.trim();
     }
 }
 
@@ -1432,7 +1445,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             setDrawerState(false);
         }
     });
-// 隱藏式後台入口：連續點擊頁尾 TAIHAI 3 下開啟 /admin/
+
+    // 隱藏式後台入口：連續點擊頁尾 TAIHAI 3 下開啟 ./admin/index.html
     const secretTrigger = document.getElementById('studio-secret-trigger');
     if (secretTrigger) {
         let tapCount = 0;
@@ -1442,13 +1456,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             clearTimeout(tapTimer);
             if (tapCount >= 3) {
                 tapCount = 0;
-                const win = window.open('./admin/', '_blank', 'noopener');
-                if (!win) window.location.href = './admin/';
+                const adminUrl = new URL('./admin/index.html', window.location.href).href;
+                const win = window.open(adminUrl, '_blank', 'noopener');
+                if (!win) window.location.href = adminUrl;
             } else {
-                tapTimer = setTimeout(() => { tapCount = 0; }, 900);
+                tapTimer = setTimeout(() => { tapCount = 0; }, 1000);
             }
         });
     }
+
     // 初始渲染首頁精選作品
     renderPhotos(getFeaturedSourceList(), true);
     updateHeaderAppearance();
