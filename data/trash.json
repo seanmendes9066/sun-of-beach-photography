@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "id": "1796829632968-uhwe",
+    "category": "things",
+    "fromPath": "images/things/things (16).JPG",
+    "trashPath": "images/_trash/things/things (16).JPG",
+    "image": "./images/_trash/things/things (16).JPG",
+    "captionEn": "THINGS · PLATE 23",
+    "captionZh": "靜物 · 圖錄 23",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:20"
+  },
+  {
+    "id": "1796829434215-fwx8",
+    "category": "people",
+    "fromPath": "images/people/people-1796827673145-bfwv.webp",
+    "trashPath": "images/_trash/people/people-1796827673145-bfwv.webp",
+    "image": "./images/_trash/people/people-1796827673145-bfwv.webp",
+    "captionEn": "PEOPLE · PLATE 35",
+    "captionZh": "人物 · 圖錄 35",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:17"
+  },
+  {
+    "id": "1796829431021-jz8t",
+    "category": "people",
+    "fromPath": "images/people/people-1796827573045-iv60.webp",
+    "trashPath": "images/_trash/people/people-1796827573045-iv60.webp",
+    "image": "./images/_trash/people/people-1796827573045-iv60.webp",
+    "captionEn": "PEOPLE · PLATE 32",
+    "captionZh": "人物 · 圖錄 32",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:17"
+  },
+  {
+    "id": "1796829428873-lvhd",
+    "category": "people",
+    "fromPath": "images/people/people-1796827584447-drq5.webp",
+    "trashPath": "images/_trash/people/people-1796827584447-drq5.webp",
+    "image": "./images/_trash/people/people-1796827584447-drq5.webp",
+    "captionEn": "PEOPLE · PLATE 33",
+    "captionZh": "人物 · 圖錄 33",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:17"
+  },
+  {
+    "id": "1796829426607-wr1o",
+    "category": "people",
+    "fromPath": "images/people/people-1796827612728-ov8z.webp",
+    "trashPath": "images/_trash/people/people-1796827612728-ov8z.webp",
+    "image": "./images/_trash/people/people-1796827612728-ov8z.webp",
+    "captionEn": "PEOPLE · PLATE 34",
+    "captionZh": "人物 · 圖錄 34",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:17"
+  },
+  {
+    "id": "1796829411233-jzta",
+    "category": "people",
+    "fromPath": "images/people/people (22).jpg",
+    "trashPath": "images/_trash/people/people (22).jpg",
+    "image": "./images/_trash/people/people (22).jpg",
+    "captionEn": "PEOPLE · PLATE 22",
+    "captionZh": "人物 · 圖錄 22",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:16"
+  },
+  {
+    "id": "1796829408045-1hww",
+    "category": "people",
+    "fromPath": "images/people/people (19).jpg",
+    "trashPath": "images/_trash/people/people (19).jpg",
+    "image": "./images/_trash/people/people (19).jpg",
+    "captionEn": "PEOPLE · PLATE 19",
+    "captionZh": "人物 · 圖錄 19",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:16"
+  },
+  {
+    "id": "1796829404731-if3g",
+    "category": "people",
+    "fromPath": "images/people/people (20).jpg",
+    "trashPath": "images/_trash/people/people (20).jpg",
+    "image": "./images/_trash/people/people (20).jpg",
+    "captionEn": "PEOPLE · PLATE 20",
+    "captionZh": "人物 · 圖錄 20",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:16"
+  },
+  {
+    "id": "1796829400817-tf2v",
+    "category": "people",
+    "fromPath": "images/people/people (12).JPG",
+    "trashPath": "images/_trash/people/people (12).JPG",
+    "image": "./images/_trash/people/people (12).JPG",
+    "captionEn": "PEOPLE · PLATE 12",
+    "captionZh": "人物 · 圖錄 12",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:16"
+  },
+  {
+    "id": "1796829388560-8l9z",
+    "category": "people",
+    "fromPath": "images/people/people (9).jpg",
+    "trashPath": "images/_trash/people/people (9).jpg",
+    "image": "./images/_trash/people/people (9).jpg",
+    "captionEn": "PEOPLE · PLATE 09",
+    "captionZh": "人物 · 圖錄 09",
+    "metaEn": "",
+    "metaZh": "",
+    "deletedAt": "2026-12-09 15:16"
+  }
+]
