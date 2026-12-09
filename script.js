@@ -600,8 +600,9 @@ function buildCategorySourceList(categoryKey) {
     if (cfg && Array.isArray(cfg.photos)) {
         cfg.photos.forEach((p, idx) => {
             const src = normalizePath(p.image);
-            if (!src || seen.has(src)) return;
-            seen.add(src);
+            const srcKey = src.toLowerCase();
+            if (!src || seen.has(srcKey)) return;
+            seen.add(srcKey);
             const num = (idx + 1) < 10 ? `0${idx + 1}` : `${idx + 1}`;
             list.push({
                 src,
@@ -621,8 +622,9 @@ function buildCategorySourceList(categoryKey) {
         const defaultExt = categoryKey === 'people' ? 'jpg' : 'JPG';
         for (let i = 1; i <= count; i++) {
             const src = `./images/${categoryKey}/${categoryKey} (${i}).${defaultExt}`;
-            if (seen.has(src)) continue;
-            seen.add(src);
+            const srcKey = src.toLowerCase();
+            if (seen.has(srcKey)) continue;
+            seen.add(srcKey);
             const num = i < 10 ? `0${i}` : `${i}`;
             list.push({
                 src,
@@ -640,6 +642,32 @@ function buildCategorySourceList(categoryKey) {
 }
 
 function getFeaturedSourceList() {
+    const zhCatMap = { people: '人物', things: '靜物', place: '風景' };
+    const picked = [];
+    const seen = new Set();
+
+    ['people', 'things', 'place'].forEach((cat) => {
+        const photos = siteData.galleries[cat]?.photos || [];
+        photos.slice(0, 2).forEach((p, idx) => {
+            const src = normalizePath(p.image);
+            const key = src.toLowerCase();
+            if (!src || seen.has(key)) return;
+            seen.add(key);
+            const num = String(idx + 1).padStart(2, '0');
+            picked.push({
+                src,
+                category: cat,
+                captionEn: p.captionEn || `${cat.toUpperCase()} · PLATE ${num}`,
+                captionZh: p.captionZh || `${zhCatMap[cat]} · 圖錄 ${num}`,
+                metaEn: p.metaEn || p.meta || '',
+                metaZh: p.metaZh || p.meta || '',
+                isCms: true
+            });
+        });
+    });
+
+    if (picked.length >= 3) return picked;
+
     return [
         { src: './images/people/people (3).jpg', category: 'people', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視', metaEn: 'MANUAL FOCUS · NATURAL LIGHT', metaZh: '手動對焦 · 自然光', isCms: false },
         { src: './images/things/things (25).JPG', category: 'things', captionEn: 'THINGS · STILLNESS & FORM', captionZh: '靜物 · 靜止與形體', metaEn: 'MANUAL FOCUS · STILL LIFE', metaZh: '手動對焦 · 靜物光影', isCms: false },
