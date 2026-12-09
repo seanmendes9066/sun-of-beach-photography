@@ -1,139 +1,319 @@
 gsap.registerPlugin(ScrollTrigger);
 
 // ==========================================
-// 【文稿與圖庫設定區】你可在這裡隨時調整實際照片張數、系列導言與單張圖說
+// 預設站點資料（若 data/*.json 尚未建立或離線開檔時自動作為安全備援）
 // ==========================================
-const ARCHIVE_COUNTS = {
-    people: 30, // 改成你 images/people 資料夾的實際張數（載入速度會最快）
-    things: 30, // 改成你 images/things 資料夾的實際張數
-    place: 30   // 改成你 images/place 資料夾的實際張數
-};
-
-const SERIES_COPY = {
-    people: {
-        eyebrowEn: 'SERIES 01 · PORTRAITURE',
-        eyebrowZh: '系列 01 · 人物肖像',
-        titleEn: 'People',
-        titleZh: '人物與凝視',
-        descEn: 'A quiet study of presence, gesture, and the unhurried distance between lens and subject.',
-        descZh: '記錄快門落下前那場安靜的對望，在手動對焦的緩慢裡留住人的真實溫度。'
+const DEFAULT_SITE_DATA = {
+    home: {
+        heroImage: './hero-bridge.jpg',
+        heroFocal: '50% 55%',
+        act1: {
+            image: './images/people/people (3).jpg',
+            plateEn: 'FIG. 01 — UNHURRIED GAZE, 35MM',
+            plateZh: '圖錄 01 — 不被催促的凝視，35MM',
+            indexEn: '01 / NATURE & GAZE',
+            indexZh: '01 / 自然與凝視',
+            titleEn: 'Intimacy in\n<i>Slow Focus</i>',
+            titleZh: '慢焦距裡的\n<i>靜謐溫度</i>',
+            proseEn: 'Autofocus captures a face. Manual focus waits for a presence. No burst mode, no apologies—just an unhurried gaze between observer and subject.',
+            proseZh: '自動對焦捕捉的是一張臉；手動對焦捕捉的是一個溫度\n不追求極致的速度，只有觀察者與被攝者之間不被催促的凝視',
+            subEn: 'MANUAL LENS · HUMAN PRESENCE · EST. 2025',
+            subZh: '手動鏡頭 · 人的溫度 · EST. 2025'
+        },
+        act2: {
+            image: './images/place/place (2).JPG',
+            plateEn: 'FIG. 02 — COASTAL THRESHOLD, DUSK',
+            plateZh: '圖錄 02 — 暮色海岸邊界',
+            indexEn: '02 / ARTIFICIAL & ORGANIC',
+            indexZh: '02 / 人造與自然',
+            titleEn: 'Where Steel\n<i>Meets Tide</i>',
+            titleZh: '鋼鐵與潮汐\n<i>交會之處</i>',
+            proseEn: 'Where human geometry dissolves into open water. Documenting the fragile threshold between concrete, fading dusk, and the shifting sea.',
+            proseZh: '當人造的幾何線條消融於開闊海面\n記錄混凝土、暮色與潮汐之間那道脆弱的邊界',
+            subEn: 'TAIHAI ARCHIVE · LIGHT & WATER',
+            subZh: '太海影像檔案館 · 光與海'
+        }
     },
-    things: {
-        eyebrowEn: 'SERIES 02 · STILL LIFE',
-        eyebrowZh: '系列 02 · 靜物與器物',
-        titleEn: 'Things',
-        titleZh: '靜物與光影',
-        descEn: 'Everyday objects held in fading light—examining texture, stillness, and silent geometry.',
-        descZh: '凝視日常器物在微光中的肌理與輪廓，捕捉時間停駐的片刻。'
+    galleries: {
+        people: {
+            cover: './images/people/people (3).jpg',
+            coverFocal: '50% 35%',
+            titleEn: 'People',
+            titleZh: '人物與凝視',
+            descEn: 'A curated collection of portraits where quiet light, manual focus, and unhurried presence come together.',
+            descZh: '在手動對焦的微弱阻力裡，留住快門落下前那場安靜的對望與真實溫度。',
+            useLegacyFolder: true,
+            legacyCount: 30,
+            photos: []
+        },
+        things: {
+            cover: './images/things/things (3).JPG',
+            coverFocal: '50% 50%',
+            titleEn: 'Things',
+            titleZh: '靜物與光影',
+            descEn: 'Everyday objects held in fading light—examining texture, stillness, and silent geometry.',
+            descZh: '凝視日常器物在微光中的肌理與輪廓，捕捉時間靜止的片刻。',
+            useLegacyFolder: true,
+            legacyCount: 30,
+            photos: []
+        },
+        place: {
+            cover: './images/place/place (2).JPG',
+            coverFocal: '50% 50%',
+            titleEn: 'Place',
+            titleZh: '風景與海界',
+            descEn: 'Where human structures dissolve into open water, coastal dusk, and shifting horizons.',
+            descZh: '當人造幾何線條消融於開闊海面，記錄暮色與潮汐之間的脆弱邊界。',
+            useLegacyFolder: true,
+            legacyCount: 30,
+            photos: []
+        }
     },
-    place: {
-        eyebrowEn: 'SERIES 03 · LANDSCAPE & TIDE',
-        eyebrowZh: '系列 03 · 風景與潮汐',
-        titleEn: 'Place',
-        titleZh: '風景與海界',
-        descEn: 'Where human structures dissolve into open water, coastal dusk, and shifting horizons.',
-        descZh: '當人造的幾何線條消融於開闊海面，記錄暮色與潮汐之間的脆弱邊界。'
+    moment: {
+        headlineTopEn: 'THE MOMENT',
+        headlineBottomEn: '<i>we</i> WAIT.',
+        headlineTopZh: '我們等待的',
+        headlineBottomZh: '<i>那一刻</i>',
+        photos: [
+            { image: './images/people/people (3).jpg', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視' },
+            { image: './images/place/place (2).JPG', captionEn: 'PLACE · STEEL & TIDE', captionZh: '風景 · 鋼鐵與海面' },
+            { image: './images/things/things (3).JPG', captionEn: 'THINGS · STILLNESS & FORM', captionZh: '靜物 · 靜止與形體' },
+            { image: './images/people/people (4).jpg', captionEn: 'PEOPLE · QUIET PRESENCE', captionZh: '人物 · 安靜的存在' },
+            { image: './images/place/place (10).JPG', captionEn: 'PLACE · COASTAL HORIZON', captionZh: '風景 · 海岸地平線' },
+            { image: './images/things/things (1).JPG', captionEn: 'THINGS · AFTERGLOW', captionZh: '靜物 · 餘暉微光' },
+            { image: './images/people/people (1).jpg', captionEn: 'PEOPLE · SILENT DIALOGUE', captionZh: '人物 · 安靜對望' },
+            { image: './images/place/place (1).JPG', captionEn: 'PLACE · DUSK DRIFT', captionZh: '風景 · 暮色微風' },
+            { image: './images/things/things (2).JPG', captionEn: 'THINGS · SHADOW & GRAIN', captionZh: '靜物 · 光影顆粒' },
+            { image: './images/people/people (2).jpg', captionEn: 'PEOPLE · SLOW FOCUS', captionZh: '人物 · 慢焦距' },
+            { image: './images/place/place (3).JPG', captionEn: 'PLACE · OPEN SEA', captionZh: '風景 · 開闊海面' },
+            { image: './images/things/things (4).JPG', captionEn: 'THINGS · FRAGMENTS', captionZh: '靜物 · 日常片段' },
+            { image: './images/people/people (5).jpg', captionEn: 'PEOPLE · OBSERVATION', captionZh: '人物 · 凝視瞬間' },
+            { image: './images/place/place (4).JPG', captionEn: 'PLACE · HORIZON LINE', captionZh: '風景 · 海平線' },
+            { image: './images/people/people (14).jpg', captionEn: 'PEOPLE · INTIMACY', captionZh: '人物 · 靜謐溫度' },
+            { image: './images/place/place (5).JPG', captionEn: 'PLACE · EBB & FLOW', captionZh: '風景 · 潮汐進退' }
+        ]
+    },
+    about: {
+        avatar: './images/people/people (4).jpg',
+        avatarFocal: '50% 30%',
+        eyebrowEn: 'MANIFESTO · TAIHAI ARCHIVE',
+        eyebrowZh: '宣言 · 太海影像檔案館',
+        titleEn: 'You Already Know <i>the Difference.</i>',
+        titleZh: '你早就知道<i>這兩者的差別。</i>',
+        subtitleEn: 'BETWEEN A FRAME THAT MERELY RECORDS, AND ONE THAT STAYS',
+        subtitleZh: '一張只是拍下來的照片，和一張能留下來的影像',
+        bodyEn: "Algorithms can now generate a million flawless images in a second—sharp, instant, effortless. Yet what stops someone mid-scroll isn't speed, it's weight: the slight resistance of a manual focus ring, and light settling slowly between the sun and the sea. The average is already covered.",
+        bodyZh: '演算法每秒都能生成無數張無懈可擊的畫面，但真正能讓人停下滑動手指的，從來不是速度，而是重量——是手動對焦環在指尖傳來的微弱阻力，是光線在太陽與海之間緩慢落定的瞬間。平庸的標準答案已經不缺了，太海留給那些依然懂得凝視的人。',
+        instagramHandle: '@sun_of_beach_photography',
+        instagramUrl: 'https://www.instagram.com/sun_of_beach_photography/',
+        email: 'seanmendes9066@gmail.com'
     }
 };
 
-// 單張作品自訂圖說範例（你可依檔名自行新增，未填寫則自動顯示圖錄編號）
-const CUSTOM_CAPTIONS = {
-    'people (3).jpg': { en: 'UNHURRIED GAZE · 35MM', zh: '不被催促的凝視 · 35MM' },
-    'people (4).jpg': { en: 'QUIET PRESENCE', zh: '安靜的存在' },
-    'place (2).JPG':  { en: 'STEEL & TIDE · DUSK', zh: '鋼鐵與潮汐 · 暮色' },
-    'place (10).JPG': { en: 'COASTAL HORIZON', zh: '海岸地平線' },
-    'things (1).JPG': { en: 'AFTERGLOW', zh: '餘暉微光' },
-    'things (3).JPG': { en: 'STILLNESS & FORM', zh: '靜止與形體' }
-};
+let siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+
+// 路徑正規化：確保 GitHub Pages 子路徑下，後台存的 "/images/..." 或 "images/..." 皆轉為 "./images/..."
+function normalizePath(p) {
+    if (!p || typeof p !== 'string') return '';
+    const trimmed = p.trim();
+    if (/^(https?:|data:|blob:)/i.test(trimmed)) return trimmed;
+    if (trimmed.startsWith('./')) return trimmed;
+    return './' + trimmed.replace(/^\/+/, '');
+}
+
+// 解析後台裁切焦點座標（例如 "50% 35%" -> [0.5, 0.35]）
+function parseFocalVec(focalStr, fallbackX = 0.5, fallbackY = 0.5) {
+    const m = String(focalStr || '').match(/(\d+(?:\.\d+)?)%?\s+(\d+(?:\.\d+)?)%?/);
+    if (!m) return [fallbackX, fallbackY];
+    return [
+        Math.max(0, Math.min(1, Number(m[1]) / 100)),
+        Math.max(0, Math.min(1, Number(m[2]) / 100))
+    ];
+}
+
+function formatRichText(str) {
+    if (!str) return '';
+    return String(str).replace(/\r?\n/g, '<br>');
+}
 
 // ==========================================
-// 平滑捲動與基礎初始化
+// 平滑捲動 Lenis
 // ==========================================
 const lenis = new Lenis({
-    duration: 1.2,       
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-    smoothWheel: true,   
-    wheelMultiplier: 1,  
-    smoothTouch: false,  
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    smoothTouch: false
 });
 
 lenis.on('scroll', ScrollTrigger.update);
-
-gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-});
+gsap.ticker.add((time) => { lenis.raf(time * 1000); });
 gsap.ticker.lagSmoothing(0);
 
 let resizeTimer;
 const resizeObserver = new ResizeObserver(() => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-        ScrollTrigger.refresh();
-    }, 250);
+    resizeTimer = setTimeout(() => { ScrollTrigger.refresh(); }, 250);
 });
 resizeObserver.observe(document.body);
 
 // ==========================================
-// 全站中英切換引擎 (EN / 繁中)
+// 載入後台 JSON 設定（含超時保護與安全備援）
+// ==========================================
+async function fetchJsonSafe(path) {
+    if (window.location.protocol === 'file:') return null;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 1600);
+    try {
+        const res = await fetch(`${path}?t=${Date.now()}`, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        return await res.json();
+    } catch (e) {
+        clearTimeout(timer);
+        return null;
+    }
+}
+
+async function loadAllSiteData() {
+    const [home, galleries, moment, about] = await Promise.all([
+        fetchJsonSafe('./data/home.json'),
+        fetchJsonSafe('./data/galleries.json'),
+        fetchJsonSafe('./data/moment.json'),
+        fetchJsonSafe('./data/about.json')
+    ]);
+
+    if (home) {
+        siteData.home = {
+            ...siteData.home,
+            ...home,
+            act1: { ...siteData.home.act1, ...(home.act1 || {}) },
+            act2: { ...siteData.home.act2, ...(home.act2 || {}) }
+        };
+    }
+    if (galleries) {
+        ['people', 'things', 'place'].forEach(key => {
+            if (galleries[key]) {
+                siteData.galleries[key] = { ...siteData.galleries[key], ...galleries[key] };
+            }
+        });
+    }
+    if (moment) {
+        siteData.moment = { ...siteData.moment, ...moment };
+    }
+    if (about) {
+        siteData.about = { ...siteData.about, ...about };
+    }
+}
+
+function hydrateSiteFromData() {
+    const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.innerHTML = formatRichText(val); };
+    const setText = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.textContent = val; };
+    const setImg = (id, src) => { const el = document.getElementById(id); if (el && src) el.src = normalizePath(src); };
+
+    // 首頁封面、裁切焦點與兩幕
+    setImg('hero-bridge-img', siteData.home.heroImage);
+    const heroImgEl = document.getElementById('hero-bridge-img');
+    if (heroImgEl && siteData.home.heroFocal) {
+        heroImgEl.style.objectPosition = siteData.home.heroFocal;
+    }
+
+    const a1 = siteData.home.act1;
+    setImg('act1-img', a1.image);
+    setText('act1-plate-en', a1.plateEn);
+    setText('act1-plate-zh', a1.plateZh);
+    setText('act1-index-en', a1.indexEn);
+    setText('act1-index-zh', a1.indexZh);
+    setHtml('act1-title-en', a1.titleEn);
+    setHtml('act1-title-zh', a1.titleZh);
+    setHtml('act1-prose-en', a1.proseEn);
+    setHtml('act1-prose-zh', a1.proseZh);
+    setText('act1-sub-en', a1.subEn);
+    setText('act1-sub-zh', a1.subZh);
+
+    const a2 = siteData.home.act2;
+    setImg('act2-img', a2.image);
+    setText('act2-plate-en', a2.plateEn);
+    setText('act2-plate-zh', a2.plateZh);
+    setText('act2-index-en', a2.indexEn);
+    setText('act2-index-zh', a2.indexZh);
+    setHtml('act2-title-en', a2.titleEn);
+    setHtml('act2-title-zh', a2.titleZh);
+    setHtml('act2-prose-en', a2.proseEn);
+    setHtml('act2-prose-zh', a2.proseZh);
+    setText('act2-sub-en', a2.subEn);
+    setText('act2-sub-zh', a2.subZh);
+
+    // Moment 標語
+    setHtml('moment-top-en', siteData.moment.headlineTopEn);
+    setHtml('moment-bottom-en', siteData.moment.headlineBottomEn);
+    setHtml('moment-top-zh', siteData.moment.headlineTopZh);
+    setHtml('moment-bottom-zh', siteData.moment.headlineBottomZh);
+
+    // About 宣言、頭像與焦點
+    const ab = siteData.about;
+    setImg('about-avatar-img', ab.avatar);
+    const avatarEl = document.getElementById('about-avatar-img');
+    if (avatarEl && ab.avatarFocal) {
+        avatarEl.style.objectPosition = ab.avatarFocal;
+    }
+    setText('about-eyebrow-en', ab.eyebrowEn);
+    setText('about-eyebrow-zh', ab.eyebrowZh);
+    setHtml('about-title-en', ab.titleEn);
+    setHtml('about-title-zh', ab.titleZh);
+    setText('about-sub-en', ab.subtitleEn);
+    setText('about-sub-zh', ab.subtitleZh);
+    setText('about-body-en', ab.bodyEn);
+    setText('about-body-zh', ab.bodyZh);
+
+    const igLink = document.getElementById('about-ig-link');
+    if (igLink && ab.instagramUrl) igLink.href = ab.instagramUrl;
+    setText('about-ig-text', ab.instagramHandle);
+
+    const mailLink = document.getElementById('about-mail-link');
+    if (mailLink && ab.email) mailLink.href = `mailto:${ab.email}`;
+    setText('about-mail-text', ab.email);
+}
+
+// ==========================================
+// 雙語引擎 (EN / 繁中)
 // ==========================================
 let currentLang = 'en';
 let currentViewTarget = 'all';
-let currentGalleryLayout = 'editorial'; // 'editorial' | 'contact'
 
 const i18nDict = {
     en: {
         loadMore: 'LOAD MORE PLATES',
-        loading: 'LOADING ARCHIVE...',
-        endOfArchive: (n) => `END OF SERIES · ${n} PLATES`,
-        empty: 'No plates found.',
+        loading: 'LOADING...',
+        endOfArchive: (n) => `${n} PHOTOGRAPHS`,
+        empty: 'No photographs found.',
         tiltActive: 'TILT ON',
-        catLabels: { people: 'PEOPLE', things: 'THINGS', place: 'PLACE' },
-        sectionTitles: {
-            all: 'SELECTED PLATES',
-            people: 'PEOPLE · INDEX',
-            things: 'THINGS · INDEX',
-            place: 'PLACE · INDEX'
-        }
+        selectedTitle: 'SELECTED PLATES'
     },
     zh: {
         loadMore: '載入更多作品',
-        loading: '正在載入圖錄...',
+        loading: '正在載入...',
         endOfArchive: (n) => `本系列共 ${n} 件作品`,
-        empty: '尚未發現照片。',
+        empty: '尚未新增照片。',
         tiltActive: '體感開啟',
-        catLabels: { people: '人物', things: '靜物', place: '風景' },
-        sectionTitles: {
-            all: '精選影像圖錄',
-            people: '人物 · 影像圖錄',
-            things: '靜物 · 影像圖錄',
-            place: '風景 · 影像圖錄'
-        }
+        selectedTitle: '精選影像圖錄'
     }
 };
 
-function updateSeriesIntroAndHeader() {
-    const labelEl = document.getElementById('archive-section-label');
-    const introBox = document.getElementById('series-intro');
-    const modeSwitcher = document.getElementById('layout-mode-switcher');
+function updateSeriesHeroContent() {
+    const hero = document.getElementById('series-hero');
+    const cfg = siteData.galleries[currentViewTarget];
+    if (!hero || !cfg) return;
 
-    if (labelEl) {
-        const key = i18nDict[currentLang].sectionTitles[currentViewTarget] ? currentViewTarget : 'all';
-        labelEl.textContent = i18nDict[currentLang].sectionTitles[key];
-    }
+    const imgEl = document.getElementById('series-hero-img');
+    const titleEl = document.getElementById('series-hero-title');
+    const descEl = document.getElementById('series-hero-desc');
 
-    const copy = SERIES_COPY[currentViewTarget];
-    if (introBox && modeSwitcher) {
-        if (copy) {
-            introBox.classList.remove('hide');
-            modeSwitcher.classList.remove('hide');
-            document.getElementById('series-eyebrow').textContent = currentLang === 'zh' ? copy.eyebrowZh : copy.eyebrowEn;
-            document.getElementById('series-title').textContent = currentLang === 'zh' ? copy.titleZh : copy.titleEn;
-            document.getElementById('series-desc').textContent = currentLang === 'zh' ? copy.descZh : copy.descEn;
-        } else {
-            introBox.classList.add('hide');
-            modeSwitcher.classList.add('hide');
-        }
-    }
+    if (imgEl && cfg.cover) imgEl.src = normalizePath(cfg.cover);
+    if (imgEl) imgEl.style.objectPosition = cfg.coverFocal || '50% 35%';
+    if (titleEl) titleEl.textContent = currentLang === 'zh' ? cfg.titleZh : cfg.titleEn;
+    if (descEl) descEl.textContent = currentLang === 'zh' ? cfg.descZh : cfg.descEn;
 }
 
 function setLanguage(lang) {
@@ -142,15 +322,16 @@ function setLanguage(lang) {
 
     document.documentElement.setAttribute('data-site-lang', targetLang);
     document.documentElement.setAttribute('lang', targetLang === 'zh' ? 'zh-Hant' : 'en');
-    try {
-        localStorage.setItem('taihai_lang', targetLang);
-    } catch (e) {}
+    try { localStorage.setItem('taihai_lang', targetLang); } catch (e) {}
 
-    document.querySelectorAll('.lang-btn[data-set-lang]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-set-lang') === targetLang);
+    document.querySelectorAll('.lang-opt[data-lang-opt]').forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === targetLang);
     });
 
-    updateSeriesIntroAndHeader();
+    const archiveLabel = document.getElementById('archive-section-label');
+    if (archiveLabel) archiveLabel.textContent = i18nDict[targetLang].selectedTitle;
+
+    updateSeriesHeroContent();
 
     const loadMoreBtn = document.getElementById('load-more-btn');
     if (loadMoreBtn) {
@@ -168,15 +349,6 @@ function setLanguage(lang) {
     if (motionBtn && motionBtn.classList.contains('active')) {
         motionBtn.textContent = i18nDict[targetLang].tiltActive;
     }
-
-    // 同步更新每張卡片下方的雙語圖說
-    document.querySelectorAll('.gallery-item').forEach((card, idx) => {
-        const item = loadedGalleryItems[idx];
-        const capEl = card.querySelector('.gallery-item-caption');
-        if (item && capEl) {
-            capEl.textContent = targetLang === 'zh' ? item.shortZh : item.shortEn;
-        }
-    });
 
     document.querySelectorAll('.editorial-hero').forEach(section => {
         const rect = section.getBoundingClientRect();
@@ -201,45 +373,11 @@ function setLanguage(lang) {
     ScrollTrigger.refresh();
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    let savedLang = 'en';
-    try {
-        savedLang = localStorage.getItem('taihai_lang') || 'en';
-    } catch (e) {}
-    setLanguage(savedLang);
-
-    document.querySelectorAll('.lang-btn[data-set-lang]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            setLanguage(btn.getAttribute('data-set-lang'));
-        });
-    });
-
-    // ISO100 閱讀模式切換（策展排版 / 底片印樣）
-    document.querySelectorAll('.layout-mode-btn[data-layout]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const mode = btn.getAttribute('data-layout');
-            if (mode === currentGalleryLayout) return;
-            currentGalleryLayout = mode;
-
-            document.querySelectorAll('.layout-mode-btn').forEach(b => {
-                b.classList.toggle('active', b.getAttribute('data-layout') === mode);
-            });
-
-            const gallery = document.getElementById('gallery');
-            if (gallery && !gallery.classList.contains('featured-mode')) {
-                gallery.classList.remove('editorial-layout', 'contact-layout');
-                gallery.classList.add(mode === 'contact' ? 'contact-layout' : 'editorial-layout');
-                gsap.fromTo(gallery.children, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.02, ease: 'power2.out', clearProps: 'transform' });
-                ScrollTrigger.refresh();
-            }
-        });
-    });
-});
-
-// 控制頂部導覽列狀態
+// ==========================================
+// 頁首透明白字 / 暖米白深字 自動切換
+// ==========================================
 function updateHeaderAppearance() {
     const header = document.getElementById('main-header');
-    const cover = document.getElementById('cover-hero');
     if (!header) return;
 
     if (document.body.classList.contains('moment-mode')) {
@@ -247,8 +385,12 @@ function updateHeaderAppearance() {
         return;
     }
 
-    const isCoverVisible = cover && !cover.classList.contains('hide');
-    if (isCoverVisible && window.scrollY < (cover.offsetHeight - 90)) {
+    const activeHero = document.body.classList.contains('category-view')
+        ? document.getElementById('series-hero')
+        : document.getElementById('cover-hero');
+
+    const isHeroVisible = activeHero && !activeHero.classList.contains('hide');
+    if (isHeroVisible && window.scrollY < (activeHero.offsetHeight - 72)) {
         header.classList.add('on-cover');
     } else {
         header.classList.remove('on-cover');
@@ -258,7 +400,7 @@ window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
 window.addEventListener('resize', updateHeaderAppearance, { passive: true });
 
 // ==========================================
-// WebGL 動態海浪著色器（手機端自動鎖定 1x 解析度以確保高幀率流暢）
+// WebGL 動態海浪著色器（同步支援後台裁切焦點 u_focal）
 // ==========================================
 function initOceanWaveShader() {
     const canvas = document.getElementById('ocean-canvas');
@@ -287,6 +429,7 @@ function initOceanWaveShader() {
             uniform vec2 u_imgRes;
             uniform float u_time;
             uniform vec2 u_mouse;
+            uniform vec2 u_focal;
             varying vec2 v_uv;
 
             void main() {
@@ -296,10 +439,10 @@ function initOceanWaveShader() {
                 vec2 uv = v_uv;
                 if (canvasAspect > imgAspect) {
                     float scaleY = imgAspect / canvasAspect;
-                    uv.y = uv.y * scaleY + (1.0 - scaleY) * 0.55;
+                    uv.y = uv.y * scaleY + (1.0 - scaleY) * u_focal.y;
                 } else {
                     float scaleX = canvasAspect / imgAspect;
-                    uv.x = uv.x * scaleX + (1.0 - scaleX) * 0.5;
+                    uv.x = uv.x * scaleX + (1.0 - scaleX) * u_focal.x;
                 }
 
                 float horizon = 0.49;
@@ -314,7 +457,6 @@ function initOceanWaveShader() {
                 float persp = 0.32 + depth * 0.68;
                 float dx = (w1 * 0.0046 + w2 * 0.0024 + w3 * 0.0011) * waterMask * persp;
                 float dy = (w1 * 0.0024 - w2 * 0.0014) * waterMask * persp;
-
                 dx += (u_mouse.x - 0.5) * 0.004 * waterMask * depth;
 
                 vec2 finalUV = clamp(uv + vec2(dx, dy), 0.002, 0.998);
@@ -329,11 +471,10 @@ function initOceanWaveShader() {
         `;
 
         const compile = (type, src) => {
-            const shader = gl.createShader(type);
-            gl.shaderSource(shader, src);
-            gl.compileShader(shader);
-            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
-            return shader;
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
         };
 
         const vs = compile(gl.VERTEX_SHADER, vsSource);
@@ -372,6 +513,7 @@ function initOceanWaveShader() {
         const uImgRes = gl.getUniformLocation(prog, 'u_imgRes');
         const uTime = gl.getUniformLocation(prog, 'u_time');
         const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+        const uFocal = gl.getUniformLocation(prog, 'u_focal');
 
         const resizeCanvas = () => {
             const isMobile = window.innerWidth <= 768;
@@ -388,20 +530,18 @@ function initOceanWaveShader() {
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
         gl.uniform2f(uImgRes, img.naturalWidth, img.naturalHeight);
+        const [fx, fy] = parseFocalVec(siteData.home.heroFocal, 0.5, 0.55);
+        gl.uniform2f(uFocal, fx, fy);
 
         let mouseX = 0.5, targetMouseX = 0.5;
-        window.addEventListener('mousemove', (e) => {
-            targetMouseX = e.clientX / window.innerWidth;
-        }, { passive: true });
+        window.addEventListener('mousemove', (e) => { targetMouseX = e.clientX / window.innerWidth; }, { passive: true });
 
         document.body.classList.add('ocean-webgl-active');
         const startTime = performance.now();
 
         const render = (now) => {
             requestAnimationFrame(render);
-            if (document.hidden || cover.classList.contains('hide') || window.scrollY > cover.offsetHeight + 80) {
-                return;
-            }
+            if (document.hidden || cover.classList.contains('hide') || window.scrollY > cover.offsetHeight + 80) return;
             resizeCanvas();
             mouseX += (targetMouseX - mouseX) * 0.04;
             gl.uniform2f(uRes, canvas.width, canvas.height);
@@ -419,189 +559,110 @@ function initOceanWaveShader() {
     }
 }
 
-// 1.2 秒底片過片進場幕（同次瀏覽只播一次）+ 自動將 logo-header.jpg 轉為純白透明 PNG
-document.addEventListener('DOMContentLoaded', () => {
-    initOceanWaveShader();
-
-    const preloader = document.getElementById('film-preloader');
-    const bar = document.getElementById('preloader-bar');
-    const counter = document.getElementById('preloader-counter');
-
-    let introSeen = false;
-    try {
-        introSeen = sessionStorage.getItem('taihai_intro_seen') === '1';
-    } catch (e) {}
-
-    if (preloader) {
-        if (introSeen) {
-            preloader.remove();
-        } else if (bar && counter) {
-            try { sessionStorage.setItem('taihai_intro_seen', '1'); } catch (e) {}
-            const progressObj = { val: 0 };
-            gsap.to(progressObj, {
-                val: 100,
-                duration: 1.1,
-                ease: "power2.inOut",
-                onUpdate: () => {
-                    const pct = Math.round(progressObj.val);
-                    counter.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
-                    bar.style.width = `${pct}%`;
-                },
-                onComplete: () => {
-                    gsap.to(preloader, {
-                        yPercent: -100,
-                        duration: 0.7,
-                        ease: "power4.inOut",
-                        onComplete: () => preloader.remove()
-                    });
-                }
-            });
-        }
-    }
-
-    const logoImg = document.querySelector('.cover-main-logo');
-    if (!logoImg) return;
-
-    const processLogoToTransparentWhite = () => {
-        try {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = logoImg.naturalWidth;
-            canvas.height = logoImg.naturalHeight;
-            ctx.drawImage(logoImg, 0, 0);
-
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const data = imgData.data;
-
-            for (let i = 0; i < data.length; i += 4) {
-                const r = data[i];
-                const g = data[i + 1];
-                const b = data[i + 2];
-                const brightness = (r * 0.299 + g * 0.587 + b * 0.114);
-                
-                data[i] = 255;
-                data[i + 1] = 255;
-                data[i + 2] = 255;
-
-                if (brightness > 215) {
-                    data[i + 3] = 0;
-                } else if (brightness < 90) {
-                    data[i + 3] = 255;
-                } else {
-                    data[i + 3] = Math.round(((215 - brightness) / 125) * 255);
-                }
-            }
-
-            ctx.putImageData(imgData, 0, 0);
-            logoImg.src = canvas.toDataURL('image/png');
-        } catch (e) {
-            console.warn('Logo canvas conversion skipped:', e);
-        }
-    };
-
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-        processLogoToTransparentWhite();
-    } else {
-        logoImg.addEventListener('load', processLogoToTransparentWhite, { once: true });
-    }
-});
-
 // ==========================================
-// 圖片預載驗證工具
+// 圖片驗證快取工具
 // ==========================================
 const imageProbeCache = new Map();
 
-function probeImage(photo) {
-    if (imageProbeCache.has(photo.src)) {
-        return imageProbeCache.get(photo.src);
-    }
+function probeImage(src, allowCaseRetry = true) {
+    const cleanSrc = normalizePath(src);
+    if (imageProbeCache.has(cleanSrc)) return imageProbeCache.get(cleanSrc);
 
     const promise = new Promise((resolve) => {
         const tryLoad = (url, retried) => {
             const img = new Image();
             img.decoding = 'async';
-            img.onload = () => {
-                resolve({
-                    ok: true,
-                    src: url,
-                    width: img.naturalWidth || 4,
-                    height: img.naturalHeight || 5
-                });
-            };
+            img.onload = () => resolve({ ok: true, src: url, width: img.naturalWidth || 4, height: img.naturalHeight || 5 });
             img.onerror = () => {
-                if (!retried) {
+                if (allowCaseRetry && !retried && /\.(jpg|JPG)$/.test(url)) {
                     const ext = url.split('.').pop();
-                    const altUrl = url.replace('.' + ext, ext === 'jpg' ? '.JPG' : '.jpg');
-                    tryLoad(altUrl, true);
+                    tryLoad(url.replace('.' + ext, ext === 'jpg' ? '.JPG' : '.jpg'), true);
                 } else {
                     resolve({ ok: false });
                 }
             };
             img.src = url;
         };
-        tryLoad(photo.src, false);
+        tryLoad(cleanSrc, false);
     });
 
-    imageProbeCache.set(photo.src, promise);
+    imageProbeCache.set(cleanSrc, promise);
     return promise;
 }
 
-function buildPhotoItem(src, category, plateNum) {
-    const fileName = src.split('/').pop();
-    const custom = CUSTOM_CAPTIONS[fileName];
+function buildCategorySourceList(categoryKey) {
+    const cfg = siteData.galleries[categoryKey];
     const zhCatMap = { people: '人物', things: '靜物', place: '風景' };
+    const list = [];
+    const seen = new Set();
 
-    return {
-        src,
-        category,
-        shortEn: custom ? custom.en : `${category.toUpperCase()}`,
-        shortZh: custom ? custom.zh : `${zhCatMap[category] || category}`,
-        captionEn: custom ? `${category.toUpperCase()} · ${custom.en}` : `${category.toUpperCase()} · PLATE ${plateNum}`,
-        captionZh: custom ? `${zhCatMap[category] || category} · ${custom.zh}` : `${zhCatMap[category] || category} · 圖錄 ${plateNum}`
-    };
-}
-
-function generatePhotoList(folderName, prefix, maxCount, ext = 'jpg') {
-    const photoArray = [];
-    for (let i = 1; i <= maxCount; i++) {
-        const plateNum = i < 10 ? `0${i}` : `${i}`;
-        const src = `./images/${folderName}/${prefix} (${i}).${ext}`;
-        photoArray.push(buildPhotoItem(src, folderName, plateNum));
+    // 1. 優先放入在 /admin 後台管理與上傳的照片
+    if (cfg && Array.isArray(cfg.photos)) {
+        cfg.photos.forEach((p, idx) => {
+            const src = normalizePath(p.image);
+            if (!src || seen.has(src)) return;
+            seen.add(src);
+            const num = (idx + 1) < 10 ? `0${idx + 1}` : `${idx + 1}`;
+            list.push({
+                src,
+                category: categoryKey,
+                captionEn: p.captionEn || `${categoryKey.toUpperCase()} · PLATE ${num}`,
+                captionZh: p.captionZh || `${zhCatMap[categoryKey] || categoryKey} · 圖錄 ${num}`,
+                isCms: true
+            });
+        });
     }
-    return photoArray;
+
+    // 2. 向下相容：若開啟 useLegacyFolder，接續載入舊資料夾編號照片，確保零遺失
+    if (!cfg || cfg.useLegacyFolder !== false) {
+        const count = (cfg && Number(cfg.legacyCount)) || 30;
+        const defaultExt = categoryKey === 'people' ? 'jpg' : 'JPG';
+        for (let i = 1; i <= count; i++) {
+            const src = `./images/${categoryKey}/${categoryKey} (${i}).${defaultExt}`;
+            if (seen.has(src)) continue;
+            seen.add(src);
+            const num = i < 10 ? `0${i}` : `${i}`;
+            list.push({
+                src,
+                category: categoryKey,
+                captionEn: `${categoryKey.toUpperCase()} · PLATE ${num}`,
+                captionZh: `${zhCatMap[categoryKey] || categoryKey} · 圖錄 ${num}`,
+                isCms: false
+            });
+        }
+    }
+
+    return list;
 }
 
-const photoDatabase = {
-    people: { photos: generatePhotoList('people', 'people', ARCHIVE_COUNTS.people, 'jpg') }, 
-    things: { photos: generatePhotoList('things', 'things', ARCHIVE_COUNTS.things, 'JPG') },
-    place:  { photos: generatePhotoList('place',  'place',  ARCHIVE_COUNTS.place,  'JPG') }  
-};
-
-const featuredPhotos = [
-    buildPhotoItem('./images/people/people (3).jpg', 'people', '01'),
-    buildPhotoItem('./images/things/things (3).JPG', 'things', '02'),
-    buildPhotoItem('./images/place/place (10).JPG',  'place',  '03'),
-    buildPhotoItem('./images/people/people (4).jpg', 'people', '04'),
-    buildPhotoItem('./images/place/place (2).JPG',   'place',  '05'),
-    buildPhotoItem('./images/things/things (1).JPG', 'things', '06')
-];
+function getFeaturedSourceList() {
+    return [
+        { src: './images/people/people (3).jpg', category: 'people', captionEn: 'PEOPLE · UNHURRIED GAZE', captionZh: '人物 · 不被催促的凝視', isCms: false },
+        { src: './images/things/things (3).JPG', category: 'things', captionEn: 'THINGS · STILLNESS & FORM', captionZh: '靜物 · 靜止與形體', isCms: false },
+        { src: './images/place/place (10).JPG', category: 'place', captionEn: 'PLACE · TIDE & HORIZON', captionZh: '風景 · 潮汐與海平面', isCms: false },
+        { src: './images/people/people (4).jpg', category: 'people', captionEn: 'PEOPLE · QUIET PRESENCE', captionZh: '人物 · 安靜的存在', isCms: false },
+        { src: './images/place/place (2).JPG', category: 'place', captionEn: 'PLACE · STEEL & WATER', captionZh: '風景 · 鋼鐵與海面', isCms: false },
+        { src: './images/things/things (1).JPG', category: 'things', captionEn: 'THINGS · AFTERGLOW', captionZh: '靜物 · 餘暉微光', isCms: false }
+    ];
+}
 
 // ==========================================
-// MOMENT：純黑極簡 3D 無限斜向流動畫廊
+// MOMENT：純黑 3D 恆速流動畫廊（Delta Time 防 120Hz 漂移 + 長焦均速透視）
 // ==========================================
 let streamInitialized = false;
 let streamCards = [];
 let streamOffset = 0, targetStreamOffset = 0;
 let streamRotY = 0, targetStreamRotY = 0;
-let streamTiltX = -6, targetStreamTiltX = -6;
+let streamTiltX = -4, targetStreamTiltX = -4;
 let isStreamDragging = false;
 let isHoveringStreamCard = false;
 let streamMotionEnabled = false;
+let lastStreamTime = 0;
 
 function resetStreamView() {
     targetStreamOffset = 0;
     targetStreamRotY = 0;
-    targetStreamTiltX = -6;
+    targetStreamTiltX = -4;
 }
 
 function downscaleForStream(imgEl) {
@@ -628,29 +689,18 @@ function initMomentStream() {
     if (!stage || !viewport || !pivot) return;
 
     const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-    if (motionBtn) {
-        motionBtn.style.display = isTouchDevice ? 'inline-block' : 'none';
-    }
+    if (motionBtn) motionBtn.style.display = isTouchDevice ? 'inline-block' : 'none';
 
     if (!streamInitialized) {
-        const streamPhotos = [
-            buildPhotoItem('./images/people/people (3).jpg', 'people', '01'),
-            buildPhotoItem('./images/place/place (2).JPG',   'place',  '02'),
-            buildPhotoItem('./images/things/things (3).JPG', 'things', '03'),
-            buildPhotoItem('./images/people/people (4).jpg', 'people', '04'),
-            buildPhotoItem('./images/place/place (10).JPG',  'place',  '05'),
-            buildPhotoItem('./images/things/things (1).JPG', 'things', '06'),
-            buildPhotoItem('./images/people/people (1).jpg', 'people', '07'),
-            buildPhotoItem('./images/place/place (1).JPG',   'place',  '08'),
-            buildPhotoItem('./images/things/things (2).JPG', 'things', '09'),
-            buildPhotoItem('./images/people/people (2).jpg', 'people', '10'),
-            buildPhotoItem('./images/place/place (3).JPG',   'place',  '11'),
-            buildPhotoItem('./images/things/things (4).JPG', 'things', '12'),
-            buildPhotoItem('./images/people/people (5).jpg', 'people', '13'),
-            buildPhotoItem('./images/place/place (4).JPG',   'place',  '14'),
-            buildPhotoItem('./images/people/people (14).jpg','people', '15'),
-            buildPhotoItem('./images/place/place (5).JPG',   'place',  '16')
-        ];
+        const rawPhotos = (siteData.moment.photos && siteData.moment.photos.length)
+            ? siteData.moment.photos
+            : DEFAULT_SITE_DATA.moment.photos;
+
+        const streamPhotos = rawPhotos.map((p, idx) => ({
+            src: normalizePath(p.image),
+            captionEn: p.captionEn || `MOMENT · PLATE ${idx + 1}`,
+            captionZh: p.captionZh || `瞬間 · 圖錄 ${idx + 1}`
+        }));
 
         const fallbackPool = [
             './images/people/people (3).jpg',
@@ -681,7 +731,7 @@ function initMomentStream() {
                 }
             };
             img.onerror = function() {
-                if (!this.dataset.retried) {
+                if (!this.dataset.retried && /\.(jpg|JPG)$/.test(photo.src)) {
                     this.dataset.retried = '1';
                     const ext = photo.src.split('.').pop();
                     this.src = photo.src.replace('.' + ext, ext === 'jpg' ? '.JPG' : '.jpg');
@@ -701,10 +751,7 @@ function initMomentStream() {
             card.addEventListener('mouseleave', () => { isHoveringStreamCard = false; });
 
             let downX = 0, downY = 0;
-            card.addEventListener('pointerdown', (e) => {
-                downX = e.clientX;
-                downY = e.clientY;
-            });
+            card.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
             card.addEventListener('pointerup', (e) => {
                 if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
                     currentPhotoList = streamPhotos;
@@ -714,7 +761,7 @@ function initMomentStream() {
             });
 
             pivot.appendChild(card);
-            streamCards.push({ el: card, shade: shade, index: idx });
+            streamCards.push({ el: card, shade });
         });
 
         let prevX = 0, prevY = 0;
@@ -731,34 +778,29 @@ function initMomentStream() {
             prevX = e.clientX;
             prevY = e.clientY;
 
-            targetStreamRotY += dx * 0.28;
-            targetStreamOffset -= dy * 0.00055;
-            targetStreamTiltX = Math.max(-18, Math.min(10, targetStreamTiltX - dy * 0.025));
+            targetStreamRotY += dx * 0.24;
+            targetStreamOffset -= dy * 0.00045;
+            targetStreamTiltX = Math.max(-14, Math.min(8, targetStreamTiltX - dy * 0.02));
         });
 
-        window.addEventListener('pointerup', () => {
-            isStreamDragging = false;
-        });
+        window.addEventListener('pointerup', () => { isStreamDragging = false; });
 
         stage.addEventListener('wheel', (e) => {
             if (!document.body.classList.contains('moment-mode')) return;
             e.preventDefault();
-            targetStreamOffset += e.deltaY * 0.00028;
-            targetStreamRotY -= e.deltaY * 0.04;
+            targetStreamOffset += e.deltaY * 0.00022;
+            targetStreamRotY -= e.deltaY * 0.03;
         }, { passive: false });
 
         window.addEventListener('keydown', (e) => {
             if (!document.body.classList.contains('moment-mode')) return;
             if (document.getElementById('lightbox').classList.contains('show')) return;
 
-            if (e.key === 'ArrowLeft') { targetStreamRotY += 32; }
-            else if (e.key === 'ArrowRight') { targetStreamRotY -= 32; }
-            else if (e.key === 'ArrowUp') { targetStreamOffset -= 0.06; }
-            else if (e.key === 'ArrowDown') { targetStreamOffset += 0.06; }
-            else if (e.key === 'Home') {
-                e.preventDefault();
-                resetStreamView();
-            }
+            if (e.key === 'ArrowLeft') targetStreamRotY += 26;
+            else if (e.key === 'ArrowRight') targetStreamRotY -= 26;
+            else if (e.key === 'ArrowUp') targetStreamOffset -= 0.05;
+            else if (e.key === 'ArrowDown') targetStreamOffset += 0.05;
+            else if (e.key === 'Home') { e.preventDefault(); resetStreamView(); }
         });
 
         if (motionBtn) {
@@ -771,37 +813,41 @@ function initMomentStream() {
                     }
                     window.addEventListener('deviceorientation', (e) => {
                         if (!document.body.classList.contains('moment-mode') || isStreamDragging) return;
-                        if (typeof e.gamma === 'number') targetStreamRotY += e.gamma * 0.035;
-                        if (typeof e.beta === 'number') targetStreamOffset += (e.beta - 45) * 0.00004;
+                        if (typeof e.gamma === 'number') targetStreamRotY += e.gamma * 0.025;
                     }, { passive: true });
                     streamMotionEnabled = true;
                     motionBtn.textContent = i18nDict[currentLang].tiltActive;
                     motionBtn.classList.add('active');
-                } catch (err) {
-                    console.warn('Orientation unavailable:', err);
-                }
+                } catch (err) {}
             });
         }
 
+        // 以真實時間 dt 驅動，確保 60Hz 電腦與 120Hz iPad 皆維持完全一致的恆定流速
+        lastStreamTime = performance.now();
         gsap.ticker.add(() => {
+            const now = performance.now();
+            const dt = Math.min(0.05, Math.max(0.001, (now - lastStreamTime) / 1000));
+            lastStreamTime = now;
+
             if (!document.body.classList.contains('moment-mode')) return;
 
             if (!isStreamDragging && !isHoveringStreamCard) {
-                targetStreamOffset += 0.00042;
-                targetStreamRotY -= 0.06;
+                targetStreamOffset += 0.024 * dt; // 恆定垂直流速
+                targetStreamRotY -= 5.5 * dt;     // 恆定角速度公轉
             }
 
-            streamOffset += (targetStreamOffset - streamOffset) * 0.075;
-            streamRotY += (targetStreamRotY - streamRotY) * 0.075;
-            streamTiltX += (targetStreamTiltX - streamTiltX) * 0.075;
+            const ease = 1 - Math.exp(-5.5 * dt);
+            streamOffset += (targetStreamOffset - streamOffset) * ease;
+            streamRotY += (targetStreamRotY - streamRotY) * ease;
+            streamTiltX += (targetStreamTiltX - streamTiltX) * ease;
 
-            const isMobile = window.innerWidth < 768;
-            const radius = isMobile ? 250 : 480;
-            const heightSpan = isMobile ? 980 : 1380;
-            const totalTurnsDeg = 640;
+            const isMobile = window.innerWidth <= 768;
+            const radius = isMobile ? 225 : 430;
+            const heightSpan = isMobile ? 960 : 1320;
+            const totalTurnsDeg = 580;
             const count = streamCards.length;
 
-            pivot.style.transform = `rotateX(${streamTiltX.toFixed(2)}deg) rotateZ(-7deg)`;
+            pivot.style.transform = `rotateX(${streamTiltX.toFixed(2)}deg) rotateZ(-5deg)`;
 
             for (let i = 0; i < count; i++) {
                 const item = streamCards[i];
@@ -814,10 +860,14 @@ function initMomentStream() {
                 const z = Math.cos(rad) * radius;
                 const y = (0.5 - p) * heightSpan;
 
-                const edgeFade = Math.min(1, p / 0.13) * Math.min(1, (1 - p) / 0.13);
+                // 平滑 20% 頭尾進出淡入淡出
+                const edgeIn = Math.min(1, p / 0.2);
+                const edgeOut = Math.min(1, (1 - p) / 0.2);
+                const edgeFade = (0.5 - 0.5 * Math.cos(edgeIn * Math.PI)) * (0.5 - 0.5 * Math.cos(edgeOut * Math.PI));
+
                 const frontness = (Math.cos(rad) + 1) * 0.5;
-                const alpha = edgeFade * (0.35 + frontness * 0.65);
-                const shadeAlpha = (1 - frontness) * 0.68;
+                const alpha = edgeFade * (0.42 + frontness * 0.58);
+                const shadeAlpha = (1 - frontness) * 0.62;
 
                 item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${angleDeg.toFixed(1)}deg)`;
                 item.el.style.opacity = alpha.toFixed(3);
@@ -828,59 +878,66 @@ function initMomentStream() {
         streamInitialized = true;
     }
 
-    if (resetBtn) {
-        resetBtn.onclick = resetStreamView;
-    }
-
+    if (resetBtn) resetBtn.onclick = resetStreamView;
+    lastStreamTime = performance.now();
     resetStreamView();
     stage.focus({ preventScroll: true });
 }
 
 // ==========================================
-// ISO100 風格策展畫廊渲染引擎（不規則雜誌節奏 + 底片印樣切換 + 快速預載）
+// Fine Art 高密度三欄無框瀑布流引擎（>640px 三欄，<=640px 兩欄）
 // ==========================================
 let activeRenderSession = 0;
 let currentSourceList = [];
 let scanCursor = 0;
 let loadedGalleryItems = [];
+let masonryColumns = [];
+let masonryHeights = [];
+let currentColCount = 0;
 let isLoadingBatch = false;
 let isArchiveExhausted = false;
-const BATCH_SIZE = 12;
+const BATCH_SIZE = 15;
 
 let currentPhotoList = [];
 let activePhotoIndex = 0;
 
-function showInitialSkeletons(gallery, count) {
-    for (let i = 0; i < count; i++) {
-        const sk = document.createElement('div');
-        sk.className = 'gallery-skeleton';
-        sk.innerHTML = '<div class="gallery-skeleton-box"></div><div class="gallery-skeleton-line"></div>';
-        gallery.appendChild(sk);
+function getTargetColumnCount() {
+    return window.innerWidth <= 640 ? 2 : 3;
+}
+
+function setupMasonryColumns(gallery) {
+    const colCount = getTargetColumnCount();
+    currentColCount = colCount;
+    gallery.innerHTML = '';
+    masonryColumns = [];
+    masonryHeights = [];
+
+    for (let i = 0; i < colCount; i++) {
+        const col = document.createElement('div');
+        col.className = 'masonry-col';
+        gallery.appendChild(col);
+        masonryColumns.push(col);
+        masonryHeights.push(0);
     }
 }
 
-function clearInitialSkeletons(gallery) {
-    gallery.querySelectorAll('.gallery-skeleton').forEach(el => el.remove());
+function getShortestColumnIndex() {
+    let minIdx = 0;
+    for (let i = 1; i < masonryHeights.length; i++) {
+        if (masonryHeights[i] < masonryHeights[minIdx]) minIdx = i;
+    }
+    return minIdx;
 }
 
-function createGalleryCardElement(item, globalIndex) {
-    const plateNum = (globalIndex + 1) < 10 ? `0${globalIndex + 1}` : `${globalIndex + 1}`;
+function createFramelessCard(item, globalIndex) {
     const card = document.createElement('div');
-    card.className = `gallery-item ${item.category}`;
-
-    const frame = document.createElement('div');
-    frame.className = 'gallery-item-frame';
+    card.className = 'gallery-item';
 
     const img = document.createElement('img');
     img.src = item.src;
-    img.alt = item.captionEn || `${item.category} photography`;
+    img.alt = item.captionEn || 'TAIHAI Photograph';
+    img.loading = 'lazy';
     img.decoding = 'async';
-    frame.appendChild(img);
-
-    const meta = document.createElement('div');
-    meta.className = 'gallery-item-meta';
-    const captionText = currentLang === 'zh' ? item.shortZh : item.shortEn;
-    meta.innerHTML = `<span>${plateNum}</span><span class="gallery-item-caption">${captionText}</span>`;
 
     card.addEventListener('click', () => {
         currentPhotoList = loadedGalleryItems;
@@ -888,8 +945,7 @@ function createGalleryCardElement(item, globalIndex) {
         openLightbox(item.src);
     });
 
-    card.appendChild(frame);
-    card.appendChild(meta);
+    card.appendChild(img);
     return card;
 }
 
@@ -897,7 +953,6 @@ function updateGalleryFooterControls(isFeatured) {
     const container = document.getElementById('gallery-footer-controls');
     if (!container) return;
     container.innerHTML = '';
-
     if (isFeatured) return;
 
     if (!isArchiveExhausted) {
@@ -908,9 +963,8 @@ function updateGalleryFooterControls(isFeatured) {
 
         btn.addEventListener('click', () => {
             if (isLoadingBatch || isArchiveExhausted) return;
-            loadMoreBatch(activeRenderSession, false, false);
+            loadMoreBatch(activeRenderSession, false);
         });
-
         container.appendChild(btn);
     } else if (loadedGalleryItems.length > 0) {
         const endMark = document.createElement('div');
@@ -920,7 +974,7 @@ function updateGalleryFooterControls(isFeatured) {
     }
 }
 
-async function loadMoreBatch(sessionId, isFeatured, isInitial = false) {
+async function loadMoreBatch(sessionId, isFeatured) {
     const gallery = document.getElementById('gallery');
     const btn = document.getElementById('load-more-btn');
     isLoadingBatch = true;
@@ -935,43 +989,41 @@ async function loadMoreBatch(sessionId, isFeatured, isInitial = false) {
     let addedInThisBatch = 0;
     let consecutiveMisses = 0;
     const WAVE_SIZE = 6;
-    let skeletonsCleared = !isInitial;
 
-    while (addedInThisBatch < targetCount && scanCursor < currentSourceList.length && consecutiveMisses < 4) {
+    while (addedInThisBatch < targetCount && scanCursor < currentSourceList.length && consecutiveMisses < 5) {
         if (sessionId !== activeRenderSession) return;
 
         const slice = currentSourceList.slice(scanCursor, scanCursor + WAVE_SIZE);
         scanCursor += slice.length;
 
         const wavePromises = slice.map(async (photo) => {
-            const probe = await probeImage(photo);
+            const probe = await probeImage(photo.src, !photo.isCms);
             if (sessionId !== activeRenderSession) return;
 
             if (probe.ok) {
                 consecutiveMisses = 0;
-                if (!skeletonsCleared) {
-                    clearInitialSkeletons(gallery);
-                    skeletonsCleared = true;
-                }
-
                 const item = {
                     ...photo,
-                    src: probe.src
+                    src: probe.src,
+                    aspect: probe.height / probe.width
                 };
                 const globalIndex = loadedGalleryItems.length;
                 loadedGalleryItems.push(item);
                 addedInThisBatch++;
 
-                const card = createGalleryCardElement(item, globalIndex);
-                gsap.set(card, { y: 20, autoAlpha: 0 });
-                gallery.appendChild(card);
+                const colIdx = getShortestColumnIndex();
+                const card = createFramelessCard(item, globalIndex);
+                gsap.set(card, { y: 18, autoAlpha: 0 });
+
+                masonryColumns[colIdx].appendChild(card);
+                masonryHeights[colIdx] += (item.aspect || 1.25) + 0.05;
 
                 gsap.to(card, {
                     y: 0,
                     autoAlpha: 1,
-                    duration: 0.55,
-                    ease: "power2.out",
-                    clearProps: "transform"
+                    duration: 0.48,
+                    ease: 'power2.out',
+                    clearProps: 'transform'
                 });
             } else {
                 consecutiveMisses++;
@@ -983,16 +1035,12 @@ async function loadMoreBatch(sessionId, isFeatured, isInitial = false) {
 
     if (sessionId !== activeRenderSession) return;
 
-    if (!skeletonsCleared) {
-        clearInitialSkeletons(gallery);
-    }
-
-    if (scanCursor >= currentSourceList.length || consecutiveMisses >= 4) {
+    if (scanCursor >= currentSourceList.length || consecutiveMisses >= 5) {
         isArchiveExhausted = true;
     }
 
     if (loadedGalleryItems.length === 0) {
-        gallery.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; padding: 60px 0; color: #555;">${i18nDict[currentLang].empty}</p>`;
+        gallery.innerHTML = `<p style="text-align:center; width:100%; padding: 60px 0; color: #555;">${i18nDict[currentLang].empty}</p>`;
     }
 
     currentPhotoList = loadedGalleryItems;
@@ -1015,27 +1063,32 @@ function renderPhotos(photoArray, isFeatured = false) {
     isLoadingBatch = false;
     isArchiveExhausted = false;
 
-    gallery.innerHTML = '';
-    gallery.classList.remove('featured-mode', 'editorial-layout', 'contact-layout');
-
-    if (isFeatured) {
-        gallery.classList.add('featured-mode');
-    } else {
-        gallery.classList.add(currentGalleryLayout === 'contact' ? 'contact-layout' : 'editorial-layout');
-    }
-
     if (footerControls) footerControls.innerHTML = '';
-    showInitialSkeletons(gallery, 3);
+    setupMasonryColumns(gallery);
 
     window.scrollTo(0, 0);
     lenis.scrollTo(0, { immediate: true });
     updateHeaderAppearance();
 
-    loadMoreBatch(sessionId, isFeatured, true);
+    loadMoreBatch(sessionId, isFeatured);
 }
 
+window.addEventListener('resize', () => {
+    const needed = getTargetColumnCount();
+    const gallery = document.getElementById('gallery');
+    if (!gallery || needed === currentColCount || loadedGalleryItems.length === 0) return;
+
+    setupMasonryColumns(gallery);
+    loadedGalleryItems.forEach((item, idx) => {
+        const colIdx = getShortestColumnIndex();
+        const card = createFramelessCard(item, idx);
+        masonryColumns[colIdx].appendChild(card);
+        masonryHeights[colIdx] += (item.aspect || 1.25) + 0.05;
+    });
+});
+
 // ==========================================
-// 策展燈箱（含手機左右滑動手勢切換）
+// 策展燈箱（含觸控左右滑動切換）
 // ==========================================
 function updateLightboxMetadata() {
     const plateEl = document.getElementById('lightbox-plate-id');
@@ -1050,15 +1103,9 @@ function updateLightboxMetadata() {
             : `PLATE ${currNum} / ${totalNum}`;
     }
     if (captionEl) {
-        if (currentItem) {
-            captionEl.textContent = currentLang === 'zh'
-                ? (currentItem.captionZh || '太海影像檔案館 · 手動對焦')
-                : (currentItem.captionEn || 'TAIHAI ARCHIVE · MANUAL FOCUS');
-        } else {
-            captionEl.textContent = currentLang === 'zh'
-                ? '太海影像檔案館 · 手動對焦'
-                : 'TAIHAI ARCHIVE · MANUAL FOCUS';
-        }
+        captionEl.textContent = currentItem
+            ? (currentLang === 'zh' ? (currentItem.captionZh || '太海影像檔案館') : (currentItem.captionEn || 'TAIHAI ARCHIVE'))
+            : (currentLang === 'zh' ? '太海影像檔案館' : 'TAIHAI ARCHIVE');
     }
 }
 
@@ -1067,7 +1114,6 @@ function openLightbox(src) {
     const lightboxImg = document.getElementById('lightbox-img');
     lightboxImg.src = src;
     updateLightboxMetadata();
-    
     lightbox.classList.add('show');
     gsap.set(lightboxImg, { opacity: 1 });
     lenis.stop();
@@ -1079,77 +1125,55 @@ function changePhoto(direction) {
     const newPhoto = currentPhotoList[activePhotoIndex];
     const lightboxImg = document.getElementById('lightbox-img');
     updateLightboxMetadata();
-    
-    gsap.to(lightboxImg, { opacity: 0, duration: 0.14, onComplete: () => {
-        lightboxImg.src = newPhoto.src;
-        gsap.to(lightboxImg, { opacity: 1, duration: 0.28, ease: "power2.out" });
-    }});
-}
 
-const prevBtn = document.getElementById('lightbox-prev');
-const nextBtn = document.getElementById('lightbox-next');
-
-if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); changePhoto(-1); });
-if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); changePhoto(1); });
-
-document.addEventListener('keydown', (e) => {
-    const lightbox = document.getElementById('lightbox');
-    if (!lightbox.classList.contains('show')) return;
-    
-    if (e.key === 'ArrowLeft') { changePhoto(-1); } 
-    else if (e.key === 'ArrowRight') { changePhoto(1); }
-    else if (e.key === 'Escape') { closeLightbox(); } 
-});
-
-let lbTouchStartX = 0;
-const lightboxEl = document.getElementById('lightbox');
-if (lightboxEl) {
-    lightboxEl.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) lbTouchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    lightboxEl.addEventListener('touchend', (e) => {
-        if (!lightboxEl.classList.contains('show') || !e.changedTouches.length) return;
-        const diffX = e.changedTouches[0].clientX - lbTouchStartX;
-        if (Math.abs(diffX) > 48) {
-            changePhoto(diffX < 0 ? 1 : -1);
-        }
-    }, { passive: true });
-
-    lightboxEl.addEventListener('click', (e) => {
-        if (e.target !== document.getElementById('lightbox-img') && 
-            !e.target.closest('#lightbox-prev') && 
-            !e.target.closest('#lightbox-next')) {
-            closeLightbox();
+    gsap.to(lightboxImg, {
+        opacity: 0,
+        duration: 0.14,
+        onComplete: () => {
+            lightboxImg.src = newPhoto.src;
+            gsap.to(lightboxImg, { opacity: 1, duration: 0.26, ease: 'power2.out' });
         }
     });
 }
 
 function closeLightbox() {
     document.getElementById('lightbox').classList.remove('show');
-    if (!document.body.classList.contains('moment-mode')) {
+    if (!document.body.classList.contains('moment-mode')) lenis.start();
+}
+
+// ==========================================
+// 視圖切換與抽屜選單
+// ==========================================
+function setDrawerState(open) {
+    const drawer = document.getElementById('mobile-drawer');
+    const btn = document.getElementById('hamburger-btn');
+    if (!drawer) return;
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+        lenis.stop();
+    } else if (!document.body.classList.contains('moment-mode')) {
         lenis.start();
     }
 }
 
-// ==========================================
-// 切換分頁視圖
-// ==========================================
 function switchView(target) {
     currentViewTarget = target;
     const cover = document.getElementById('cover-hero');
+    const seriesHero = document.getElementById('series-hero');
     const frontpage = document.getElementById('frontpage');
     const momentStage = document.getElementById('moment-stage');
 
-    document.querySelectorAll('.filter-btn').forEach(n => n.classList.remove('active'));
-    const activeNavBtn = document.querySelector(`header nav [data-target="${target}"]`);
-    if (activeNavBtn) activeNavBtn.classList.add('active');
-
-    updateSeriesIntroAndHeader();
+    document.querySelectorAll('.filter-btn, .drawer-link').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-target') === target);
+    });
 
     if (target === 'moment') {
         document.body.classList.remove('category-view');
         document.body.classList.add('moment-mode');
         if (cover) cover.classList.add('hide');
+        if (seriesHero) seriesHero.classList.add('hide');
         if (frontpage) frontpage.classList.add('hide');
         if (momentStage) momentStage.classList.remove('hide');
         lenis.stop();
@@ -1157,64 +1181,31 @@ function switchView(target) {
     } else if (target === 'all') {
         document.body.classList.remove('category-view', 'moment-mode');
         if (momentStage) momentStage.classList.add('hide');
+        if (seriesHero) seriesHero.classList.add('hide');
         if (cover) cover.classList.remove('hide');
         if (frontpage) frontpage.classList.remove('hide');
         lenis.start();
-        renderPhotos(featuredPhotos, true);
+        renderPhotos(getFeaturedSourceList(), true);
     } else {
         document.body.classList.remove('moment-mode');
         document.body.classList.add('category-view');
         if (momentStage) momentStage.classList.add('hide');
         if (cover) cover.classList.add('hide');
         if (frontpage) frontpage.classList.add('hide');
+        if (seriesHero) seriesHero.classList.remove('hide');
+        updateSeriesHeroContent();
         lenis.start();
-        renderPhotos(photoDatabase[target].photos, false);
+        renderPhotos(buildCategorySourceList(target), false);
     }
+
     updateHeaderAppearance();
 }
 
-document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-        if (this.getAttribute('data-action') === 'about') { 
-            if (document.body.classList.contains('moment-mode')) {
-                switchView('all');
-                setTimeout(() => lenis.scrollTo('#about', { offset: -70 }), 80);
-            } else {
-                lenis.scrollTo('#about', { offset: -70 }); 
-            }
-            return; 
-        }
-        if (this.getAttribute('target') === '_blank') return;
-        e.preventDefault();
-        
-        const target = this.getAttribute('data-target');
-        if (!target) return; 
-        switchView(target);
-    });
-});
-
-document.querySelectorAll('[data-jump]').forEach(el => {
-    el.addEventListener('click', function() {
-        const target = this.getAttribute('data-jump');
-        if (target === 'all') {
-            lenis.scrollTo('#frontpage', { offset: -65 });
-        } else {
-            switchView(target);
-        }
-    });
-});
-
-document.getElementById('logo-btn').addEventListener('click', (e) => {
-    e.preventDefault();
-    switchView('all');
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-    renderPhotos(featuredPhotos, true);
-    updateSeriesIntroAndHeader();
-    updateHeaderAppearance();
-
-    gsap.fromTo(".cover-main-logo", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.4 });
+// ==========================================
+// 動畫初始化
+// ==========================================
+function initScrollAnimations() {
+    gsap.fromTo('.cover-main-logo', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1.15, ease: 'power3.out', delay: 0.35 });
 
     gsap.utils.toArray('.editorial-hero').forEach(section => {
         const img = section.querySelector('.hero-left-image');
@@ -1225,116 +1216,243 @@ document.addEventListener('DOMContentLoaded', () => {
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: section,
-                start: "top 80%",
+                start: 'top 82%',
                 once: true,
                 onEnter: () => { section.dataset.revealed = '1'; }
             }
         });
 
-        tl.fromTo(img, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: "power3.out" })
-          .fromTo(titles, { y: 25, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.0, ease: "power3.out" }, "-=0.8")
-          .fromTo(proses, { y: 15, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power2.out" }, "-=0.7")
-          .fromTo(subtitles, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: "power2.out" }, "-=0.5");
+        tl.fromTo(img, { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out' })
+          .fromTo(titles, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out' }, '-=0.75')
+          .fromTo(proses, { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.75, ease: 'power2.out' }, '-=0.65')
+          .fromTo(subtitles, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7, ease: 'power2.out' }, '-=0.5');
     });
-});
 
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('dragstart', e => { if (e.target.tagName.toLowerCase() === 'img') e.preventDefault(); });
-document.addEventListener('keydown', e => { if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && (e.key === 'I' || e.key === 'i' || e.key === 'S' || e.key === 's'))) e.preventDefault(); });
-
-document.addEventListener('DOMContentLoaded', () => {
-    const fabMenu = document.getElementById('fab-menu');
-    const sideMenu = document.getElementById('side-menu');
-    const closeMenu = document.getElementById('close-menu');
-    const sideNav = document.querySelector('.side-nav');
-    const mainNav = document.querySelector('header nav');
-
-    if (!fabMenu || !sideMenu || !mainNav || !sideNav) return;
-    
-    sideNav.innerHTML = mainNav.innerHTML;
-    sideNav.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-
-    sideNav.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', function(e) { 
-            e.preventDefault();
-            const targetId = this.getAttribute('data-target');
-            const action = this.getAttribute('data-action');
-            if (targetId) { 
-                const mainBtn = document.querySelector(`header nav [data-target="${targetId}"]`); 
-                if (mainBtn) mainBtn.click(); 
-            } else if (action === 'about') { 
-                const aboutBtn = document.querySelector('header nav [data-action="about"]'); 
-                if (aboutBtn) aboutBtn.click(); 
-            }
-            sideMenu.classList.remove('open');
-        });
-    });
-    
-    fabMenu.addEventListener('click', () => sideMenu.classList.add('open'));
-    if (closeMenu) { closeMenu.addEventListener('click', () => sideMenu.classList.remove('open')); }
-    window.addEventListener('scroll', () => { 
-        if (window.scrollY > 300 && !document.body.classList.contains('moment-mode')) { fabMenu.classList.add('visible'); } 
-        else { fabMenu.classList.remove('visible'); sideMenu.classList.remove('open'); } 
-    });
-});
-
-// 第 3 幕宣言逐字浮現動畫
-document.addEventListener('DOMContentLoaded', () => {
+    // 第 3 幕宣言逐字浮現（完整顯示保證，絕不殘留半透明句尾）
     const aboutSection = document.getElementById('about');
     const aboutTrigger = document.querySelector('#about .about-text');
     const aboutTexts = document.querySelectorAll('#about .main-text');
     if (!aboutTrigger || !aboutTexts.length) return;
 
     const cjkRegex = /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/;
-
     aboutTexts.forEach(p => {
-        let newHtml = '';
-        
-        p.childNodes.forEach(node => {
-            if (node.nodeType === 3) { 
-                const text = node.nodeValue;
-                const tokens = text.split(/(\s+)/); 
-                
-                tokens.forEach(token => {
-                    if (!token.trim()) {
-                        newHtml += token;
-                    } else if (cjkRegex.test(token)) {
-                        token.split('').forEach(char => {
-                            newHtml += `<span class="ink-char">${char}</span>`;
-                        });
-                    } else {
-                        newHtml += `<span style="display:inline-block;">`;
-                        token.split('').forEach(char => {
-                            newHtml += `<span class="ink-char">${char}</span>`;
-                        });
-                        newHtml += `</span>`;
-                    }
-                });
-            } else if (node.nodeType === 1) {
-                const tagName = node.tagName.toLowerCase();
-                const text = node.innerText;
-                let innerHtml = '';
-                text.split('').forEach(char => {
-                    innerHtml += `<span class="ink-char">${char}</span>`;
-                });
-                newHtml += `<${tagName}>${innerHtml}</${tagName}>`;
+        const text = p.textContent || '';
+        const tokens = text.split(/(\s+)/);
+        let html = '';
+        tokens.forEach(token => {
+            if (!token.trim()) {
+                html += token;
+            } else if (cjkRegex.test(token)) {
+                token.split('').forEach(c => { html += `<span class="ink-char">${c}</span>`; });
+            } else {
+                html += '<span style="display:inline-block;">';
+                token.split('').forEach(c => { html += `<span class="ink-char">${c}</span>`; });
+                html += '</span>';
             }
         });
-        
-        p.innerHTML = newHtml;
-        
+        p.innerHTML = html;
+
         gsap.to(p.querySelectorAll('.ink-char'), {
             scrollTrigger: {
                 trigger: aboutTrigger,
-                start: "top 92%",
+                start: 'top 92%',
                 once: true,
                 onEnter: () => { if (aboutSection) aboutSection.dataset.revealed = '1'; }
             },
             opacity: 1,
             y: 0,
-            duration: 0.65,
-            stagger: 0.012,
-            ease: "power2.out"
+            duration: 0.6,
+            stagger: 0.01,
+            ease: 'power2.out'
         });
     });
+}
+
+function processCoverLogo() {
+    const logoImg = document.querySelector('.cover-main-logo');
+    if (!logoImg) return;
+
+    const convert = () => {
+        try {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = logoImg.naturalWidth;
+            canvas.height = logoImg.naturalHeight;
+            ctx.drawImage(logoImg, 0, 0);
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const lum = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+                d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
+                if (lum > 215) d[i + 3] = 0;
+                else if (lum < 90) d[i + 3] = 255;
+                else d[i + 3] = Math.round(((215 - lum) / 125) * 255);
+            }
+            ctx.putImageData(imgData, 0, 0);
+            logoImg.src = canvas.toDataURL('image/png');
+        } catch (e) {}
+    };
+
+    if (logoImg.complete && logoImg.naturalWidth > 0) convert();
+    else logoImg.addEventListener('load', convert, { once: true });
+}
+
+function initPreloader() {
+    const preloader = document.getElementById('film-preloader');
+    const bar = document.getElementById('preloader-bar');
+    const counter = document.getElementById('preloader-counter');
+    if (!preloader) return;
+
+    let seen = false;
+    try { seen = sessionStorage.getItem('taihai_intro_seen') === '1'; } catch (e) {}
+    if (seen) {
+        preloader.remove();
+        return;
+    }
+
+    try { sessionStorage.setItem('taihai_intro_seen', '1'); } catch (e) {}
+    const progress = { val: 0 };
+    gsap.to(progress, {
+        val: 100,
+        duration: 1.05,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+            const pct = Math.round(progress.val);
+            if (counter) counter.textContent = pct < 10 ? `0${pct}%` : `${pct}%`;
+            if (bar) bar.style.width = `${pct}%`;
+        },
+        onComplete: () => {
+            gsap.to(preloader, {
+                yPercent: -100,
+                duration: 0.65,
+                ease: 'power4.inOut',
+                onComplete: () => preloader.remove()
+            });
+        }
+    });
+}
+
+// ==========================================
+// 啟動主程式
+// ==========================================
+document.addEventListener('DOMContentLoaded', async () => {
+    initPreloader();
+    processCoverLogo();
+
+    // 載入並套用 /admin 後台 JSON 設定
+    await loadAllSiteData();
+    hydrateSiteFromData();
+    initOceanWaveShader();
+    initScrollAnimations();
+
+    // 語言初始化
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('taihai_lang') || 'en'; } catch (e) {}
+    setLanguage(savedLang);
+
+    // 綁定單鍵膠囊語言切換事件（點擊任意處即刻切換）
+    document.getElementById('lang-toggle-btn')?.addEventListener('click', () => {
+        setLanguage(currentLang === 'en' ? 'zh' : 'en');
+    });
+
+    const handleNavClick = (el) => {
+        const action = el.getAttribute('data-action');
+        const target = el.getAttribute('data-target');
+        setDrawerState(false);
+
+        if (action === 'about') {
+            if (document.body.classList.contains('moment-mode')) {
+                switchView('all');
+                setTimeout(() => lenis.scrollTo('#about', { offset: -64 }), 90);
+            } else {
+                lenis.scrollTo('#about', { offset: -64 });
+            }
+            return;
+        }
+        if (target) switchView(target);
+    };
+
+    document.querySelectorAll('.filter-btn, .drawer-link').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            handleNavClick(btn);
+        });
+    });
+
+    document.getElementById('logo-btn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        setDrawerState(false);
+        switchView('all');
+    });
+
+    document.getElementById('hamburger-btn')?.addEventListener('click', () => setDrawerState(true));
+    document.getElementById('drawer-close')?.addEventListener('click', () => setDrawerState(false));
+
+    document.querySelectorAll('[data-jump]').forEach(el => {
+        el.addEventListener('click', () => {
+            const target = el.getAttribute('data-jump');
+            if (target === 'all') lenis.scrollTo('#frontpage', { offset: -64 });
+            else switchView(target);
+        });
+    });
+
+    document.getElementById('series-scroll-down')?.addEventListener('click', () => {
+        lenis.scrollTo('#gallery-main', { offset: -64 });
+    });
+
+    // 燈箱控制
+    document.getElementById('lightbox-prev')?.addEventListener('click', (e) => { e.stopPropagation(); changePhoto(-1); });
+    document.getElementById('lightbox-next')?.addEventListener('click', (e) => { e.stopPropagation(); changePhoto(1); });
+
+    const lbEl = document.getElementById('lightbox');
+    let lbTouchX = 0;
+    if (lbEl) {
+        lbEl.addEventListener('touchstart', (e) => { if (e.touches.length === 1) lbTouchX = e.touches[0].clientX; }, { passive: true });
+        lbEl.addEventListener('touchend', (e) => {
+            if (!lbEl.classList.contains('show') || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - lbTouchX;
+            if (Math.abs(dx) > 48) changePhoto(dx < 0 ? 1 : -1);
+        }, { passive: true });
+        lbEl.addEventListener('click', (e) => {
+            if (e.target !== document.getElementById('lightbox-img') &&
+                !e.target.closest('#lightbox-prev') &&
+                !e.target.closest('#lightbox-next')) {
+                closeLightbox();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('lightbox')?.classList.contains('show')) {
+            if (e.key === 'ArrowLeft') changePhoto(-1);
+            else if (e.key === 'ArrowRight') changePhoto(1);
+            else if (e.key === 'Escape') closeLightbox();
+        } else if (e.key === 'Escape') {
+            setDrawerState(false);
+        }
+    });
+// 隱藏式後台入口：連續點擊頁尾 TAIHAI 3 下開啟 /admin/
+    const secretTrigger = document.getElementById('studio-secret-trigger');
+    if (secretTrigger) {
+        let tapCount = 0;
+        let tapTimer = null;
+        secretTrigger.addEventListener('click', () => {
+            tapCount++;
+            clearTimeout(tapTimer);
+            if (tapCount >= 3) {
+                tapCount = 0;
+                const win = window.open('./admin/', '_blank', 'noopener');
+                if (!win) window.location.href = './admin/';
+            } else {
+                tapTimer = setTimeout(() => { tapCount = 0; }, 900);
+            }
+        });
+    }
+    // 初始渲染首頁精選作品
+    renderPhotos(getFeaturedSourceList(), true);
+    updateHeaderAppearance();
 });
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('dragstart', e => { if (e.target.tagName.toLowerCase() === 'img') e.preventDefault(); });
