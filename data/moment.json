@@ -1,0 +1,22 @@
+{
+  "headlineTopEn": "THE MOMENT",
+  "headlineBottomEn": "<i>we</i> WAIT.",
+  "headlineTopZh": "我們等待的",
+  "headlineBottomZh": "<i>那一刻</i>",
+  "photos": [
+    {
+      "image": "./images/people/people (3).jpg",
+      "captionEn": "PEOPLE · UNHURRIED GAZE",
+      "captionZh": "人物 · 不被催促的凝視",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/place/place (2).JPG",
+      "captionEn": "PLACE · STEEL & TIDE",
+      "captionZh": "風景 · 鋼鐵與海面",
+      "metaEn": "",
+      "metaZh": ""
+    }
+  ]
+}

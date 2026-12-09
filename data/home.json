@@ -1,0 +1,30 @@
+{
+  "heroImage": "./hero-bridge.jpg",
+  "heroFocal": "50% 55%",
+  "act1": {
+    "image": "./images/people/people (3).jpg",
+    "plateEn": "FIG. 01 — UNHURRIED GAZE, 35MM",
+    "plateZh": "圖錄 01 — 不被催促的凝視，35MM",
+    "indexEn": "01 / NATURE & GAZE",
+    "indexZh": "01 / 自然與凝視",
+    "titleEn": "Intimacy in\n<i>Slow Focus</i>",
+    "titleZh": "慢焦距裡的\n<i>靜謐溫度</i>",
+    "proseEn": "Autofocus captures a face. Manual focus waits for a presence. No burst mode, no apologies—just an unhurried gaze between observer and subject.",
+    "proseZh": "自動對焦捕捉的是一張臉；手動對焦捕捉的是一個溫度\n不追求極致的速度，只有觀察者與被攝者之間不被催促的凝視",
+    "subEn": "MANUAL LENS · HUMAN PRESENCE · EST. 2025",
+    "subZh": "手動鏡頭 · 人的溫度 · EST. 2025"
+  },
+  "act2": {
+    "image": "./images/place/place (2).JPG",
+    "plateEn": "FIG. 02 — COASTAL THRESHOLD, DUSK",
+    "plateZh": "圖錄 02 — 暮色海岸邊界",
+    "indexEn": "02 / ARTIFICIAL & ORGANIC",
+    "indexZh": "02 / 人造與自然",
+    "titleEn": "Where Steel\n<i>Meets Tide</i>",
+    "titleZh": "鋼鐵與潮汐\n<i>交會之處</i>",
+    "proseEn": "Where human geometry dissolves into open water. Documenting the fragile threshold between concrete, fading dusk, and the shifting sea.",
+    "proseZh": "當人造的幾何線條消融於開闊海面\n記錄混凝土、暮色與潮汐之間那道脆弱的邊界",
+    "subEn": "TAIHAI ARCHIVE · LIGHT & WATER",
+    "subZh": "太海影像檔案館 · 光與海"
+  }
+}
