@@ -6,9 +6,255 @@
     "titleZh": "人物與凝視",
     "descEn": "A curated collection of portraits where quiet light, manual focus, and unhurried presence come together.",
     "descZh": "在手動對焦的微弱阻力裡，留住快門落下前那場安靜的對望與真實溫度。",
-    "useLegacyFolder": true,
+    "useLegacyFolder": false,
     "legacyCount": 30,
-    "photos": []
+    "photos": [
+      {
+        "image": "./images/people/people (1).jpg",
+        "captionEn": "PEOPLE · PLATE 01",
+        "captionZh": "人物 · 圖錄 01",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (2).jpg",
+        "captionEn": "PEOPLE · PLATE 02",
+        "captionZh": "人物 · 圖錄 02",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (3).jpg",
+        "captionEn": "PEOPLE · PLATE 03",
+        "captionZh": "人物 · 圖錄 03",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (4).jpg",
+        "captionEn": "PEOPLE · PLATE 04",
+        "captionZh": "人物 · 圖錄 04",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (5).jpg",
+        "captionEn": "PEOPLE · PLATE 05",
+        "captionZh": "人物 · 圖錄 05",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (6).jpg",
+        "captionEn": "PEOPLE · PLATE 06",
+        "captionZh": "人物 · 圖錄 06",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (7).jpg",
+        "captionEn": "PEOPLE · PLATE 07",
+        "captionZh": "人物 · 圖錄 07",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (8).jpg",
+        "captionEn": "PEOPLE · PLATE 08",
+        "captionZh": "人物 · 圖錄 08",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (9).jpg",
+        "captionEn": "PEOPLE · PLATE 09",
+        "captionZh": "人物 · 圖錄 09",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (10).JPG",
+        "captionEn": "PEOPLE · PLATE 10",
+        "captionZh": "人物 · 圖錄 10",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (11).JPG",
+        "captionEn": "PEOPLE · PLATE 11",
+        "captionZh": "人物 · 圖錄 11",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (12).JPG",
+        "captionEn": "PEOPLE · PLATE 12",
+        "captionZh": "人物 · 圖錄 12",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (13).jpg",
+        "captionEn": "PEOPLE · PLATE 13",
+        "captionZh": "人物 · 圖錄 13",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (14).jpg",
+        "captionEn": "PEOPLE · PLATE 14",
+        "captionZh": "人物 · 圖錄 14",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (15).jpg",
+        "captionEn": "PEOPLE · PLATE 15",
+        "captionZh": "人物 · 圖錄 15",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (16).jpg",
+        "captionEn": "PEOPLE · PLATE 16",
+        "captionZh": "人物 · 圖錄 16",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (17).jpg",
+        "captionEn": "PEOPLE · PLATE 17",
+        "captionZh": "人物 · 圖錄 17",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (18).jpg",
+        "captionEn": "PEOPLE · PLATE 18",
+        "captionZh": "人物 · 圖錄 18",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (19).jpg",
+        "captionEn": "PEOPLE · PLATE 19",
+        "captionZh": "人物 · 圖錄 19",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (20).jpg",
+        "captionEn": "PEOPLE · PLATE 20",
+        "captionZh": "人物 · 圖錄 20",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (21).jpg",
+        "captionEn": "PEOPLE · PLATE 21",
+        "captionZh": "人物 · 圖錄 21",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (22).jpg",
+        "captionEn": "PEOPLE · PLATE 22",
+        "captionZh": "人物 · 圖錄 22",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (23).JPG",
+        "captionEn": "PEOPLE · PLATE 23",
+        "captionZh": "人物 · 圖錄 23",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (24).JPG",
+        "captionEn": "PEOPLE · PLATE 24",
+        "captionZh": "人物 · 圖錄 24",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (25).JPG",
+        "captionEn": "PEOPLE · PLATE 25",
+        "captionZh": "人物 · 圖錄 25",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (26).JPG",
+        "captionEn": "PEOPLE · PLATE 26",
+        "captionZh": "人物 · 圖錄 26",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (27).JPG",
+        "captionEn": "PEOPLE · PLATE 27",
+        "captionZh": "人物 · 圖錄 27",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (28).JPG",
+        "captionEn": "PEOPLE · PLATE 28",
+        "captionZh": "人物 · 圖錄 28",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (29).JPG",
+        "captionEn": "PEOPLE · PLATE 29",
+        "captionZh": "人物 · 圖錄 29",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (30).JPG",
+        "captionEn": "PEOPLE · PLATE 30",
+        "captionZh": "人物 · 圖錄 30",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (31).JPG",
+        "captionEn": "PEOPLE · PLATE 31",
+        "captionZh": "人物 · 圖錄 31",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (32).JPG",
+        "captionEn": "PEOPLE · PLATE 32",
+        "captionZh": "人物 · 圖錄 32",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (33).JPG",
+        "captionEn": "PEOPLE · PLATE 33",
+        "captionZh": "人物 · 圖錄 33",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (34).JPG",
+        "captionEn": "PEOPLE · PLATE 34",
+        "captionZh": "人物 · 圖錄 34",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/people/people (35).JPG",
+        "captionEn": "PEOPLE · PLATE 35",
+        "captionZh": "人物 · 圖錄 35",
+        "metaEn": "",
+        "metaZh": ""
+      }
+    ]
   },
   "things": {
     "cover": "./images/things/things (13).JPG",

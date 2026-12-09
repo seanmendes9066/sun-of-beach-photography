@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TAIHAI Studio CMS · 影像檔案館後台</title>
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="icon" type="image/png" href="../favicon.png?v=46">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
             --panel-2: #1b1e25;
             --border: rgba(245, 240, 225, 0.12);
             --text: #f5f0e1;
-            --muted: rgba(245, 240, 225, 0.6);
+            --muted: rgba(245, 240, 225, 0.62);
             --gold: #d4af63;
             --gold-hover: #e3c17a;
             --gold-dim: rgba(212, 175, 99, 0.16);
@@ -113,7 +113,6 @@
             transition: border-color 0.2s ease;
         }
         .gate-input:focus { border-color: var(--gold); }
-
         .gate-check {
             display: flex;
             align-items: center;
@@ -148,7 +147,6 @@
         .gate-submit:hover:not(:disabled) { background: var(--gold-hover); }
         .gate-submit:active:not(:disabled) { transform: scale(0.99); }
         .gate-submit:disabled { opacity: 0.55; cursor: wait; }
-
         .gate-links {
             display: flex;
             justify-content: space-between;
@@ -169,7 +167,6 @@
             text-underline-offset: 3px;
         }
         .gate-link-btn:hover { color: var(--gold); }
-
         .gate-advanced {
             display: none;
             background: rgba(11, 12, 14, 0.65);
@@ -180,7 +177,6 @@
             flex-direction: column;
         }
         .gate-advanced.open { display: flex; }
-
         .gate-msg {
             margin-top: 12px;
             font-size: 0.78rem;
@@ -188,7 +184,6 @@
             color: var(--gold);
         }
         .gate-msg.error { color: var(--danger); }
-
         .auto-loading-box {
             display: none;
             flex-direction: column;
@@ -231,6 +226,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-wrap: wrap;
         }
         .brand img {
             width: 36px;
@@ -262,6 +258,10 @@
             border-radius: 50%;
             background: var(--ok);
             box-shadow: 0 0 8px rgba(94, 194, 133, 0.7);
+        }
+        .conn-dot.dirty {
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(212, 175, 99, 0.8);
         }
         .header-actions {
             display: flex;
@@ -298,9 +298,14 @@
             color: var(--muted);
         }
         .btn-ghost:hover { color: var(--danger); border-color: rgba(224, 108, 108, 0.45); }
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.72rem;
+            border-radius: 6px;
+        }
 
         .container {
-            max-width: 1240px;
+            max-width: 1260px;
             margin: 0 auto;
             padding: 26px 20px 88px 20px;
         }
@@ -329,7 +334,7 @@
             font-size: 0.86rem;
             outline: none;
         }
-        input:focus, textarea:focus { border-color: var(--gold); }
+        input:focus, textarea:focus, select:focus { border-color: var(--gold); }
         textarea { min-height: 76px; resize: vertical; }
 
         .tabs {
@@ -366,39 +371,133 @@
         }
         @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
 
+        /* ==========================================
+           可拖曳封面焦點預覽框（支援 Pointer Dragging + 九宮格 + 比例切換）
+           ========================================== */
+        .focal-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 6px;
+            max-width: 440px;
+            flex-wrap: wrap;
+        }
+        .focal-ratio-group {
+            display: inline-flex;
+            gap: 6px;
+        }
+        .focal-chip {
+            background: var(--panel-2);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .focal-chip.active, .focal-chip:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
         .focal-box {
             position: relative;
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             aspect-ratio: 16 / 10;
             background: #090a0c;
-            border: 1px solid var(--border);
+            border: 1.5px solid rgba(212, 175, 99, 0.45);
             border-radius: 10px;
             overflow: hidden;
-            cursor: crosshair;
-            margin-top: 8px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .focal-box.ratio-tall {
+            max-width: 220px;
+            aspect-ratio: 9 / 16;
+        }
+        .focal-box.dragging {
+            cursor: grabbing;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 99, 0.22);
         }
         .focal-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        .focal-grid-lines {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, rgba(245, 240, 225, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 240, 225, 0.14) 1px, transparent 1px);
+            background-size: 33.33% 33.33%;
         }
         .focal-dot {
             position: absolute;
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             border: 2px solid #fff;
-            background: rgba(212, 175, 99, 0.85);
+            background: rgba(212, 175, 99, 0.92);
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.65);
+            pointer-events: none;
+            transition: transform 0.08s ease;
+        }
+        .focal-box.dragging .focal-dot {
+            transform: translate(-50%, -50%) scale(1.18);
+        }
+        .focal-hint-pill {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(11, 12, 14, 0.78);
+            color: rgba(245, 240, 225, 0.85);
+            font-size: 0.66rem;
+            padding: 3px 8px;
+            border-radius: 6px;
             pointer-events: none;
         }
 
+        /* ==========================================
+           舊資料夾匯入提示橫幅
+           ========================================== */
+        .legacy-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: rgba(212, 175, 99, 0.12);
+            border: 1px solid rgba(212, 175, 99, 0.42);
+            border-radius: 10px;
+            padding: 13px 16px;
+            margin-bottom: 16px;
+            font-size: 0.82rem;
+            color: var(--text);
+        }
+        .legacy-banner.synced {
+            background: rgba(94, 194, 133, 0.08);
+            border-color: rgba(94, 194, 133, 0.32);
+        }
+
+        /* ==========================================
+           照片管理網格（支援拖曳排序 + 防原生圖片拖曳干擾 + 回收站）
+           ========================================== */
         .photo-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 16px;
             margin-top: 16px;
         }
@@ -409,42 +508,83 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
         }
-        .photo-item.dragging { opacity: 0.45; border-color: var(--gold); }
+        .photo-item.dragging {
+            opacity: 0.4;
+            border-color: var(--gold);
+            transform: scale(0.98);
+        }
+        .photo-item.drag-over {
+            border: 2px dashed var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 99, 0.18);
+        }
         .photo-thumb-wrap {
             position: relative;
             aspect-ratio: 4 / 3;
             background: #090a0c;
             cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
         }
+        .photo-thumb-wrap:active { cursor: grabbing; }
         .photo-thumb-wrap img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
         }
         .photo-badge {
             position: absolute;
             top: 8px;
             left: 8px;
-            background: rgba(14, 15, 18, 0.82);
+            background: rgba(14, 15, 18, 0.84);
             color: var(--gold);
             font-size: 0.7rem;
             font-weight: 600;
             padding: 3px 8px;
             border-radius: 6px;
+            pointer-events: none;
         }
-        .photo-del {
+        .photo-actions {
             position: absolute;
             top: 8px;
             right: 8px;
-            background: rgba(14, 15, 18, 0.85);
-            color: var(--danger);
-            border: 1px solid rgba(224, 108, 108, 0.4);
+            display: flex;
+            gap: 5px;
+        }
+        .photo-mini-btn {
+            background: rgba(14, 15, 18, 0.86);
+            color: var(--text);
+            border: 1px solid rgba(245, 240, 225, 0.22);
             border-radius: 6px;
-            padding: 3px 8px;
+            padding: 3px 7px;
             font-size: 0.72rem;
             cursor: pointer;
+        }
+        .photo-mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .photo-mini-btn.del {
+            color: var(--danger);
+            border-color: rgba(224, 108, 108, 0.42);
+        }
+        .photo-mini-btn.del:hover { background: rgba(224, 108, 108, 0.16); border-color: var(--danger); }
+        .photo-path-tag {
+            position: absolute;
+            bottom: 6px;
+            left: 8px;
+            right: 8px;
+            background: rgba(11, 12, 14, 0.74);
+            color: rgba(245, 240, 225, 0.72);
+            font-size: 0.64rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            pointer-events: none;
         }
         .photo-fields {
             padding: 12px;
@@ -454,11 +594,60 @@
         }
         .photo-fields input { font-size: 0.8rem; padding: 7px 10px; }
 
+        /* ==========================================
+           GitHub 回收站抽屜（images/_trash/）
+           ========================================== */
+        #trash-drawer {
+            position: fixed;
+            top: 0;
+            right: -460px;
+            width: min(460px, 100vw);
+            height: 100vh;
+            z-index: 3500;
+            background: #14161b;
+            color: var(--text);
+            border-left: 1px solid rgba(212, 175, 99, 0.34);
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: -18px 0 50px rgba(0, 0, 0, 0.65);
+            transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #trash-drawer.open { right: 0; }
+        .trash-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .trash-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--panel-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px;
+        }
+        .trash-row img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+            background: #0b0c0e;
+        }
+        .trash-info { flex: 1; min-width: 0; font-size: 0.74rem; }
+        .trash-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .trash-cat { color: var(--gold); font-size: 0.68rem; }
+
         .status-bar {
             position: fixed;
             bottom: 18px;
             right: 20px;
-            z-index: 200;
+            z-index: 4000;
             background: var(--panel-2);
             border: 1px solid var(--gold);
             color: var(--text);
@@ -485,17 +674,15 @@
          ========================================== -->
     <div id="login-gate">
         <div class="gate-card">
-            <img src="../favicon.png" alt="TAIHAI Cyclops" class="gate-emblem">
+            <img src="../favicon.png?v=46" alt="TAIHAI Cyclops" class="gate-emblem">
             <h1 class="gate-title">TAIHAI STUDIO</h1>
             <p class="gate-sub">Curation &amp; Archive Gate</p>
 
-            <!-- 自動連線過場 -->
             <div id="auto-loading-box" class="auto-loading-box">
                 <div class="spinner"></div>
                 <p style="font-size:0.84rem; color:var(--text);">正在驗證工作室金鑰並載入檔案館...</p>
             </div>
 
-            <!-- 1. 短密碼快速解鎖表單（若已在本機設定短密碼且登出鎖定時顯示） -->
             <form id="pin-unlock-form" class="gate-form" style="display:none;">
                 <div class="gate-field">
                     <label for="pin-unlock-input">工作室短密碼（解鎖已綁定的金鑰）</label>
@@ -512,23 +699,19 @@
                 </div>
             </form>
 
-            <!-- 2. GitHub Token 首次綁定 / 新裝置登入表單 -->
             <form id="token-login-form" class="gate-form">
                 <div class="gate-field">
                     <label for="gate-token">Studio Passkey（GitHub Personal Access Token）</label>
                     <input type="password" id="gate-token" class="gate-input" placeholder="github_pat_xxxx 或 ghp_xxxx" autocomplete="off">
                 </div>
-
                 <div class="gate-field">
                     <label for="gate-pin-setup">設定工作室短密碼（選填，登出後可用短密碼免找 Token 解鎖）</label>
                     <input type="password" id="gate-pin-setup" class="gate-input" placeholder="例如 4～12 位數字或英數（留空則僅用 Token）" autocomplete="new-password">
                 </div>
-
                 <label class="gate-check">
                     <input type="checkbox" id="gate-remember" checked>
                     <span>記住此裝置（常用電腦／手機下次自動進入）</span>
                 </label>
-
                 <div>
                     <button type="button" id="toggle-adv-btn" class="gate-link-btn" style="text-decoration:none; color:var(--muted);">⚙ 儲存庫與分支設定 (seanmendes9066 / main)</button>
                 </div>
@@ -546,9 +729,7 @@
                         <input type="text" id="gh-branch" value="main">
                     </div>
                 </div>
-
                 <button type="submit" id="token-login-btn" class="gate-submit">進入工作室</button>
-
                 <div id="back-to-pin-row" class="gate-links" style="display:none; justify-content:center;">
                     <button type="button" id="back-to-pin-btn" class="gate-link-btn">← 返回使用短密碼解鎖</button>
                 </div>
@@ -559,19 +740,20 @@
     </div>
 
     <!-- ==========================================
-         清爽工作區（驗證通過後才顯示）
+         工作室主畫面
          ========================================== -->
     <div id="studio-app">
         <header>
             <div class="brand">
-                <img src="../favicon.png" alt="TAIHAI">
+                <img src="../favicon.png?v=46" alt="TAIHAI">
                 <h1>TAIHAI STUDIO</h1>
                 <span class="conn-pill" id="conn-pill">
-                    <span class="conn-dot"></span>
+                    <span class="conn-dot" id="dirty-dot"></span>
                     <span id="conn-label">已連線 · main</span>
                 </span>
             </div>
             <div class="header-actions">
+                <button type="button" id="open-trash-btn" class="btn">回收站 (<span id="trash-count">0</span>)</button>
                 <a href="../index.html" target="_blank" class="btn">預覽前台 ↗</a>
                 <button type="button" id="logout-btn" class="btn btn-ghost">鎖定 / 登出</button>
                 <button type="button" id="publish-btn" class="btn btn-gold">發布更新至 GitHub（單次 Commit）</button>
@@ -579,7 +761,6 @@
         </header>
 
         <div class="container">
-            <!-- 管理分頁 -->
             <div class="tabs">
                 <button class="tab-btn active" data-tab="tab-home">首頁與雙幕敘事</button>
                 <button class="tab-btn" data-tab="tab-people">People 人物</button>
@@ -600,14 +781,23 @@
                             <div style="margin-top:8px;">
                                 <input type="file" id="upload-home-hero" accept="image/*">
                             </div>
-                            <label style="margin-top:12px;">焦點座標（點擊右側預覽圖可調整）</label>
+                            <label style="margin-top:12px;">焦點座標（直接在右側預覽圖按住拖曳即可調整）</label>
                             <input type="text" id="home-hero-focal">
                         </div>
                         <div>
-                            <label>點擊圖片設定視線焦點</label>
+                            <label>按住拖曳設定視線焦點（同步即時預覽構圖）</label>
+                            <div class="focal-toolbar">
+                                <div class="focal-ratio-group">
+                                    <button type="button" class="focal-chip active" data-ratio-for="focal-box-hero" data-ratio="wide">桌機 16:10</button>
+                                    <button type="button" class="focal-chip" data-ratio-for="focal-box-hero" data-ratio="tall">手機 9:16</button>
+                                </div>
+                                <button type="button" class="focal-chip" id="reset-focal-hero">置中 50% 50%</button>
+                            </div>
                             <div class="focal-box" id="focal-box-hero">
-                                <img id="preview-home-hero" src="../hero-bridge.jpg" alt="Hero Preview">
+                                <img id="preview-home-hero" src="../hero-bridge.jpg" alt="Hero Preview" draggable="false">
+                                <div class="focal-grid-lines"></div>
                                 <div class="focal-dot" id="dot-home-hero"></div>
+                                <span class="focal-hint-pill">按住滑鼠或手指拖曳調整焦點</span>
                             </div>
                         </div>
                     </div>
@@ -697,10 +887,11 @@
                     </div>
                     <div style="margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                         <label class="btn btn-gold" style="margin:0; cursor:pointer;">
-                            + 批次上傳 Moment 照片（自動轉 WebP）
+                            + 批次上傳 Moment 照片（自動讀 EXIF 轉 WebP）
                             <input type="file" id="upload-moment-photos" accept="image/*" multiple style="display:none;">
                         </label>
-                        <span class="hint">可拖曳卡片調整旋轉順序，並填寫燈箱顯示的攝影師視角筆記。</span>
+                        <button type="button" class="btn" id="scan-moment-folder-btn">掃描 images/moment/ 資料夾</button>
+                        <span class="hint">可按住卡片拖曳排序（或用 ← / → 微調），刪除的照片會安全移入回收站。</span>
                     </div>
                     <div class="photo-list" id="moment-photo-list"></div>
                 </div>
@@ -712,12 +903,17 @@
                     <h2 class="card-title">第 3 幕品牌宣言與聯絡方式</h2>
                     <div class="grid-2">
                         <div>
-                            <label>個人形象照路徑與焦點</label>
+                            <label>個人形象照路徑與焦點（按住預覽圖拖曳對位）</label>
                             <input type="text" id="about-avatar">
                             <input type="file" id="upload-about-avatar" accept="image/*" style="margin-top:8px;">
                             <input type="text" id="about-avatarFocal" style="margin-top:8px;">
+                            <div class="focal-toolbar">
+                                <span class="hint" style="margin:0;">按住拖曳調整臉部焦點</span>
+                                <button type="button" class="focal-chip" id="reset-focal-about">置中 50% 30%</button>
+                            </div>
                             <div class="focal-box" id="focal-box-about">
-                                <img id="preview-about-avatar" src="../images/people/people (4).jpg" alt="Avatar">
+                                <img id="preview-about-avatar" src="../images/people/people (4).jpg" alt="Avatar" draggable="false">
+                                <div class="focal-grid-lines"></div>
                                 <div class="focal-dot" id="dot-about-avatar"></div>
                             </div>
                         </div>
@@ -727,7 +923,7 @@
                                 <input type="text" id="about-titleEn">
                                 <input type="text" id="about-titleZh">
                             </div>
-                            <label style="margin-top:10px;">宣言內文（英 / 中）</label>
+                            <label style="margin-top:10px;">宣言內文（英 / 中，支援 Enter 換行）</label>
                             <div class="grid-2">
                                 <textarea id="about-bodyEn"></textarea>
                                 <textarea id="about-bodyZh"></textarea>
@@ -746,8 +942,20 @@
         </div>
     </div>
 
+    <!-- GitHub 回收站抽屜 -->
+    <aside id="trash-drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(245,240,225,0.12); padding-bottom:12px;">
+            <h3 style="font-size:0.95rem; color:#d4af63; letter-spacing:0.1em;">回收站（images/_trash/）</h3>
+            <button type="button" class="btn btn-sm" id="close-trash-btn">關閉</button>
+        </div>
+        <p style="font-size:0.74rem; color:rgba(245,240,225,0.62);">刪除的照片不會直接銷毀，發布時會搬移至 GitHub 的 <code>images/_trash/</code>，隨時可一鍵還原回原分類與原文案。</p>
+        <div class="trash-list" id="trash-list"></div>
+    </aside>
+
     <div class="status-bar" id="status-bar"></div>
 
+    <!-- 輕量 EXIF 讀取套件 -->
+    <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
     <script>
         const DEFAULT_DATA = {
             home: {
@@ -842,9 +1050,13 @@
             }
         };
 
+        const ZH_CAT_MAP = { people: '人物', things: '靜物', place: '風景', moment: '瞬間' };
+
         let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-        const pendingUploads = new Map();
-        const previewUrls = new Map();
+        let trashItems = [];
+        const pendingUploads = new Map(); // repoPath -> base64
+        const pendingMoves = new Map();   // trashPath -> fromPath (restore)
+        const previewUrls = new Map();    // "./images/..." -> dataUrl
 
         let activeSession = {
             owner: 'seanmendes9066',
@@ -854,30 +1066,18 @@
         };
 
         // ==========================================
-        // Web Crypto API：以自訂短密碼加密/解密 Token 存於本機
+        // Web Crypto 短密碼保險箱
         // ==========================================
         const VAULT_KEY = 'taihai_studio_vault_v2';
-
-        function bytesToB64(bytes) {
+        const bytesToB64 = (bytes) => {
             let bin = '';
             bytes.forEach(b => { bin += String.fromCharCode(b); });
             return btoa(bin);
-        }
-
-        function b64ToBytes(b64) {
-            const bin = atob(b64);
-            return Uint8Array.from(bin, c => c.charCodeAt(0));
-        }
+        };
+        const b64ToBytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 
         async function deriveAesKey(pin, saltBytes) {
-            const enc = new TextEncoder();
-            const baseKey = await crypto.subtle.importKey(
-                'raw',
-                enc.encode(pin),
-                'PBKDF2',
-                false,
-                ['deriveKey']
-            );
+            const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
             return crypto.subtle.deriveKey(
                 { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
                 baseKey,
@@ -891,29 +1091,21 @@
             const salt = crypto.getRandomValues(new Uint8Array(16));
             const iv = crypto.getRandomValues(new Uint8Array(12));
             const key = await deriveAesKey(pin, salt);
-            const enc = new TextEncoder();
-            const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(token));
-            return {
-                salt: bytesToB64(salt),
-                iv: bytesToB64(iv),
-                cipher: bytesToB64(new Uint8Array(cipher))
-            };
+            const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(token));
+            return { salt: bytesToB64(salt), iv: bytesToB64(iv), cipher: bytesToB64(new Uint8Array(cipher)) };
         }
 
         async function decryptTokenWithPin(vaultObj, pin) {
-            const salt = b64ToBytes(vaultObj.salt);
-            const iv = b64ToBytes(vaultObj.iv);
-            const cipher = b64ToBytes(vaultObj.cipher);
-            const key = await deriveAesKey(pin, salt);
-            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+            const key = await deriveAesKey(pin, b64ToBytes(vaultObj.salt));
+            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(vaultObj.iv) }, key, b64ToBytes(vaultObj.cipher));
             return new TextDecoder().decode(plainBuf);
         }
 
         function readVault() {
             try {
-                const legacy = JSON.parse(localStorage.getItem('taihai_gh_cfg') || 'null');
                 const v = JSON.parse(localStorage.getItem(VAULT_KEY) || 'null');
                 if (v) return v;
+                const legacy = JSON.parse(localStorage.getItem('taihai_gh_cfg') || 'null');
                 if (legacy && legacy.token) {
                     return {
                         owner: legacy.owner || 'seanmendes9066',
@@ -936,10 +1128,11 @@
         }
 
         // ==========================================
-        // 狀態提示與工具
+        // 基礎工具與狀態標記
         // ==========================================
         function showStatus(msg, duration = 3500) {
             const el = document.getElementById('status-bar');
+            if (!msg) { el.classList.remove('show'); return; }
             el.textContent = msg;
             el.classList.add('show');
             if (duration > 0) {
@@ -954,6 +1147,13 @@
             el.classList.toggle('error', Boolean(isError));
         }
 
+        function markDirty(isDirty = true) {
+            const dot = document.getElementById('dirty-dot');
+            const lbl = document.getElementById('conn-label');
+            if (dot) dot.classList.toggle('dirty', isDirty);
+            if (lbl) lbl.textContent = isDirty ? `有未發布變更 · ${activeSession.branch}` : `已同步 · ${activeSession.branch}`;
+        }
+
         function resolvePreviewSrc(p) {
             if (!p) return '';
             if (previewUrls.has(p)) return previewUrls.get(p);
@@ -961,12 +1161,19 @@
             return '../' + p.replace(/^\.\//, '');
         }
 
-        function setFocalDot(dotEl, focalStr) {
-            const m = String(focalStr || '50% 50%').match(/(\d+)%?\s+(\d+)%?/);
-            const x = m ? Number(m[1]) : 50;
-            const y = m ? Number(m[2]) : 50;
-            dotEl.style.left = x + '%';
-            dotEl.style.top = y + '%';
+        // ==========================================
+        // 可按住拖曳的焦點選取器（Pointer Events + 即時 objectPosition 預覽）
+        // ==========================================
+        function setFocalVisual(boxEl, dotEl, focalStr) {
+            const m = String(focalStr || '50% 50%').match(/(\d+(?:\.\d+)?)%?\s+(\d+(?:\.\d+)?)%?/);
+            const x = m ? Math.max(0, Math.min(100, Math.round(Number(m[1])))) : 50;
+            const y = m ? Math.max(0, Math.min(100, Math.round(Number(m[2])))) : 50;
+            if (dotEl) {
+                dotEl.style.left = x + '%';
+                dotEl.style.top = y + '%';
+            }
+            const img = boxEl ? boxEl.querySelector('img') : null;
+            if (img) img.style.objectPosition = `${x}% ${y}%`;
         }
 
         function bindFocalPicker(boxId, dotId, inputId, onChange) {
@@ -974,23 +1181,98 @@
             const dot = document.getElementById(dotId);
             const inp = document.getElementById(inputId);
             if (!box || !dot || !inp) return;
-            setFocalDot(dot, inp.value);
-            box.addEventListener('click', (e) => {
+
+            setFocalVisual(box, dot, inp.value);
+            if (box.dataset.focalBound === '1') return;
+            box.dataset.focalBound = '1';
+
+            let isDragging = false;
+
+            const updateFromPointer = (e) => {
                 const rect = box.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
                 const x = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
                 const y = Math.max(0, Math.min(100, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
                 const val = `${x}% ${y}%`;
                 inp.value = val;
-                setFocalDot(dot, val);
+                setFocalVisual(box, dot, val);
                 if (onChange) onChange(val);
+                markDirty(true);
+            };
+
+            box.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                box.classList.add('dragging');
+                try { box.setPointerCapture(e.pointerId); } catch (err) {}
+                updateFromPointer(e);
             });
+
+            box.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                updateFromPointer(e);
+            });
+
+            const endDrag = (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                box.classList.remove('dragging');
+                try { box.releasePointerCapture(e.pointerId); } catch (err) {}
+            };
+
+            box.addEventListener('pointerup', endDrag);
+            box.addEventListener('pointercancel', endDrag);
+
             inp.addEventListener('input', () => {
-                setFocalDot(dot, inp.value);
+                setFocalVisual(box, dot, inp.value);
                 if (onChange) onChange(inp.value);
+                markDirty(true);
             });
         }
 
-        async function compressToWebP(file, prefix) {
+        function bindRatioToggles(root = document) {
+            root.querySelectorAll('[data-ratio-for]').forEach(btn => {
+                if (btn.dataset.ratioBound === '1') return;
+                btn.dataset.ratioBound = '1';
+                btn.addEventListener('click', () => {
+                    const boxId = btn.getAttribute('data-ratio-for');
+                    const ratio = btn.getAttribute('data-ratio');
+                    const box = document.getElementById(boxId);
+                    if (!box) return;
+                    box.classList.toggle('ratio-tall', ratio === 'tall');
+                    btn.parentElement.querySelectorAll('[data-ratio-for]').forEach(b => {
+                        b.classList.toggle('active', b === btn);
+                    });
+                });
+            });
+        }
+
+        // ==========================================
+        // EXIF 讀取 ＋ 轉 WebP 並直接歸位至對應分類資料夾
+        // ==========================================
+        async function extractExifNote(file) {
+            if (!window.exifr || !file) return '';
+            try {
+                const exif = await window.exifr.parse(file, {
+                    pick: ['FocalLength', 'FNumber', 'ExposureTime', 'ISO']
+                });
+                if (!exif) return '';
+                const parts = [];
+                if (exif.FocalLength) parts.push(`${Math.round(Number(exif.FocalLength))}MM`);
+                if (exif.FNumber) parts.push(`F/${Number(exif.FNumber).toFixed(1).replace(/\.0$/, '')}`);
+                if (exif.ExposureTime) {
+                    const et = Number(exif.ExposureTime);
+                    if (et > 0) parts.push(et >= 1 ? `${et}S` : `1/${Math.round(1 / et)}S`);
+                }
+                if (exif.ISO) parts.push(`ISO ${exif.ISO}`);
+                return parts.join(' · ');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        async function compressToCategoryWebP(file, folderKey) {
+            const targetFolder = ['people', 'things', 'place', 'moment'].includes(folderKey) ? folderKey : 'people';
+            const exifNote = await extractExifNote(file);
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => {
@@ -1010,11 +1292,11 @@
                         const dataUrl = canvas.toDataURL('image/webp', 0.86);
                         const base64 = dataUrl.split(',')[1];
                         const stamp = Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-                        const repoPath = `images/cms/${prefix}-${stamp}.webp`;
+                        const repoPath = `images/${targetFolder}/${targetFolder}-${stamp}.webp`;
                         const publicPath = `./${repoPath}`;
                         pendingUploads.set(repoPath, base64);
                         previewUrls.set(publicPath, dataUrl);
-                        resolve(publicPath);
+                        resolve({ path: publicPath, exifNote });
                     };
                     img.onerror = reject;
                     img.src = reader.result;
@@ -1024,8 +1306,128 @@
             });
         }
 
-        function renderPhotoGrid(containerEl, list) {
+        // ==========================================
+        // 回收站機制（移入 / 還原 / 衝突防護）
+        // ==========================================
+        function movePhotoToTrash(list, idx, catKey, containerEl) {
+            const removed = list.splice(idx, 1)[0];
+            if (!removed) return;
+            const cleanRel = (removed.image || '').replace(/^\.\//, '');
+
+            // 剛上傳尚未發布的圖片：直接從待上傳佇列移除即可
+            if (pendingUploads.has(cleanRel)) {
+                pendingUploads.delete(cleanRel);
+                markDirty(true);
+                renderPhotoGrid(containerEl, list, catKey);
+                showStatus('已移除尚未發布的新增照片。');
+                return;
+            }
+
+            const fileName = cleanRel.split('/').pop() || `photo-${Date.now()}.webp`;
+            const subFolder = ['people', 'things', 'place'].includes(catKey) ? catKey : 'moment';
+            const trashRepoPath = `images/_trash/${subFolder}/${fileName}`;
+
+            // 防護：避免同一輪發布中出現「同時還原又刪除」的衝突
+            pendingMoves.delete(trashRepoPath);
+
+            trashItems.unshift({
+                id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                category: subFolder,
+                fromPath: cleanRel,
+                trashPath: trashRepoPath,
+                image: `./${trashRepoPath}`,
+                captionEn: removed.captionEn || '',
+                captionZh: removed.captionZh || '',
+                metaEn: removed.metaEn || '',
+                metaZh: removed.metaZh || '',
+                deletedAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+            });
+
+            markDirty(true);
+            renderPhotoGrid(containerEl, list, catKey);
+            renderTrashDrawer();
+            showStatus('已移入回收站（發布後將安全搬移至 images/_trash/）。');
+        }
+
+        function renderTrashDrawer() {
+            document.getElementById('trash-count').textContent = String(trashItems.length);
+            const wrap = document.getElementById('trash-list');
+            if (!trashItems.length) {
+                wrap.innerHTML = `<p style="font-size:0.78rem; color:rgba(245,240,225,0.45); padding:24px 0; text-align:center;">回收站目前沒有項目</p>`;
+                return;
+            }
+            wrap.innerHTML = '';
+            trashItems.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'trash-row';
+
+                const img = document.createElement('img');
+                img.src = resolvePreviewSrc(item.image);
+                img.alt = '';
+                img.onerror = function() {
+                    if (!this.dataset.fallback && item.fromPath) {
+                        this.dataset.fallback = '1';
+                        this.src = resolvePreviewSrc('./' + item.fromPath);
+                    }
+                };
+
+                const info = document.createElement('div');
+                info.className = 'trash-info';
+                info.innerHTML = `
+                    <div class="trash-title">${item.captionZh || item.captionEn || item.fromPath}</div>
+                    <div class="trash-cat">${item.category.toUpperCase()} · ${item.deletedAt || ''}</div>
+                `;
+
+                const restoreBtn = document.createElement('button');
+                restoreBtn.type = 'button';
+                restoreBtn.className = 'btn btn-gold btn-sm';
+                restoreBtn.textContent = '還原';
+                restoreBtn.addEventListener('click', () => {
+                    trashItems.splice(idx, 1);
+                    const isCat = ['people', 'things', 'place'].includes(item.category);
+                    const targetArr = isCat ? state.galleries[item.category].photos : state.moment.photos;
+                    targetArr.unshift({
+                        image: `./${item.fromPath}`,
+                        captionEn: item.captionEn,
+                        captionZh: item.captionZh,
+                        metaEn: item.metaEn,
+                        metaZh: item.metaZh
+                    });
+                    if (item.trashPath && item.fromPath && item.trashPath !== item.fromPath) {
+                        pendingMoves.set(item.trashPath, item.fromPath);
+                    }
+                    markDirty(true);
+                    const listEl = document.getElementById(isCat ? `${item.category}-photo-list` : 'moment-photo-list');
+                    if (listEl) renderPhotoGrid(listEl, targetArr, item.category);
+                    renderTrashDrawer();
+                    showStatus('已還原至原分類清單，記得按右上角「發布更新」。');
+                });
+
+                row.appendChild(img);
+                row.appendChild(info);
+                row.appendChild(restoreBtn);
+                wrap.appendChild(row);
+            });
+        }
+
+        document.getElementById('open-trash-btn').addEventListener('click', () => {
+            document.getElementById('trash-drawer').classList.add('open');
+        });
+        document.getElementById('close-trash-btn').addEventListener('click', () => {
+            document.getElementById('trash-drawer').classList.remove('open');
+        });
+
+        // ==========================================
+        // 作品卡片網格（修正圖片拖曳攔截 + 視覺落點 + 快捷左右排序）
+        // ==========================================
+        function renderPhotoGrid(containerEl, list, catKey) {
+            if (!containerEl) return;
             containerEl.innerHTML = '';
+            if (!list.length) {
+                containerEl.innerHTML = `<p class="hint" style="padding:18px 0;">此清單目前沒有照片。請點擊上方「掃描並匯入舊資料夾照片」或「上傳新作品」。</p>`;
+                return;
+            }
+
             let dragIdx = null;
 
             list.forEach((item, idx) => {
@@ -1033,63 +1435,169 @@
                 card.className = 'photo-item';
                 card.draggable = true;
 
-                card.addEventListener('dragstart', () => { dragIdx = idx; card.classList.add('dragging'); });
-                card.addEventListener('dragend', () => { card.classList.remove('dragging'); });
-                card.addEventListener('dragover', (e) => e.preventDefault());
+                card.addEventListener('dragstart', (e) => {
+                    // 若正在編輯文字輸入框，不觸發卡片拖曳
+                    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+                        e.preventDefault();
+                        return;
+                    }
+                    dragIdx = idx;
+                    card.classList.add('dragging');
+                    e.dataTransfer.effectAllowed = 'move';
+                    try { e.dataTransfer.setData('text/plain', String(idx)); } catch (err) {}
+                });
+                card.addEventListener('dragend', () => {
+                    card.classList.remove('dragging');
+                    containerEl.querySelectorAll('.photo-item.drag-over').forEach(el => el.classList.remove('drag-over'));
+                });
+                card.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    card.classList.add('drag-over');
+                });
+                card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
                 card.addEventListener('drop', (e) => {
                     e.preventDefault();
+                    card.classList.remove('drag-over');
                     if (dragIdx === null || dragIdx === idx) return;
                     const moved = list.splice(dragIdx, 1)[0];
                     list.splice(idx, 0, moved);
                     dragIdx = null;
-                    renderPhotoGrid(containerEl, list);
+                    markDirty(true);
+                    renderPhotoGrid(containerEl, list, catKey);
                 });
 
                 card.innerHTML = `
                     <div class="photo-thumb-wrap">
-                        <img src="${resolvePreviewSrc(item.image)}" alt="">
+                        <img src="${resolvePreviewSrc(item.image)}" alt="" draggable="false" loading="lazy">
                         <span class="photo-badge">#${idx + 1} · 拖曳排序</span>
-                        <button type="button" class="photo-del">刪除</button>
+                        <div class="photo-actions">
+                            <button type="button" class="photo-mini-btn move-prev" title="往前移">←</button>
+                            <button type="button" class="photo-mini-btn move-next" title="往後移">→</button>
+                            <button type="button" class="photo-mini-btn del" title="移入回收站">回收</button>
+                        </div>
+                        <span class="photo-path-tag">${item.image || ''}</span>
                     </div>
                     <div class="photo-fields">
                         <input type="text" data-k="captionEn" placeholder="英文圖說 (e.g. PEOPLE · PLATE 01)">
                         <input type="text" data-k="captionZh" placeholder="中文圖說 (e.g. 人物 · 圖錄 01)">
-                        <input type="text" data-k="metaEn" placeholder="燈箱視角備註 EN（選填，如 35MM MANUAL）">
-                        <input type="text" data-k="metaZh" placeholder="燈箱視角備註 中文（選填，如 手動對焦 · 暮光）">
+                        <input type="text" data-k="metaEn" placeholder="EXIF / 視角備註 EN（自動讀取或手填）">
+                        <input type="text" data-k="metaZh" placeholder="EXIF / 視角備註 中文（自動讀取或手填）">
                     </div>
                 `;
 
-                card.querySelector('.photo-del').addEventListener('click', () => {
-                    list.splice(idx, 1);
-                    renderPhotoGrid(containerEl, list);
+                card.querySelector('.move-prev').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (idx === 0) return;
+                    const moved = list.splice(idx, 1)[0];
+                    list.splice(idx - 1, 0, moved);
+                    markDirty(true);
+                    renderPhotoGrid(containerEl, list, catKey);
+                });
+                card.querySelector('.move-next').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (idx >= list.length - 1) return;
+                    const moved = list.splice(idx, 1)[0];
+                    list.splice(idx + 1, 0, moved);
+                    markDirty(true);
+                    renderPhotoGrid(containerEl, list, catKey);
+                });
+                card.querySelector('.del').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    movePhotoToTrash(list, idx, catKey, containerEl);
                 });
 
                 card.querySelectorAll('input[data-k]').forEach(inp => {
                     const k = inp.getAttribute('data-k');
                     inp.value = item[k] || '';
-                    inp.addEventListener('input', () => { item[k] = inp.value; });
+                    inp.addEventListener('input', () => {
+                        item[k] = inp.value;
+                        markDirty(true);
+                    });
                 });
 
                 containerEl.appendChild(card);
             });
         }
 
+        // ==========================================
+        // 掃描並匯入 GitHub 舊資料夾所有照片
+        // ==========================================
+        async function scanAndImportLegacyFolder(catKey, silent = false) {
+            const isCat = ['people', 'things', 'place'].includes(catKey);
+            const targetArr = isCat ? state.galleries[catKey].photos : state.moment.photos;
+            if (!silent) showStatus(`正在掃描 GitHub images/${catKey}/ 資料夾...`, 0);
+
+            try {
+                const contents = await ghApi(`/contents/images/${catKey}?ref=${encodeURIComponent(activeSession.branch)}`);
+                const files = (Array.isArray(contents) ? contents : [])
+                    .filter(f => f.type === 'file' && /\.(jpe?g|png|webp|avif)$/i.test(f.name))
+                    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+                const existingSet = new Set(targetArr.map(p => (p.image || '').replace(/^\.\//, '').toLowerCase()));
+                const trashSet = new Set(trashItems.map(t => (t.fromPath || '').toLowerCase()));
+                let added = 0;
+
+                files.forEach(f => {
+                    const rel = `images/${catKey}/${f.name}`;
+                    if (existingSet.has(rel.toLowerCase()) || trashSet.has(rel.toLowerCase())) return;
+                    existingSet.add(rel.toLowerCase());
+                    const num = String(targetArr.length + 1).padStart(2, '0');
+                    targetArr.push({
+                        image: `./${rel}`,
+                        captionEn: `${catKey.toUpperCase()} · PLATE ${num}`,
+                        captionZh: `${ZH_CAT_MAP[catKey] || catKey} · 圖錄 ${num}`,
+                        metaEn: '',
+                        metaZh: ''
+                    });
+                    added++;
+                });
+
+                if (isCat) {
+                    state.galleries[catKey].useLegacyFolder = false;
+                    buildCategoryPane(catKey, ZH_CAT_MAP[catKey]);
+                } else {
+                    renderPhotoGrid(document.getElementById('moment-photo-list'), targetArr, 'moment');
+                }
+
+                if (added > 0 || isCat) markDirty(true);
+                if (!silent) {
+                    showStatus(added > 0
+                        ? `已匯入 ${added} 張舊照片！現在可直接拖曳排序、編輯圖說或回收管理。`
+                        : `掃描完成，images/${catKey}/ 的照片都已經在清單內了。`, 4500);
+                }
+            } catch (err) {
+                if (!silent) showStatus(`掃描 images/${catKey}/ 失敗：` + err.message, 5000);
+            }
+        }
+
         function buildCategoryPane(catKey, labelZh) {
             const pane = document.getElementById(`tab-${catKey}`);
             const cfg = state.galleries[catKey];
+            const isLegacyPending = cfg.useLegacyFolder !== false || cfg.photos.length === 0;
+
             pane.innerHTML = `
                 <div class="section-card">
                     <h2 class="card-title">${labelZh}（${catKey.toUpperCase()}）封面與簡介</h2>
                     <div class="grid-2">
                         <div>
-                            <label>系列大封面路徑 / 上傳新封面</label>
+                            <label>系列大封面路徑 / 上傳新封面（自動歸位至 images/${catKey}/）</label>
                             <input type="text" id="${catKey}-cover" value="${cfg.cover || ''}">
                             <input type="file" id="upload-${catKey}-cover" accept="image/*" style="margin-top:8px;">
-                            <label style="margin-top:10px;">封面焦點座標</label>
+                            <label style="margin-top:10px;">封面焦點座標（直接在下方預覽圖按住拖曳）</label>
                             <input type="text" id="${catKey}-coverFocal" value="${cfg.coverFocal || '50% 35%'}">
+                            <div class="focal-toolbar">
+                                <div class="focal-ratio-group">
+                                    <button type="button" class="focal-chip active" data-ratio-for="focal-box-${catKey}" data-ratio="wide">桌機 16:10</button>
+                                    <button type="button" class="focal-chip" data-ratio-for="focal-box-${catKey}" data-ratio="tall">手機 9:16</button>
+                                </div>
+                                <button type="button" class="focal-chip" id="reset-focal-${catKey}">置中 50% 50%</button>
+                            </div>
                             <div class="focal-box" id="focal-box-${catKey}">
-                                <img id="preview-${catKey}-cover" src="${resolvePreviewSrc(cfg.cover)}" alt="">
+                                <img id="preview-${catKey}-cover" src="${resolvePreviewSrc(cfg.cover)}" alt="" draggable="false">
+                                <div class="focal-grid-lines"></div>
                                 <div class="focal-dot" id="dot-${catKey}"></div>
+                                <span class="focal-hint-pill">按住拖曳調整構圖焦點</span>
                             </div>
                         </div>
                         <div>
@@ -1105,10 +1613,10 @@
                             </div>
                             <div class="grid-2" style="margin-top:10px;">
                                 <div>
-                                    <label>保留舊資料夾編號照片</label>
+                                    <label>舊資料夾相容模式</label>
                                     <select id="${catKey}-useLegacy">
-                                        <option value="true" ${cfg.useLegacyFolder !== false ? 'selected' : ''}>開啟（向下相容）</option>
-                                        <option value="false" ${cfg.useLegacyFolder === false ? 'selected' : ''}>關閉（僅顯示後台清單）</option>
+                                        <option value="true" ${cfg.useLegacyFolder !== false ? 'selected' : ''}>開啟（自動掃描編號檔）</option>
+                                        <option value="false" ${cfg.useLegacyFolder === false ? 'selected' : ''}>關閉（完全由下方清單控制排序與顯示）</option>
                                     </select>
                                 </div>
                                 <div>
@@ -1120,19 +1628,25 @@
                     </div>
                 </div>
                 <div class="section-card">
-                    <h2 class="card-title">${labelZh} 作品清單（置頂顯示於最前方）</h2>
+                    <h2 class="card-title">${labelZh} 作品管理（共 ${cfg.photos.length} 張）</h2>
+                    <div class="legacy-banner ${isLegacyPending ? '' : 'synced'}">
+                        <span>${isLegacyPending
+                            ? `尚未把 GitHub <code>images/${catKey}/</code> 裡的舊照片匯入清單！點擊右側按鈕，即可一次載入所有以前上傳的照片進行拖曳排序與管理。`
+                            : `已啟用統一清單管理模式（共 ${cfg.photos.length} 張）。如需補抓手動丟進 GitHub 資料夾的檔案，可隨時再掃描一次。`}</span>
+                        <button type="button" class="btn btn-gold btn-sm" id="scan-${catKey}-legacy-btn">一鍵掃描並匯入舊照片</button>
+                    </div>
                     <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                         <label class="btn btn-gold" style="margin:0; cursor:pointer;">
-                            + 上傳新作品（自動壓縮為 WebP）
+                            + 上傳新作品（自動讀 EXIF 轉 WebP）
                             <input type="file" id="upload-${catKey}-photos" accept="image/*" multiple style="display:none;">
                         </label>
-                        <span class="hint">上傳後可拖曳卡片排序，並編輯中英文圖說與燈箱攝影師視角資訊。</span>
+                        <span class="hint">按住卡片縮圖即可拖曳排序，或點擊 ← / → 微調位置；按「回收」會安全移入回收站。</span>
                     </div>
                     <div class="photo-list" id="${catKey}-photo-list"></div>
                 </div>
             `;
 
-            const bind = (id, fn) => document.getElementById(id).addEventListener('input', (e) => fn(e.target.value));
+            const bind = (id, fn) => document.getElementById(id).addEventListener('input', (e) => { fn(e.target.value); markDirty(true); });
             bind(`${catKey}-cover`, v => {
                 cfg.cover = v;
                 document.getElementById(`preview-${catKey}-cover`).src = resolvePreviewSrc(v);
@@ -1144,41 +1658,61 @@
             bind(`${catKey}-descZh`, v => { cfg.descZh = v; });
             document.getElementById(`${catKey}-useLegacy`).addEventListener('change', e => {
                 cfg.useLegacyFolder = e.target.value === 'true';
+                markDirty(true);
             });
             bind(`${catKey}-legacyCount`, v => { cfg.legacyCount = Number(v) || 30; });
 
             bindFocalPicker(`focal-box-${catKey}`, `dot-${catKey}`, `${catKey}-coverFocal`, v => { cfg.coverFocal = v; });
+            bindRatioToggles(pane);
+
+            document.getElementById(`reset-focal-${catKey}`).addEventListener('click', () => {
+                cfg.coverFocal = '50% 50%';
+                document.getElementById(`${catKey}-coverFocal`).value = '50% 50%';
+                setFocalVisual(document.getElementById(`focal-box-${catKey}`), document.getElementById(`dot-${catKey}`), '50% 50%');
+                markDirty(true);
+            });
+
+            document.getElementById(`scan-${catKey}-legacy-btn`).addEventListener('click', () => {
+                scanAndImportLegacyFolder(catKey, false);
+            });
 
             document.getElementById(`upload-${catKey}-cover`).addEventListener('change', async (e) => {
                 const file = e.target.files[0];
+                e.target.value = '';
                 if (!file) return;
                 showStatus('正在壓縮封面為 WebP...');
-                const path = await compressToWebP(file, `${catKey}-cover`);
+                const { path } = await compressToCategoryWebP(file, catKey);
                 cfg.cover = path;
                 document.getElementById(`${catKey}-cover`).value = path;
                 document.getElementById(`preview-${catKey}-cover`).src = resolvePreviewSrc(path);
-                showStatus('封面已就緒，記得按右上角「發布更新至 GitHub」。');
+                markDirty(true);
+                showStatus('封面已就緒，可直接在預覽圖拖曳焦點，完成後按「發布更新至 GitHub」。');
             });
 
             const listEl = document.getElementById(`${catKey}-photo-list`);
-            renderPhotoGrid(listEl, cfg.photos);
+            renderPhotoGrid(listEl, cfg.photos, catKey);
 
             document.getElementById(`upload-${catKey}-photos`).addEventListener('change', async (e) => {
                 const files = Array.from(e.target.files || []);
+                e.target.value = '';
                 if (!files.length) return;
-                showStatus(`正在處理 ${files.length} 張照片...`, 0);
+                showStatus(`正在讀取 EXIF 並處理 ${files.length} 張照片...`, 0);
+                let exifHits = 0;
                 for (const f of files) {
-                    const path = await compressToWebP(f, catKey);
+                    const { path, exifNote } = await compressToCategoryWebP(f, catKey);
+                    if (exifNote) exifHits++;
+                    const num = String(cfg.photos.length + 1).padStart(2, '0');
                     cfg.photos.unshift({
                         image: path,
-                        captionEn: `${catKey.toUpperCase()} · NEW PLATE`,
-                        captionZh: `${labelZh} · 新圖錄`,
-                        metaEn: '',
-                        metaZh: ''
+                        captionEn: `${catKey.toUpperCase()} · PLATE ${num}`,
+                        captionZh: `${labelZh} · 圖錄 ${num}`,
+                        metaEn: exifNote,
+                        metaZh: exifNote
                     });
                 }
-                renderPhotoGrid(listEl, cfg.photos);
-                showStatus(`已加入 ${files.length} 張照片，請按右上角「發布更新至 GitHub」。`);
+                markDirty(true);
+                renderPhotoGrid(listEl, cfg.photos, catKey);
+                showStatus(`已加入 ${files.length} 張照片（自動讀取 ${exifHits} 張 EXIF），已歸位至 images/${catKey}/。`);
             });
         }
 
@@ -1207,7 +1741,7 @@
             document.getElementById('moment-bottomEn').value = state.moment.headlineBottomEn || '';
             document.getElementById('moment-topZh').value = state.moment.headlineTopZh || '';
             document.getElementById('moment-bottomZh').value = state.moment.headlineBottomZh || '';
-            renderPhotoGrid(document.getElementById('moment-photo-list'), state.moment.photos);
+            renderPhotoGrid(document.getElementById('moment-photo-list'), state.moment.photos, 'moment');
 
             const ab = state.about;
             document.getElementById('about-avatar').value = ab.avatar || '';
@@ -1221,6 +1755,9 @@
             document.getElementById('about-igHandle').value = ab.instagramHandle || '';
             document.getElementById('about-igUrl').value = ab.instagramUrl || '';
             document.getElementById('about-email').value = ab.email || '';
+
+            bindRatioToggles(document);
+            renderTrashDrawer();
         }
 
         function collectFormToState() {
@@ -1266,10 +1803,7 @@
                     ...(opts.headers || {})
                 }
             });
-            if (!res.ok) {
-                const errText = await res.text();
-                throw new Error(`HTTP ${res.status}: ${errText}`);
-            }
+            if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
             return res.json();
         }
 
@@ -1291,11 +1825,12 @@
                 throw new Error('此 Token 僅有唯讀權限，請勾選 Contents Read & Write 權限。');
             }
 
-            const [home, galleries, moment, about] = await Promise.all([
+            const [home, galleries, moment, about, trash] = await Promise.all([
                 fetchExistingJson('data/home.json'),
                 fetchExistingJson('data/galleries.json'),
                 fetchExistingJson('data/moment.json'),
-                fetchExistingJson('data/about.json')
+                fetchExistingJson('data/about.json'),
+                fetchExistingJson('data/trash.json')
             ]);
 
             if (home) {
@@ -1308,23 +1843,22 @@
             }
             if (galleries) {
                 ['people', 'things', 'place'].forEach(k => {
-                    if (galleries[k]) {
-                        state.galleries[k] = { ...state.galleries[k], ...galleries[k] };
-                    }
+                    if (galleries[k]) state.galleries[k] = { ...state.galleries[k], ...galleries[k] };
                 });
             }
             if (moment) state.moment = { ...state.moment, ...moment };
             if (about) state.about = { ...state.about, ...about };
+            if (Array.isArray(trash)) trashItems = trash;
 
             hydrateFormFromState();
-            document.getElementById('conn-label').textContent = `已連線 · ${branch}`;
+            markDirty(false);
             document.getElementById('studio-app').classList.add('ready');
             document.getElementById('login-gate').classList.add('unlocked');
             showStatus('歡迎回來，已同步最新檔案館設定。');
         }
 
         // ==========================================
-        // 登入門介面控制邏輯
+        // 登入門控制
         // ==========================================
         const autoLoadingBox = document.getElementById('auto-loading-box');
         const pinUnlockForm = document.getElementById('pin-unlock-form');
@@ -1349,15 +1883,8 @@
         document.getElementById('toggle-adv-btn').addEventListener('click', () => {
             document.getElementById('gate-advanced').classList.toggle('open');
         });
-
-        document.getElementById('switch-to-token-btn').addEventListener('click', () => {
-            showTokenMode(true);
-        });
-
-        document.getElementById('back-to-pin-btn').addEventListener('click', () => {
-            showPinMode();
-        });
-
+        document.getElementById('switch-to-token-btn').addEventListener('click', () => showTokenMode(true));
+        document.getElementById('back-to-pin-btn').addEventListener('click', () => showPinMode());
         document.getElementById('wipe-vault-btn').addEventListener('click', () => {
             localStorage.removeItem(VAULT_KEY);
             localStorage.removeItem('taihai_gh_cfg');
@@ -1365,7 +1892,6 @@
             setGateMsg('已清除本機儲存的金鑰與密碼。');
         });
 
-        // 1) Token 登入表單送出
         tokenLoginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const token = document.getElementById('gate-token').value.trim();
@@ -1374,34 +1900,17 @@
             const owner = document.getElementById('gh-owner').value.trim() || 'seanmendes9066';
             const repo = document.getElementById('gh-repo').value.trim() || 'sun-of-beach-photography';
             const branch = document.getElementById('gh-branch').value.trim() || 'main';
-
-            if (!token) {
-                setGateMsg('請輸入 GitHub Personal Access Token。', true);
-                return;
-            }
+            if (!token) { setGateMsg('請輸入 GitHub Personal Access Token。', true); return; }
 
             const btn = document.getElementById('token-login-btn');
             btn.disabled = true;
             setGateMsg('正在驗證金鑰並載入資料...');
-
             try {
                 await verifyAndEnterStudio(owner, repo, branch, token);
-
                 const existing = readVault() || {};
-                let encryptedObj = existing.encrypted || null;
-                if (pinSetup) {
-                    encryptedObj = await encryptTokenWithPin(token, pinSetup);
-                }
-
+                const encryptedObj = pinSetup ? await encryptTokenWithPin(token, pinSetup) : (existing.encrypted || null);
                 if (remember || encryptedObj) {
-                    writeVault({
-                        owner,
-                        repo,
-                        branch,
-                        autoLogin: remember,
-                        plainToken: remember ? token : '',
-                        encrypted: encryptedObj
-                    });
+                    writeVault({ owner, repo, branch, autoLogin: remember, plainToken: remember ? token : '', encrypted: encryptedObj });
                 } else {
                     localStorage.removeItem(VAULT_KEY);
                 }
@@ -1414,50 +1923,34 @@
             }
         });
 
-        // 2) 短密碼快速解鎖表單送出
         pinUnlockForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const pin = document.getElementById('pin-unlock-input').value.trim();
             const keepAuto = document.getElementById('pin-remember-auto').checked;
             const vault = readVault();
-
-            if (!vault || !vault.encrypted) {
-                showTokenMode(false);
-                setGateMsg('找不到已加密的金鑰，請重新輸入 Token。', true);
-                return;
-            }
-            if (!pin) {
-                setGateMsg('請輸入自訂短密碼。', true);
-                return;
-            }
+            if (!vault || !vault.encrypted) { showTokenMode(false); setGateMsg('找不到已加密的金鑰，請重新輸入 Token。', true); return; }
+            if (!pin) { setGateMsg('請輸入自訂短密碼。', true); return; }
 
             const btn = document.getElementById('pin-unlock-btn');
             btn.disabled = true;
             setGateMsg('正在解密金鑰並連線...');
-
             try {
                 const token = await decryptTokenWithPin(vault.encrypted, pin);
                 await verifyAndEnterStudio(vault.owner, vault.repo, vault.branch, token);
-                writeVault({
-                    ...vault,
-                    autoLogin: keepAuto,
-                    plainToken: keepAuto ? token : ''
-                });
+                writeVault({ ...vault, autoLogin: keepAuto, plainToken: keepAuto ? token : '' });
                 document.getElementById('pin-unlock-input').value = '';
             } catch (err) {
-                setGateMsg('短密碼錯誤或金鑰已失效，請重試或改用 Token 登入。', true);
+                setGateMsg('短密碼錯誤或金鑰已失效，請重試。', true);
             } finally {
                 btn.disabled = false;
             }
         });
 
-        // 3) 右上角「鎖定 / 登出」按鈕
         document.getElementById('logout-btn').addEventListener('click', () => {
             const vault = readVault();
             activeSession.token = '';
             document.getElementById('studio-app').classList.remove('ready');
             document.getElementById('login-gate').classList.remove('unlocked');
-
             if (vault && vault.encrypted) {
                 writeVault({ ...vault, autoLogin: false, plainToken: '' });
                 showPinMode();
@@ -1470,13 +1963,13 @@
         });
 
         // ==========================================
-        // 單次 Commit 發布更新
+        // 單次 Commit 發布更新（含回收站搬移、還原、新照片、JSON）
         // ==========================================
         document.getElementById('publish-btn').addEventListener('click', async () => {
             const btn = document.getElementById('publish-btn');
             btn.disabled = true;
             collectFormToState();
-            showStatus('正在打包圖片與 JSON 並建立單次 Git Commit...', 0);
+            showStatus('正在打包圖片、回收站搬移與 JSON 並建立單次 Commit...', 0);
 
             try {
                 const branch = activeSession.branch;
@@ -1484,9 +1977,38 @@
                 const latestCommitSha = refData.object.sha;
                 const commitData = await ghApi(`/git/commits/${latestCommitSha}`);
                 const baseTreeSha = commitData.tree.sha;
+                const treeData = await ghApi(`/git/trees/${baseTreeSha}?recursive=1`);
+                const repoTreeMap = new Map((treeData.tree || []).map(item => [item.path, item]));
 
                 const treeItems = [];
 
+                // 1. 刪除項目搬移至 images/_trash/（零損耗沿用原 blob sha）
+                for (const tItem of trashItems) {
+                    if (tItem.fromPath && tItem.trashPath && repoTreeMap.has(tItem.fromPath)) {
+                        const orig = repoTreeMap.get(tItem.fromPath);
+                        let destPath = tItem.trashPath;
+                        if (repoTreeMap.has(destPath)) {
+                            const dotIdx = destPath.lastIndexOf('.');
+                            const suffix = '-' + Date.now().toString().slice(-4);
+                            destPath = dotIdx > 0 ? destPath.slice(0, dotIdx) + suffix + destPath.slice(dotIdx) : destPath + suffix;
+                            tItem.trashPath = destPath;
+                            tItem.image = `./${destPath}`;
+                        }
+                        treeItems.push({ path: destPath, mode: orig.mode || '100644', type: 'blob', sha: orig.sha });
+                        treeItems.push({ path: tItem.fromPath, mode: '100644', type: 'blob', sha: null });
+                    }
+                }
+
+                // 2. 還原項目從 images/_trash/ 搬回原資料夾
+                for (const [trPath, origPath] of pendingMoves.entries()) {
+                    if (repoTreeMap.has(trPath)) {
+                        const trNode = repoTreeMap.get(trPath);
+                        treeItems.push({ path: origPath, mode: trNode.mode || '100644', type: 'blob', sha: trNode.sha });
+                        treeItems.push({ path: trPath, mode: '100644', type: 'blob', sha: null });
+                    }
+                }
+
+                // 3. 新上傳的 WebP 圖片
                 for (const [repoPath, base64] of pendingUploads.entries()) {
                     const blob = await ghApi('/git/blobs', {
                         method: 'POST',
@@ -1495,13 +2017,14 @@
                     treeItems.push({ path: repoPath, mode: '100644', type: 'blob', sha: blob.sha });
                 }
 
+                // 4. 更新站點設定與回收站清單 JSON
                 const jsonFiles = {
                     'data/home.json': JSON.stringify(state.home, null, 2),
                     'data/galleries.json': JSON.stringify(state.galleries, null, 2),
                     'data/moment.json': JSON.stringify(state.moment, null, 2),
-                    'data/about.json': JSON.stringify(state.about, null, 2)
+                    'data/about.json': JSON.stringify(state.about, null, 2),
+                    'data/trash.json': JSON.stringify(trashItems, null, 2)
                 };
-
                 for (const [path, content] of Object.entries(jsonFiles)) {
                     treeItems.push({ path, mode: '100644', type: 'blob', content });
                 }
@@ -1526,6 +2049,8 @@
                 });
 
                 pendingUploads.clear();
+                pendingMoves.clear();
+                markDirty(false);
                 showStatus('發布成功！GitHub Pages 約 30～60 秒後同步完成。', 5000);
             } catch (err) {
                 showStatus('發布失敗：' + err.message, 6000);
@@ -1534,7 +2059,7 @@
             }
         });
 
-        // 分頁切換
+        // 分頁切換與表單事件
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn, .tab-pane').forEach(el => el.classList.remove('active'));
@@ -1543,58 +2068,93 @@
             });
         });
 
-        // 單張與批次圖片上傳
+        document.getElementById('reset-focal-hero').addEventListener('click', () => {
+            state.home.heroFocal = '50% 50%';
+            document.getElementById('home-hero-focal').value = '50% 50%';
+            setFocalVisual(document.getElementById('focal-box-hero'), document.getElementById('dot-home-hero'), '50% 50%');
+            markDirty(true);
+        });
+        document.getElementById('reset-focal-about').addEventListener('click', () => {
+            state.about.avatarFocal = '50% 30%';
+            document.getElementById('about-avatarFocal').value = '50% 30%';
+            setFocalVisual(document.getElementById('focal-box-about'), document.getElementById('dot-about-avatar'), '50% 30%');
+            markDirty(true);
+        });
+
+        document.getElementById('home-hero-img').addEventListener('input', (e) => {
+            document.getElementById('preview-home-hero').src = resolvePreviewSrc(e.target.value);
+            markDirty(true);
+        });
+        document.getElementById('about-avatar').addEventListener('input', (e) => {
+            document.getElementById('preview-about-avatar').src = resolvePreviewSrc(e.target.value);
+            markDirty(true);
+        });
+
         document.getElementById('upload-home-hero').addEventListener('change', async (e) => {
             if (!e.target.files[0]) return;
-            const p = await compressToWebP(e.target.files[0], 'hero');
-            document.getElementById('home-hero-img').value = p;
-            document.getElementById('preview-home-hero').src = resolvePreviewSrc(p);
+            const { path } = await compressToCategoryWebP(e.target.files[0], 'place');
+            e.target.value = '';
+            document.getElementById('home-hero-img').value = path;
+            document.getElementById('preview-home-hero').src = resolvePreviewSrc(path);
+            markDirty(true);
             showStatus('首頁封面已壓縮並加入待發布佇列。');
         });
         document.getElementById('upload-act1').addEventListener('change', async (e) => {
             if (!e.target.files[0]) return;
-            document.getElementById('act1-image').value = await compressToWebP(e.target.files[0], 'act1');
+            const { path } = await compressToCategoryWebP(e.target.files[0], 'people');
+            e.target.value = '';
+            document.getElementById('act1-image').value = path;
+            markDirty(true);
             showStatus('Act 01 圖片已加入待發布佇列。');
         });
         document.getElementById('upload-act2').addEventListener('change', async (e) => {
             if (!e.target.files[0]) return;
-            document.getElementById('act2-image').value = await compressToWebP(e.target.files[0], 'act2');
+            const { path } = await compressToCategoryWebP(e.target.files[0], 'place');
+            e.target.value = '';
+            document.getElementById('act2-image').value = path;
+            markDirty(true);
             showStatus('Act 02 圖片已加入待發布佇列。');
         });
         document.getElementById('upload-about-avatar').addEventListener('change', async (e) => {
             if (!e.target.files[0]) return;
-            const p = await compressToWebP(e.target.files[0], 'avatar');
-            document.getElementById('about-avatar').value = p;
-            document.getElementById('preview-about-avatar').src = resolvePreviewSrc(p);
+            const { path } = await compressToCategoryWebP(e.target.files[0], 'people');
+            e.target.value = '';
+            document.getElementById('about-avatar').value = path;
+            document.getElementById('preview-about-avatar').src = resolvePreviewSrc(path);
+            markDirty(true);
             showStatus('形象照已加入待發布佇列。');
         });
         document.getElementById('upload-moment-photos').addEventListener('change', async (e) => {
             const files = Array.from(e.target.files || []);
+            e.target.value = '';
             if (!files.length) return;
+            showStatus(`正在讀取 EXIF 並處理 ${files.length} 張 Moment 照片...`, 0);
             for (const f of files) {
-                const path = await compressToWebP(f, 'moment');
+                const { path, exifNote } = await compressToCategoryWebP(f, 'moment');
+                const num = String(state.moment.photos.length + 1).padStart(2, '0');
                 state.moment.photos.unshift({
                     image: path,
-                    captionEn: 'MOMENT · NEW PLATE',
-                    captionZh: '瞬間 · 新圖錄',
-                    metaEn: '',
-                    metaZh: ''
+                    captionEn: `MOMENT · PLATE ${num}`,
+                    captionZh: `瞬間 · 圖錄 ${num}`,
+                    metaEn: exifNote,
+                    metaZh: exifNote
                 });
             }
-            renderPhotoGrid(document.getElementById('moment-photo-list'), state.moment.photos);
+            markDirty(true);
+            renderPhotoGrid(document.getElementById('moment-photo-list'), state.moment.photos, 'moment');
             showStatus(`已加入 ${files.length} 張 Moment 照片。`);
         });
+        document.getElementById('scan-moment-folder-btn').addEventListener('click', () => {
+            scanAndImportLegacyFolder('moment', false);
+        });
 
-        // ==========================================
-        // 啟動檢查：自動登入 / 短密碼鎖定 / 首次登入
-        // ==========================================
+        // 啟動檢查
         (async function bootGate() {
             const vault = readVault();
             if (vault) {
                 document.getElementById('gh-owner').value = vault.owner || 'seanmendes9066';
                 document.getElementById('gh-repo').value = vault.repo || 'sun-of-beach-photography';
                 document.getElementById('gh-branch').value = vault.branch || 'main';
-
                 if (vault.autoLogin && vault.plainToken) {
                     tokenLoginForm.style.display = 'none';
                     pinUnlockForm.style.display = 'none';
@@ -1603,21 +2163,12 @@
                         await verifyAndEnterStudio(vault.owner, vault.repo, vault.branch, vault.plainToken);
                         return;
                     } catch (err) {
-                        if (vault.encrypted) {
-                            showPinMode();
-                            setGateMsg('自動連線失敗，請輸入短密碼或重新登入。', true);
-                        } else {
-                            showTokenMode(false);
-                            setGateMsg('自動連線失敗，請重新輸入 Token。', true);
-                        }
+                        if (vault.encrypted) { showPinMode(); setGateMsg('自動連線失敗，請輸入短密碼或重新登入。', true); }
+                        else { showTokenMode(false); setGateMsg('自動連線失敗，請重新輸入 Token。', true); }
                         return;
                     }
                 }
-
-                if (vault.encrypted) {
-                    showPinMode();
-                    return;
-                }
+                if (vault.encrypted) { showPinMode(); return; }
             }
             showTokenMode(false);
         })();
