@@ -1,8 +1,8 @@
 {
   "people": {
-    "cover": "./images/people/people (3).jpg",
-    "coverFocal": "50% 35%",
-    "titleEn": "People",
+    "cover": "images/people/people (25).JPG",
+    "coverFocal": "50% 65%",
+    "titleEn": "Presence",
     "titleZh": "人物與凝視",
     "descEn": "A curated collection of portraits where quiet light, manual focus, and unhurried presence come together.",
     "descZh": "在手動對焦的微弱阻力裡，留住快門落下前那場安靜的對望與真實溫度。",
@@ -13,7 +13,7 @@
   "things": {
     "cover": "./images/things/things (13).JPG",
     "coverFocal": "50% 67%",
-    "titleEn": "Things",
+    "titleEn": "Stillness",
     "titleZh": "靜物與光影",
     "descEn": "Everyday objects held in fading light—examining texture, stillness, and silent geometry.",
     "descZh": "凝視日常器物在微光中的肌理與輪廓，捕捉時間靜止的片刻。",
@@ -74,12 +74,48 @@
   "place": {
     "cover": "./images/place/place (2).JPG",
     "coverFocal": "50% 50%",
-    "titleEn": "Place",
+    "titleEn": "Horizon",
     "titleZh": "風景與海界",
-    "descEn": "Where human structures dissolve into open water, coastal dusk, and shifting horizons.",
-    "descZh": "當人造幾何線條消融於開闊海面，記錄暮色與潮汐之間的脆弱邊界。",
+    "descEn": "Where crafted geometry dissolves into open sea, holding the fragile edge between the wild and the human",
+    "descZh": "當人造幾何線條消融於開闊海面，記錄自然與人性之間的脆弱邊界。",
     "useLegacyFolder": true,
     "legacyCount": 30,
-    "photos": []
+    "photos": [
+      {
+        "image": "./images/cms/place-1796800534732-zcaf.webp",
+        "captionEn": "PLACE · NEW PLATE",
+        "captionZh": "風景 · 新圖錄",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/cms/place-1796800535165-ucky.webp",
+        "captionEn": "PLACE · NEW PLATE",
+        "captionZh": "風景 · 新圖錄",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/cms/place-1796800534381-r7ne.webp",
+        "captionEn": "PLACE · NEW PLATE",
+        "captionZh": "風景 · 新圖錄",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/cms/place-1796800533996-8b73.webp",
+        "captionEn": "PLACE · NEW PLATE",
+        "captionZh": "風景 · 新圖錄",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/cms/place-1796800535529-v65n.webp",
+        "captionEn": "PLACE · NEW PLATE",
+        "captionZh": "風景 · 新圖錄",
+        "metaEn": "",
+        "metaZh": ""
+      }
+    ]
   }
 }
