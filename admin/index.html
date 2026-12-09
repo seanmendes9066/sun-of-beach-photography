@@ -10,16 +10,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0e0f12;
-            --panel: #16181d;
-            --panel-2: #1d2027;
+            --bg: #0b0c0e;
+            --panel: #14161b;
+            --panel-2: #1b1e25;
             --border: rgba(245, 240, 225, 0.12);
             --text: #f5f0e1;
-            --muted: rgba(245, 240, 225, 0.62);
+            --muted: rgba(245, 240, 225, 0.6);
             --gold: #d4af63;
-            --gold-dim: rgba(212, 175, 99, 0.18);
+            --gold-hover: #e3c17a;
+            --gold-dim: rgba(212, 175, 99, 0.16);
             --danger: #e06c6c;
-            --ok: #6bc48d;
+            --ok: #5ec285;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -28,15 +29,198 @@
             font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
             line-height: 1.6;
             min-height: 100vh;
+            overflow-x: hidden;
         }
+
+        /* ==========================================
+           全屏黑金工作室登入門（未驗證前完全遮蔽工作區）
+           ========================================== */
+        #login-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background:
+                radial-gradient(ellipse 70% 55% at 50% 35%, rgba(212, 175, 99, 0.09) 0%, rgba(11, 12, 14, 0.96) 65%, #08090b 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #login-gate.unlocked {
+            opacity: 0;
+            transform: translateY(-14px);
+            pointer-events: none;
+        }
+        .gate-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(20, 22, 27, 0.92);
+            border: 1px solid rgba(212, 175, 99, 0.24);
+            border-radius: 18px;
+            padding: 36px 30px 30px 30px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.03);
+            text-align: center;
+        }
+        .gate-emblem {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            margin: 0 auto 16px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 99, 0.28);
+        }
+        .gate-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .gate-sub {
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 26px;
+        }
+        .gate-form {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .gate-field label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+            letter-spacing: 0.05em;
+        }
+        .gate-input {
+            width: 100%;
+            background: #0b0c0e;
+            color: var(--text);
+            border: 1px solid rgba(245, 240, 225, 0.16);
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .gate-input:focus { border-color: var(--gold); }
+
+        .gate-check {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            cursor: pointer;
+            user-select: none;
+            margin-top: 2px;
+        }
+        .gate-check input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+        .gate-submit {
+            width: 100%;
+            background: var(--gold);
+            color: #111215;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .gate-submit:hover:not(:disabled) { background: var(--gold-hover); }
+        .gate-submit:active:not(:disabled) { transform: scale(0.99); }
+        .gate-submit:disabled { opacity: 0.55; cursor: wait; }
+
+        .gate-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(245, 240, 225, 0.08);
+            font-size: 0.75rem;
+        }
+        .gate-link-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.75rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .gate-link-btn:hover { color: var(--gold); }
+
+        .gate-advanced {
+            display: none;
+            background: rgba(11, 12, 14, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            gap: 10px;
+            flex-direction: column;
+        }
+        .gate-advanced.open { display: flex; }
+
+        .gate-msg {
+            margin-top: 12px;
+            font-size: 0.78rem;
+            min-height: 20px;
+            color: var(--gold);
+        }
+        .gate-msg.error { color: var(--danger); }
+
+        .auto-loading-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0 6px 0;
+        }
+        .spinner {
+            width: 28px;
+            height: 28px;
+            border: 2px solid rgba(212, 175, 99, 0.22);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ==========================================
+           清爽工作室主畫面（未解鎖前完全隱藏）
+           ========================================== */
+        #studio-app { display: none; }
+        #studio-app.ready { display: block; }
+
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(14, 15, 18, 0.92);
-            backdrop-filter: blur(12px);
+            background: rgba(11, 12, 14, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
-            padding: 14px 24px;
+            padding: 13px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -49,23 +233,35 @@
             gap: 12px;
         }
         .brand img {
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
         .brand h1 {
             font-family: 'Playfair Display', serif;
             font-size: 1.15rem;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.18em;
             font-weight: 500;
         }
-        .brand span {
+        .conn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
             font-size: 0.72rem;
-            color: var(--gold);
-            letter-spacing: 0.12em;
-            border: 1px solid var(--gold-dim);
-            padding: 2px 8px;
+            color: var(--muted);
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
             border-radius: 999px;
+            letter-spacing: 0.04em;
+        }
+        .conn-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--ok);
+            box-shadow: 0 0 8px rgba(94, 194, 133, 0.7);
         }
         .header-actions {
             display: flex;
@@ -77,9 +273,10 @@
             background: var(--panel-2);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 8px 16px;
+            padding: 8px 15px;
             border-radius: 8px;
-            font-size: 0.82rem;
+            font-family: inherit;
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -95,30 +292,24 @@
             color: #111215;
             border-color: var(--gold);
         }
-        .btn-gold:hover:not(:disabled) { background: #e3c078; color: #111215; }
-        .btn-danger { color: var(--danger); border-color: rgba(224, 108, 108, 0.3); }
-        .btn-danger:hover { background: rgba(224, 108, 108, 0.14); border-color: var(--danger); }
+        .btn-gold:hover:not(:disabled) { background: var(--gold-hover); color: #111215; }
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+        }
+        .btn-ghost:hover { color: var(--danger); border-color: rgba(224, 108, 108, 0.45); }
 
         .container {
             max-width: 1240px;
             margin: 0 auto;
-            padding: 24px 20px 80px 20px;
+            padding: 26px 20px 88px 20px;
         }
-        .auth-card, .section-card {
+        .section-card {
             background: var(--panel);
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 22px;
             margin-bottom: 22px;
-        }
-        .auth-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 120px 1.6fr auto;
-            gap: 12px;
-            align-items: end;
-        }
-        @media (max-width: 900px) {
-            .auth-grid { grid-template-columns: 1fr; }
         }
         label {
             display: block;
@@ -144,7 +335,7 @@
         .tabs {
             display: flex;
             gap: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             flex-wrap: wrap;
         }
         .tab-btn {
@@ -153,10 +344,13 @@
             border: 1px solid var(--border);
             padding: 10px 18px;
             border-radius: 999px;
+            font-family: inherit;
             font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
+        .tab-btn:hover { color: var(--text); border-color: rgba(212, 175, 99, 0.4); }
         .tab-btn.active {
             background: var(--gold);
             color: #111215;
@@ -285,206 +479,267 @@
     </style>
 </head>
 <body>
-    <header>
-        <div class="brand">
-            <img src="../favicon.png" alt="TAIHAI">
-            <h1>TAIHAI STUDIO</h1>
-            <span>CMS</span>
-        </div>
-        <div class="header-actions">
-            <a href="../index.html" target="_blank" class="btn">預覽前台網站 ↗</a>
-            <button id="publish-btn" class="btn btn-gold" disabled>發布更新至 GitHub（單次 Commit）</button>
-        </div>
-    </header>
 
-    <div class="container">
-        <!-- GitHub 連線設定 -->
-        <div class="auth-card">
-            <h2 class="card-title">1. GitHub 儲存庫連線</h2>
-            <div class="auth-grid">
-                <div>
-                    <label>GitHub 帳號 (Owner)</label>
-                    <input type="text" id="gh-owner" value="seanmendes9066">
-                </div>
-                <div>
-                    <label>儲存庫名稱 (Repo)</label>
-                    <input type="text" id="gh-repo" value="sun-of-beach-photography">
-                </div>
-                <div>
-                    <label>分支 (Branch)</label>
-                    <input type="text" id="gh-branch" value="main">
-                </div>
-                <div>
-                    <label>GitHub Personal Access Token（僅存於本機瀏覽器）</label>
-                    <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx 或 github_pat_xxxx">
-                </div>
-                <div>
-                    <button id="connect-btn" class="btn btn-gold">連線並載入資料</button>
-                </div>
-            </div>
-            <p class="hint" id="conn-hint">輸入具 repo 或 Contents 讀寫權限的 Token 後點擊「連線並載入資料」，即可開始管理照片與文稿。</p>
-        </div>
+    <!-- ==========================================
+         黑金暗房登入門（Login Gate）
+         ========================================== -->
+    <div id="login-gate">
+        <div class="gate-card">
+            <img src="../favicon.png" alt="TAIHAI Cyclops" class="gate-emblem">
+            <h1 class="gate-title">TAIHAI STUDIO</h1>
+            <p class="gate-sub">Curation &amp; Archive Gate</p>
 
-        <!-- 管理分頁 -->
-        <div class="tabs">
-            <button class="tab-btn active" data-tab="tab-home">首頁與雙幕敘事</button>
-            <button class="tab-btn" data-tab="tab-people">People 人物</button>
-            <button class="tab-btn" data-tab="tab-things">Things 靜物</button>
-            <button class="tab-btn" data-tab="tab-place">Place 風景</button>
-            <button class="tab-btn" data-tab="tab-moment">Moment 瞬間流動</button>
-            <button class="tab-btn" data-tab="tab-about">About 宣言與聯絡</button>
-        </div>
-
-        <!-- 首頁 -->
-        <div id="tab-home" class="tab-pane active">
-            <div class="section-card">
-                <h2 class="card-title">首頁主封面與裁切焦點</h2>
-                <div class="grid-2">
-                    <div>
-                        <label>封面圖片路徑或上傳新封面（自動轉 WebP）</label>
-                        <input type="text" id="home-hero-img">
-                        <div style="margin-top:8px;">
-                            <input type="file" id="upload-home-hero" accept="image/*">
-                        </div>
-                        <label style="margin-top:12px;">焦點座標（點擊右側預覽圖可調整）</label>
-                        <input type="text" id="home-hero-focal">
-                    </div>
-                    <div>
-                        <label>點擊圖片設定視線焦點</label>
-                        <div class="focal-box" id="focal-box-hero">
-                            <img id="preview-home-hero" src="../hero-bridge.jpg" alt="Hero Preview">
-                            <div class="focal-dot" id="dot-home-hero"></div>
-                        </div>
-                    </div>
-                </div>
+            <!-- 自動連線過場 -->
+            <div id="auto-loading-box" class="auto-loading-box">
+                <div class="spinner"></div>
+                <p style="font-size:0.84rem; color:var(--text);">正在驗證工作室金鑰並載入檔案館...</p>
             </div>
 
-            <div class="section-card">
-                <h2 class="card-title">第 1 幕敘事（Act 01）</h2>
-                <div class="grid-2">
-                    <div>
-                        <label>圖片路徑</label>
-                        <input type="text" id="act1-image">
-                        <input type="file" id="upload-act1" accept="image/*" style="margin-top:8px;">
-                        <label style="margin-top:10px;">圖錄編號（英 / 中）</label>
-                        <div class="grid-2">
-                            <input type="text" id="act1-plateEn" placeholder="FIG. 01 ...">
-                            <input type="text" id="act1-plateZh" placeholder="圖錄 01 ...">
-                        </div>
-                    </div>
-                    <div>
-                        <label>標題（英 / 中，支援換行）</label>
-                        <div class="grid-2">
-                            <textarea id="act1-titleEn"></textarea>
-                            <textarea id="act1-titleZh"></textarea>
-                        </div>
-                        <label style="margin-top:10px;">內文（英 / 中）</label>
-                        <div class="grid-2">
-                            <textarea id="act1-proseEn"></textarea>
-                            <textarea id="act1-proseZh"></textarea>
-                        </div>
-                    </div>
+            <!-- 1. 短密碼快速解鎖表單（若已在本機設定短密碼且登出鎖定時顯示） -->
+            <form id="pin-unlock-form" class="gate-form" style="display:none;">
+                <div class="gate-field">
+                    <label for="pin-unlock-input">工作室短密碼（解鎖已綁定的金鑰）</label>
+                    <input type="password" id="pin-unlock-input" class="gate-input" placeholder="輸入自訂短密碼..." autocomplete="current-password">
                 </div>
-            </div>
+                <label class="gate-check">
+                    <input type="checkbox" id="pin-remember-auto" checked>
+                    <span>記住此裝置（下次進入免輸入直接開啟）</span>
+                </label>
+                <button type="submit" id="pin-unlock-btn" class="gate-submit">解鎖並進入工作台</button>
+                <div class="gate-links">
+                    <button type="button" id="switch-to-token-btn" class="gate-link-btn">改用 GitHub Token 登入</button>
+                    <button type="button" id="wipe-vault-btn" class="gate-link-btn" style="color:var(--danger);">清除本機金鑰</button>
+                </div>
+            </form>
 
-            <div class="section-card">
-                <h2 class="card-title">第 2 幕敘事（Act 02）</h2>
-                <div class="grid-2">
+            <!-- 2. GitHub Token 首次綁定 / 新裝置登入表單 -->
+            <form id="token-login-form" class="gate-form">
+                <div class="gate-field">
+                    <label for="gate-token">Studio Passkey（GitHub Personal Access Token）</label>
+                    <input type="password" id="gate-token" class="gate-input" placeholder="github_pat_xxxx 或 ghp_xxxx" autocomplete="off">
+                </div>
+
+                <div class="gate-field">
+                    <label for="gate-pin-setup">設定工作室短密碼（選填，登出後可用短密碼免找 Token 解鎖）</label>
+                    <input type="password" id="gate-pin-setup" class="gate-input" placeholder="例如 4～12 位數字或英數（留空則僅用 Token）" autocomplete="new-password">
+                </div>
+
+                <label class="gate-check">
+                    <input type="checkbox" id="gate-remember" checked>
+                    <span>記住此裝置（常用電腦／手機下次自動進入）</span>
+                </label>
+
+                <div>
+                    <button type="button" id="toggle-adv-btn" class="gate-link-btn" style="text-decoration:none; color:var(--muted);">⚙ 儲存庫與分支設定 (seanmendes9066 / main)</button>
+                </div>
+                <div id="gate-advanced" class="gate-advanced">
                     <div>
-                        <label>圖片路徑</label>
-                        <input type="text" id="act2-image">
-                        <input type="file" id="upload-act2" accept="image/*" style="margin-top:8px;">
-                        <label style="margin-top:10px;">圖錄編號（英 / 中）</label>
-                        <div class="grid-2">
-                            <input type="text" id="act2-plateEn">
-                            <input type="text" id="act2-plateZh">
-                        </div>
+                        <label>GitHub 帳號 (Owner)</label>
+                        <input type="text" id="gh-owner" value="seanmendes9066">
                     </div>
                     <div>
-                        <label>標題（英 / 中）</label>
-                        <div class="grid-2">
-                            <textarea id="act2-titleEn"></textarea>
-                            <textarea id="act2-titleZh"></textarea>
-                        </div>
-                        <label style="margin-top:10px;">內文（英 / 中）</label>
-                        <div class="grid-2">
-                            <textarea id="act2-proseEn"></textarea>
-                            <textarea id="act2-proseZh"></textarea>
-                        </div>
+                        <label>儲存庫名稱 (Repo)</label>
+                        <input type="text" id="gh-repo" value="sun-of-beach-photography">
+                    </div>
+                    <div>
+                        <label>分支 (Branch)</label>
+                        <input type="text" id="gh-branch" value="main">
                     </div>
                 </div>
-            </div>
+
+                <button type="submit" id="token-login-btn" class="gate-submit">進入工作室</button>
+
+                <div id="back-to-pin-row" class="gate-links" style="display:none; justify-content:center;">
+                    <button type="button" id="back-to-pin-btn" class="gate-link-btn">← 返回使用短密碼解鎖</button>
+                </div>
+            </form>
+
+            <p id="gate-msg" class="gate-msg"></p>
         </div>
+    </div>
 
-        <!-- 三大分類動態容器 -->
-        <div id="tab-people" class="tab-pane"></div>
-        <div id="tab-things" class="tab-pane"></div>
-        <div id="tab-place" class="tab-pane"></div>
-
-        <!-- Moment -->
-        <div id="tab-moment" class="tab-pane">
-            <div class="section-card">
-                <h2 class="card-title">Moment 3D 畫廊中央標語與作品</h2>
-                <div class="grid-2">
-                    <div>
-                        <label>英文標語（上 / 下）</label>
-                        <div class="grid-2">
-                            <input type="text" id="moment-topEn">
-                            <input type="text" id="moment-bottomEn">
-                        </div>
-                    </div>
-                    <div>
-                        <label>中文標語（上 / 下）</label>
-                        <div class="grid-2">
-                            <input type="text" id="moment-topZh">
-                            <input type="text" id="moment-bottomZh">
-                        </div>
-                    </div>
-                </div>
-                <div style="margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                    <label class="btn btn-gold" style="margin:0; cursor:pointer;">
-                        + 批次上傳 Moment 照片（自動轉 WebP）
-                        <input type="file" id="upload-moment-photos" accept="image/*" multiple style="display:none;">
-                    </label>
-                    <span class="hint">可拖曳卡片調整旋轉順序，並填寫燈箱顯示的攝影師視角筆記。</span>
-                </div>
-                <div class="photo-list" id="moment-photo-list"></div>
+    <!-- ==========================================
+         清爽工作區（驗證通過後才顯示）
+         ========================================== -->
+    <div id="studio-app">
+        <header>
+            <div class="brand">
+                <img src="../favicon.png" alt="TAIHAI">
+                <h1>TAIHAI STUDIO</h1>
+                <span class="conn-pill" id="conn-pill">
+                    <span class="conn-dot"></span>
+                    <span id="conn-label">已連線 · main</span>
+                </span>
             </div>
-        </div>
+            <div class="header-actions">
+                <a href="../index.html" target="_blank" class="btn">預覽前台 ↗</a>
+                <button type="button" id="logout-btn" class="btn btn-ghost">鎖定 / 登出</button>
+                <button type="button" id="publish-btn" class="btn btn-gold">發布更新至 GitHub（單次 Commit）</button>
+            </div>
+        </header>
 
-        <!-- About -->
-        <div id="tab-about" class="tab-pane">
-            <div class="section-card">
-                <h2 class="card-title">第 3 幕品牌宣言與聯絡方式</h2>
-                <div class="grid-2">
-                    <div>
-                        <label>個人形象照路徑與焦點</label>
-                        <input type="text" id="about-avatar">
-                        <input type="file" id="upload-about-avatar" accept="image/*" style="margin-top:8px;">
-                        <input type="text" id="about-avatarFocal" style="margin-top:8px;">
-                        <div class="focal-box" id="focal-box-about">
-                            <img id="preview-about-avatar" src="../images/people/people (4).jpg" alt="Avatar">
-                            <div class="focal-dot" id="dot-about-avatar"></div>
+        <div class="container">
+            <!-- 管理分頁 -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tab-home">首頁與雙幕敘事</button>
+                <button class="tab-btn" data-tab="tab-people">People 人物</button>
+                <button class="tab-btn" data-tab="tab-things">Things 靜物</button>
+                <button class="tab-btn" data-tab="tab-place">Place 風景</button>
+                <button class="tab-btn" data-tab="tab-moment">Moment 瞬間流動</button>
+                <button class="tab-btn" data-tab="tab-about">About 宣言與聯絡</button>
+            </div>
+
+            <!-- 首頁 -->
+            <div id="tab-home" class="tab-pane active">
+                <div class="section-card">
+                    <h2 class="card-title">首頁主封面與裁切焦點</h2>
+                    <div class="grid-2">
+                        <div>
+                            <label>封面圖片路徑或上傳新封面（自動轉 WebP）</label>
+                            <input type="text" id="home-hero-img">
+                            <div style="margin-top:8px;">
+                                <input type="file" id="upload-home-hero" accept="image/*">
+                            </div>
+                            <label style="margin-top:12px;">焦點座標（點擊右側預覽圖可調整）</label>
+                            <input type="text" id="home-hero-focal">
+                        </div>
+                        <div>
+                            <label>點擊圖片設定視線焦點</label>
+                            <div class="focal-box" id="focal-box-hero">
+                                <img id="preview-home-hero" src="../hero-bridge.jpg" alt="Hero Preview">
+                                <div class="focal-dot" id="dot-home-hero"></div>
+                            </div>
                         </div>
                     </div>
-                    <div>
-                        <label>主標題（英 / 中）</label>
-                        <div class="grid-2">
-                            <input type="text" id="about-titleEn">
-                            <input type="text" id="about-titleZh">
+                </div>
+
+                <div class="section-card">
+                    <h2 class="card-title">第 1 幕敘事（Act 01）</h2>
+                    <div class="grid-2">
+                        <div>
+                            <label>圖片路徑</label>
+                            <input type="text" id="act1-image">
+                            <input type="file" id="upload-act1" accept="image/*" style="margin-top:8px;">
+                            <label style="margin-top:10px;">圖錄編號（英 / 中）</label>
+                            <div class="grid-2">
+                                <input type="text" id="act1-plateEn" placeholder="FIG. 01 ...">
+                                <input type="text" id="act1-plateZh" placeholder="圖錄 01 ...">
+                            </div>
                         </div>
-                        <label style="margin-top:10px;">宣言內文（英 / 中）</label>
-                        <div class="grid-2">
-                            <textarea id="about-bodyEn"></textarea>
-                            <textarea id="about-bodyZh"></textarea>
+                        <div>
+                            <label>標題（英 / 中，支援換行）</label>
+                            <div class="grid-2">
+                                <textarea id="act1-titleEn"></textarea>
+                                <textarea id="act1-titleZh"></textarea>
+                            </div>
+                            <label style="margin-top:10px;">內文（英 / 中）</label>
+                            <div class="grid-2">
+                                <textarea id="act1-proseEn"></textarea>
+                                <textarea id="act1-proseZh"></textarea>
+                            </div>
                         </div>
-                        <label style="margin-top:10px;">Instagram 帳號與網址</label>
-                        <div class="grid-2">
-                            <input type="text" id="about-igHandle">
-                            <input type="text" id="about-igUrl">
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2 class="card-title">第 2 幕敘事（Act 02）</h2>
+                    <div class="grid-2">
+                        <div>
+                            <label>圖片路徑</label>
+                            <input type="text" id="act2-image">
+                            <input type="file" id="upload-act2" accept="image/*" style="margin-top:8px;">
+                            <label style="margin-top:10px;">圖錄編號（英 / 中）</label>
+                            <div class="grid-2">
+                                <input type="text" id="act2-plateEn">
+                                <input type="text" id="act2-plateZh">
+                            </div>
                         </div>
-                        <label style="margin-top:10px;">聯絡信箱</label>
-                        <input type="text" id="about-email">
+                        <div>
+                            <label>標題（英 / 中）</label>
+                            <div class="grid-2">
+                                <textarea id="act2-titleEn"></textarea>
+                                <textarea id="act2-titleZh"></textarea>
+                            </div>
+                            <label style="margin-top:10px;">內文（英 / 中）</label>
+                            <div class="grid-2">
+                                <textarea id="act2-proseEn"></textarea>
+                                <textarea id="act2-proseZh"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 三大分類動態容器 -->
+            <div id="tab-people" class="tab-pane"></div>
+            <div id="tab-things" class="tab-pane"></div>
+            <div id="tab-place" class="tab-pane"></div>
+
+            <!-- Moment -->
+            <div id="tab-moment" class="tab-pane">
+                <div class="section-card">
+                    <h2 class="card-title">Moment 3D 畫廊中央標語與作品</h2>
+                    <div class="grid-2">
+                        <div>
+                            <label>英文標語（上 / 下）</label>
+                            <div class="grid-2">
+                                <input type="text" id="moment-topEn">
+                                <input type="text" id="moment-bottomEn">
+                            </div>
+                        </div>
+                        <div>
+                            <label>中文標語（上 / 下）</label>
+                            <div class="grid-2">
+                                <input type="text" id="moment-topZh">
+                                <input type="text" id="moment-bottomZh">
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                        <label class="btn btn-gold" style="margin:0; cursor:pointer;">
+                            + 批次上傳 Moment 照片（自動轉 WebP）
+                            <input type="file" id="upload-moment-photos" accept="image/*" multiple style="display:none;">
+                        </label>
+                        <span class="hint">可拖曳卡片調整旋轉順序，並填寫燈箱顯示的攝影師視角筆記。</span>
+                    </div>
+                    <div class="photo-list" id="moment-photo-list"></div>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div id="tab-about" class="tab-pane">
+                <div class="section-card">
+                    <h2 class="card-title">第 3 幕品牌宣言與聯絡方式</h2>
+                    <div class="grid-2">
+                        <div>
+                            <label>個人形象照路徑與焦點</label>
+                            <input type="text" id="about-avatar">
+                            <input type="file" id="upload-about-avatar" accept="image/*" style="margin-top:8px;">
+                            <input type="text" id="about-avatarFocal" style="margin-top:8px;">
+                            <div class="focal-box" id="focal-box-about">
+                                <img id="preview-about-avatar" src="../images/people/people (4).jpg" alt="Avatar">
+                                <div class="focal-dot" id="dot-about-avatar"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <label>主標題（英 / 中）</label>
+                            <div class="grid-2">
+                                <input type="text" id="about-titleEn">
+                                <input type="text" id="about-titleZh">
+                            </div>
+                            <label style="margin-top:10px;">宣言內文（英 / 中）</label>
+                            <div class="grid-2">
+                                <textarea id="about-bodyEn"></textarea>
+                                <textarea id="about-bodyZh"></textarea>
+                            </div>
+                            <label style="margin-top:10px;">Instagram 帳號與網址</label>
+                            <div class="grid-2">
+                                <input type="text" id="about-igHandle">
+                                <input type="text" id="about-igUrl">
+                            </div>
+                            <label style="margin-top:10px;">聯絡信箱</label>
+                            <input type="text" id="about-email">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -588,9 +843,101 @@
         };
 
         let state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-        const pendingUploads = new Map(); // repoPath -> base64 string (without prefix)
-        const previewUrls = new Map();    // "./images/..." -> objectURL
+        const pendingUploads = new Map();
+        const previewUrls = new Map();
 
+        let activeSession = {
+            owner: 'seanmendes9066',
+            repo: 'sun-of-beach-photography',
+            branch: 'main',
+            token: ''
+        };
+
+        // ==========================================
+        // Web Crypto API：以自訂短密碼加密/解密 Token 存於本機
+        // ==========================================
+        const VAULT_KEY = 'taihai_studio_vault_v2';
+
+        function bytesToB64(bytes) {
+            let bin = '';
+            bytes.forEach(b => { bin += String.fromCharCode(b); });
+            return btoa(bin);
+        }
+
+        function b64ToBytes(b64) {
+            const bin = atob(b64);
+            return Uint8Array.from(bin, c => c.charCodeAt(0));
+        }
+
+        async function deriveAesKey(pin, saltBytes) {
+            const enc = new TextEncoder();
+            const baseKey = await crypto.subtle.importKey(
+                'raw',
+                enc.encode(pin),
+                'PBKDF2',
+                false,
+                ['deriveKey']
+            );
+            return crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+                baseKey,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+        }
+
+        async function encryptTokenWithPin(token, pin) {
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const key = await deriveAesKey(pin, salt);
+            const enc = new TextEncoder();
+            const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(token));
+            return {
+                salt: bytesToB64(salt),
+                iv: bytesToB64(iv),
+                cipher: bytesToB64(new Uint8Array(cipher))
+            };
+        }
+
+        async function decryptTokenWithPin(vaultObj, pin) {
+            const salt = b64ToBytes(vaultObj.salt);
+            const iv = b64ToBytes(vaultObj.iv);
+            const cipher = b64ToBytes(vaultObj.cipher);
+            const key = await deriveAesKey(pin, salt);
+            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+            return new TextDecoder().decode(plainBuf);
+        }
+
+        function readVault() {
+            try {
+                const legacy = JSON.parse(localStorage.getItem('taihai_gh_cfg') || 'null');
+                const v = JSON.parse(localStorage.getItem(VAULT_KEY) || 'null');
+                if (v) return v;
+                if (legacy && legacy.token) {
+                    return {
+                        owner: legacy.owner || 'seanmendes9066',
+                        repo: legacy.repo || 'sun-of-beach-photography',
+                        branch: legacy.branch || 'main',
+                        autoLogin: true,
+                        plainToken: legacy.token,
+                        encrypted: null
+                    };
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function writeVault(vaultData) {
+            try {
+                localStorage.setItem(VAULT_KEY, JSON.stringify(vaultData));
+                localStorage.removeItem('taihai_gh_cfg');
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 狀態提示與工具
+        // ==========================================
         function showStatus(msg, duration = 3500) {
             const el = document.getElementById('status-bar');
             el.textContent = msg;
@@ -599,6 +946,12 @@
                 clearTimeout(el._t);
                 el._t = setTimeout(() => el.classList.remove('show'), duration);
             }
+        }
+
+        function setGateMsg(msg, isError = false) {
+            const el = document.getElementById('gate-msg');
+            el.textContent = msg || '';
+            el.classList.toggle('error', Boolean(isError));
         }
 
         function resolvePreviewSrc(p) {
@@ -671,7 +1024,7 @@
             });
         }
 
-        function renderPhotoGrid(containerEl, list, onUpdate) {
+        function renderPhotoGrid(containerEl, list) {
             containerEl.innerHTML = '';
             let dragIdx = null;
 
@@ -689,7 +1042,7 @@
                     const moved = list.splice(dragIdx, 1)[0];
                     list.splice(idx, 0, moved);
                     dragIdx = null;
-                    renderPhotoGrid(containerEl, list, onUpdate);
+                    renderPhotoGrid(containerEl, list);
                 });
 
                 card.innerHTML = `
@@ -708,7 +1061,7 @@
 
                 card.querySelector('.photo-del').addEventListener('click', () => {
                     list.splice(idx, 1);
-                    renderPhotoGrid(containerEl, list, onUpdate);
+                    renderPhotoGrid(containerEl, list);
                 });
 
                 card.querySelectorAll('input[data-k]').forEach(inp => {
@@ -830,7 +1183,6 @@
         }
 
         function hydrateFormFromState() {
-            // Home
             document.getElementById('home-hero-img').value = state.home.heroImage || '';
             document.getElementById('home-hero-focal').value = state.home.heroFocal || '50% 55%';
             document.getElementById('preview-home-hero').src = resolvePreviewSrc(state.home.heroImage);
@@ -847,19 +1199,16 @@
                 document.getElementById(`${act}-proseZh`).value = d.proseZh || '';
             });
 
-            // Categories
             buildCategoryPane('people', '人物');
             buildCategoryPane('things', '靜物');
             buildCategoryPane('place', '風景');
 
-            // Moment
             document.getElementById('moment-topEn').value = state.moment.headlineTopEn || '';
             document.getElementById('moment-bottomEn').value = state.moment.headlineBottomEn || '';
             document.getElementById('moment-topZh').value = state.moment.headlineTopZh || '';
             document.getElementById('moment-bottomZh').value = state.moment.headlineBottomZh || '';
             renderPhotoGrid(document.getElementById('moment-photo-list'), state.moment.photos);
 
-            // About
             const ab = state.about;
             document.getElementById('about-avatar').value = ab.avatar || '';
             document.getElementById('about-avatarFocal').value = ab.avatarFocal || '50% 30%';
@@ -903,10 +1252,11 @@
             state.about.email = document.getElementById('about-email').value.trim();
         }
 
+        // ==========================================
+        // GitHub API 讀寫與登入驗證
+        // ==========================================
         async function ghApi(path, opts = {}) {
-            const owner = document.getElementById('gh-owner').value.trim();
-            const repo = document.getElementById('gh-repo').value.trim();
-            const token = document.getElementById('gh-token').value.trim();
+            const { owner, repo, token } = activeSession;
             const res = await fetch(`https://api.github.com/repos/${owner}/${repo}${path}`, {
                 ...opts,
                 headers: {
@@ -918,15 +1268,14 @@
             });
             if (!res.ok) {
                 const errText = await res.text();
-                throw new Error(`GitHub API ${res.status}: ${errText}`);
+                throw new Error(`HTTP ${res.status}: ${errText}`);
             }
             return res.json();
         }
 
         async function fetchExistingJson(repoPath) {
-            const branch = document.getElementById('gh-branch').value.trim() || 'main';
             try {
-                const data = await ghApi(`/contents/${repoPath}?ref=${encodeURIComponent(branch)}`);
+                const data = await ghApi(`/contents/${repoPath}?ref=${encodeURIComponent(activeSession.branch)}`);
                 const binary = atob(data.content.replace(/\n/g, ''));
                 const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
                 return JSON.parse(new TextDecoder().decode(bytes));
@@ -935,46 +1284,202 @@
             }
         }
 
-        document.getElementById('connect-btn').addEventListener('click', async () => {
-            const owner = document.getElementById('gh-owner').value.trim();
-            const repo = document.getElementById('gh-repo').value.trim();
-            const branch = document.getElementById('gh-branch').value.trim() || 'main';
-            const token = document.getElementById('gh-token').value.trim();
-            if (!token) { showStatus('請先輸入 GitHub Personal Access Token'); return; }
+        async function verifyAndEnterStudio(owner, repo, branch, token) {
+            activeSession = { owner, repo, branch, token };
+            const repoInfo = await ghApi('');
+            if (repoInfo.permissions && repoInfo.permissions.push === false) {
+                throw new Error('此 Token 僅有唯讀權限，請勾選 Contents Read & Write 權限。');
+            }
 
-            try { localStorage.setItem('taihai_gh_cfg', JSON.stringify({ owner, repo, branch, token })); } catch (e) {}
-            showStatus('正在連線 GitHub 並讀取現有資料...', 0);
+            const [home, galleries, moment, about] = await Promise.all([
+                fetchExistingJson('data/home.json'),
+                fetchExistingJson('data/galleries.json'),
+                fetchExistingJson('data/moment.json'),
+                fetchExistingJson('data/about.json')
+            ]);
+
+            if (home) {
+                state.home = {
+                    ...state.home,
+                    ...home,
+                    act1: { ...state.home.act1, ...(home.act1 || {}) },
+                    act2: { ...state.home.act2, ...(home.act2 || {}) }
+                };
+            }
+            if (galleries) {
+                ['people', 'things', 'place'].forEach(k => {
+                    if (galleries[k]) {
+                        state.galleries[k] = { ...state.galleries[k], ...galleries[k] };
+                    }
+                });
+            }
+            if (moment) state.moment = { ...state.moment, ...moment };
+            if (about) state.about = { ...state.about, ...about };
+
+            hydrateFormFromState();
+            document.getElementById('conn-label').textContent = `已連線 · ${branch}`;
+            document.getElementById('studio-app').classList.add('ready');
+            document.getElementById('login-gate').classList.add('unlocked');
+            showStatus('歡迎回來，已同步最新檔案館設定。');
+        }
+
+        // ==========================================
+        // 登入門介面控制邏輯
+        // ==========================================
+        const autoLoadingBox = document.getElementById('auto-loading-box');
+        const pinUnlockForm = document.getElementById('pin-unlock-form');
+        const tokenLoginForm = document.getElementById('token-login-form');
+
+        function showPinMode() {
+            autoLoadingBox.style.display = 'none';
+            tokenLoginForm.style.display = 'none';
+            pinUnlockForm.style.display = 'flex';
+            setGateMsg('');
+            setTimeout(() => document.getElementById('pin-unlock-input').focus(), 80);
+        }
+
+        function showTokenMode(allowBackToPin = false) {
+            autoLoadingBox.style.display = 'none';
+            pinUnlockForm.style.display = 'none';
+            tokenLoginForm.style.display = 'flex';
+            document.getElementById('back-to-pin-row').style.display = allowBackToPin ? 'flex' : 'none';
+            setGateMsg('');
+        }
+
+        document.getElementById('toggle-adv-btn').addEventListener('click', () => {
+            document.getElementById('gate-advanced').classList.toggle('open');
+        });
+
+        document.getElementById('switch-to-token-btn').addEventListener('click', () => {
+            showTokenMode(true);
+        });
+
+        document.getElementById('back-to-pin-btn').addEventListener('click', () => {
+            showPinMode();
+        });
+
+        document.getElementById('wipe-vault-btn').addEventListener('click', () => {
+            localStorage.removeItem(VAULT_KEY);
+            localStorage.removeItem('taihai_gh_cfg');
+            showTokenMode(false);
+            setGateMsg('已清除本機儲存的金鑰與密碼。');
+        });
+
+        // 1) Token 登入表單送出
+        tokenLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = document.getElementById('gate-token').value.trim();
+            const pinSetup = document.getElementById('gate-pin-setup').value.trim();
+            const remember = document.getElementById('gate-remember').checked;
+            const owner = document.getElementById('gh-owner').value.trim() || 'seanmendes9066';
+            const repo = document.getElementById('gh-repo').value.trim() || 'sun-of-beach-photography';
+            const branch = document.getElementById('gh-branch').value.trim() || 'main';
+
+            if (!token) {
+                setGateMsg('請輸入 GitHub Personal Access Token。', true);
+                return;
+            }
+
+            const btn = document.getElementById('token-login-btn');
+            btn.disabled = true;
+            setGateMsg('正在驗證金鑰並載入資料...');
 
             try {
-                await ghApi('');
-                const [home, galleries, moment, about] = await Promise.all([
-                    fetchExistingJson('data/home.json'),
-                    fetchExistingJson('data/galleries.json'),
-                    fetchExistingJson('data/moment.json'),
-                    fetchExistingJson('data/about.json')
-                ]);
-                if (home) state.home = { ...state.home, ...home };
-                if (galleries) state.galleries = { ...state.galleries, ...galleries };
-                if (moment) state.moment = { ...state.moment, ...moment };
-                if (about) state.about = { ...state.about, ...about };
+                await verifyAndEnterStudio(owner, repo, branch, token);
 
-                hydrateFormFromState();
-                document.getElementById('publish-btn').disabled = false;
-                document.getElementById('conn-hint').textContent = `已連線至 ${owner}/${repo}（分支：${branch}）。修改完成後請按右上角綠色發布鈕。`;
-                showStatus('連線成功！已載入最新站點設定。');
+                const existing = readVault() || {};
+                let encryptedObj = existing.encrypted || null;
+                if (pinSetup) {
+                    encryptedObj = await encryptTokenWithPin(token, pinSetup);
+                }
+
+                if (remember || encryptedObj) {
+                    writeVault({
+                        owner,
+                        repo,
+                        branch,
+                        autoLogin: remember,
+                        plainToken: remember ? token : '',
+                        encrypted: encryptedObj
+                    });
+                } else {
+                    localStorage.removeItem(VAULT_KEY);
+                }
+                document.getElementById('gate-token').value = '';
+                document.getElementById('gate-pin-setup').value = '';
             } catch (err) {
-                showStatus('連線失敗，請檢查 Token 權限或儲存庫名稱：' + err.message, 6000);
+                setGateMsg('驗證失敗：' + err.message, true);
+            } finally {
+                btn.disabled = false;
             }
         });
 
+        // 2) 短密碼快速解鎖表單送出
+        pinUnlockForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pin = document.getElementById('pin-unlock-input').value.trim();
+            const keepAuto = document.getElementById('pin-remember-auto').checked;
+            const vault = readVault();
+
+            if (!vault || !vault.encrypted) {
+                showTokenMode(false);
+                setGateMsg('找不到已加密的金鑰，請重新輸入 Token。', true);
+                return;
+            }
+            if (!pin) {
+                setGateMsg('請輸入自訂短密碼。', true);
+                return;
+            }
+
+            const btn = document.getElementById('pin-unlock-btn');
+            btn.disabled = true;
+            setGateMsg('正在解密金鑰並連線...');
+
+            try {
+                const token = await decryptTokenWithPin(vault.encrypted, pin);
+                await verifyAndEnterStudio(vault.owner, vault.repo, vault.branch, token);
+                writeVault({
+                    ...vault,
+                    autoLogin: keepAuto,
+                    plainToken: keepAuto ? token : ''
+                });
+                document.getElementById('pin-unlock-input').value = '';
+            } catch (err) {
+                setGateMsg('短密碼錯誤或金鑰已失效，請重試或改用 Token 登入。', true);
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // 3) 右上角「鎖定 / 登出」按鈕
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            const vault = readVault();
+            activeSession.token = '';
+            document.getElementById('studio-app').classList.remove('ready');
+            document.getElementById('login-gate').classList.remove('unlocked');
+
+            if (vault && vault.encrypted) {
+                writeVault({ ...vault, autoLogin: false, plainToken: '' });
+                showPinMode();
+                setGateMsg('已鎖定工作台。下次輸入短密碼即可解鎖。');
+            } else {
+                localStorage.removeItem(VAULT_KEY);
+                showTokenMode(false);
+                setGateMsg('已登出並清除本機金鑰。');
+            }
+        });
+
+        // ==========================================
+        // 單次 Commit 發布更新
+        // ==========================================
         document.getElementById('publish-btn').addEventListener('click', async () => {
             const btn = document.getElementById('publish-btn');
-            const branch = document.getElementById('gh-branch').value.trim() || 'main';
             btn.disabled = true;
             collectFormToState();
             showStatus('正在打包圖片與 JSON 並建立單次 Git Commit...', 0);
 
             try {
+                const branch = activeSession.branch;
                 const refData = await ghApi(`/git/ref/heads/${encodeURIComponent(branch)}`);
                 const latestCommitSha = refData.object.sha;
                 const commitData = await ghApi(`/git/commits/${latestCommitSha}`);
@@ -982,7 +1487,6 @@
 
                 const treeItems = [];
 
-                // 1. 上傳待發布 WebP 圖片 Blob
                 for (const [repoPath, base64] of pendingUploads.entries()) {
                     const blob = await ghApi('/git/blobs', {
                         method: 'POST',
@@ -991,7 +1495,6 @@
                     treeItems.push({ path: repoPath, mode: '100644', type: 'blob', sha: blob.sha });
                 }
 
-                // 2. 四份設定 JSON
                 const jsonFiles = {
                     'data/home.json': JSON.stringify(state.home, null, 2),
                     'data/galleries.json': JSON.stringify(state.galleries, null, 2),
@@ -1040,7 +1543,7 @@
             });
         });
 
-        // 單張圖片上傳綁定
+        // 單張與批次圖片上傳
         document.getElementById('upload-home-hero').addEventListener('change', async (e) => {
             if (!e.target.files[0]) return;
             const p = await compressToWebP(e.target.files[0], 'hero');
@@ -1082,17 +1585,42 @@
             showStatus(`已加入 ${files.length} 張 Moment 照片。`);
         });
 
-        // 還原儲存的連線資訊並初始化表單
-        try {
-            const saved = JSON.parse(localStorage.getItem('taihai_gh_cfg') || 'null');
-            if (saved) {
-                if (saved.owner) document.getElementById('gh-owner').value = saved.owner;
-                if (saved.repo) document.getElementById('gh-repo').value = saved.repo;
-                if (saved.branch) document.getElementById('gh-branch').value = saved.branch;
-                if (saved.token) document.getElementById('gh-token').value = saved.token;
+        // ==========================================
+        // 啟動檢查：自動登入 / 短密碼鎖定 / 首次登入
+        // ==========================================
+        (async function bootGate() {
+            const vault = readVault();
+            if (vault) {
+                document.getElementById('gh-owner').value = vault.owner || 'seanmendes9066';
+                document.getElementById('gh-repo').value = vault.repo || 'sun-of-beach-photography';
+                document.getElementById('gh-branch').value = vault.branch || 'main';
+
+                if (vault.autoLogin && vault.plainToken) {
+                    tokenLoginForm.style.display = 'none';
+                    pinUnlockForm.style.display = 'none';
+                    autoLoadingBox.style.display = 'flex';
+                    try {
+                        await verifyAndEnterStudio(vault.owner, vault.repo, vault.branch, vault.plainToken);
+                        return;
+                    } catch (err) {
+                        if (vault.encrypted) {
+                            showPinMode();
+                            setGateMsg('自動連線失敗，請輸入短密碼或重新登入。', true);
+                        } else {
+                            showTokenMode(false);
+                            setGateMsg('自動連線失敗，請重新輸入 Token。', true);
+                        }
+                        return;
+                    }
+                }
+
+                if (vault.encrypted) {
+                    showPinMode();
+                    return;
+                }
             }
-        } catch (e) {}
-        hydrateFormFromState();
+            showTokenMode(false);
+        })();
     </script>
 </body>
 </html>
