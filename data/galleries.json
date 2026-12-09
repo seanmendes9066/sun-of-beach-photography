@@ -31,16 +31,16 @@
         "metaZh": ""
       },
       {
-        "image": "./images/people/people (4).jpg",
-        "captionEn": "PEOPLE · PLATE 04",
-        "captionZh": "人物 · 圖錄 04",
+        "image": "./images/people/people (5).jpg",
+        "captionEn": "PEOPLE · PLATE 05",
+        "captionZh": "人物 · 圖錄 05",
         "metaEn": "",
         "metaZh": ""
       },
       {
-        "image": "./images/people/people (5).jpg",
-        "captionEn": "PEOPLE · PLATE 05",
-        "captionZh": "人物 · 圖錄 05",
+        "image": "./images/people/people (4).jpg",
+        "captionEn": "PEOPLE · PLATE 04",
+        "captionZh": "人物 · 圖錄 04",
         "metaEn": "",
         "metaZh": ""
       },
@@ -263,7 +263,7 @@
     "titleZh": "靜物與光影",
     "descEn": "Everyday objects held in fading light—examining texture, stillness, and silent geometry.",
     "descZh": "凝視日常器物在微光中的肌理與輪廓，捕捉時間靜止的片刻。",
-    "useLegacyFolder": true,
+    "useLegacyFolder": false,
     "legacyCount": 30,
     "photos": [
       {
@@ -312,6 +312,223 @@
         "image": "./images/cms/things-1796798507344-o1yn.webp",
         "captionEn": "THINGS · NEW PLATE",
         "captionZh": "靜物 · 新圖錄",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (1).JPG",
+        "captionEn": "THINGS · PLATE 08",
+        "captionZh": "靜物 · 圖錄 08",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (2).JPG",
+        "captionEn": "THINGS · PLATE 09",
+        "captionZh": "靜物 · 圖錄 09",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (3).jpg",
+        "captionEn": "THINGS · PLATE 10",
+        "captionZh": "靜物 · 圖錄 10",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (4).JPG",
+        "captionEn": "THINGS · PLATE 11",
+        "captionZh": "靜物 · 圖錄 11",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (5).JPG",
+        "captionEn": "THINGS · PLATE 12",
+        "captionZh": "靜物 · 圖錄 12",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (6).JPG",
+        "captionEn": "THINGS · PLATE 13",
+        "captionZh": "靜物 · 圖錄 13",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (7).JPG",
+        "captionEn": "THINGS · PLATE 14",
+        "captionZh": "靜物 · 圖錄 14",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (8).JPG",
+        "captionEn": "THINGS · PLATE 15",
+        "captionZh": "靜物 · 圖錄 15",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (9).JPG",
+        "captionEn": "THINGS · PLATE 16",
+        "captionZh": "靜物 · 圖錄 16",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (10).JPG",
+        "captionEn": "THINGS · PLATE 17",
+        "captionZh": "靜物 · 圖錄 17",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (11).JPG",
+        "captionEn": "THINGS · PLATE 18",
+        "captionZh": "靜物 · 圖錄 18",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (12).JPG",
+        "captionEn": "THINGS · PLATE 19",
+        "captionZh": "靜物 · 圖錄 19",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (13).JPG",
+        "captionEn": "THINGS · PLATE 20",
+        "captionZh": "靜物 · 圖錄 20",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (14).JPG",
+        "captionEn": "THINGS · PLATE 21",
+        "captionZh": "靜物 · 圖錄 21",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (15).JPG",
+        "captionEn": "THINGS · PLATE 22",
+        "captionZh": "靜物 · 圖錄 22",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (16).JPG",
+        "captionEn": "THINGS · PLATE 23",
+        "captionZh": "靜物 · 圖錄 23",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (17).JPG",
+        "captionEn": "THINGS · PLATE 24",
+        "captionZh": "靜物 · 圖錄 24",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (18).jpg",
+        "captionEn": "THINGS · PLATE 25",
+        "captionZh": "靜物 · 圖錄 25",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (19).jpg",
+        "captionEn": "THINGS · PLATE 26",
+        "captionZh": "靜物 · 圖錄 26",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (20).JPG",
+        "captionEn": "THINGS · PLATE 27",
+        "captionZh": "靜物 · 圖錄 27",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (21).jpg",
+        "captionEn": "THINGS · PLATE 28",
+        "captionZh": "靜物 · 圖錄 28",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (22).JPG",
+        "captionEn": "THINGS · PLATE 29",
+        "captionZh": "靜物 · 圖錄 29",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (23).JPG",
+        "captionEn": "THINGS · PLATE 30",
+        "captionZh": "靜物 · 圖錄 30",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (24).jpg",
+        "captionEn": "THINGS · PLATE 31",
+        "captionZh": "靜物 · 圖錄 31",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (25).jpg",
+        "captionEn": "THINGS · PLATE 32",
+        "captionZh": "靜物 · 圖錄 32",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (26).jpg",
+        "captionEn": "THINGS · PLATE 33",
+        "captionZh": "靜物 · 圖錄 33",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (27).jpg",
+        "captionEn": "THINGS · PLATE 34",
+        "captionZh": "靜物 · 圖錄 34",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (28).jpg",
+        "captionEn": "THINGS · PLATE 35",
+        "captionZh": "靜物 · 圖錄 35",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (29).jpg",
+        "captionEn": "THINGS · PLATE 36",
+        "captionZh": "靜物 · 圖錄 36",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (31).jpg",
+        "captionEn": "THINGS · PLATE 37",
+        "captionZh": "靜物 · 圖錄 37",
+        "metaEn": "",
+        "metaZh": ""
+      },
+      {
+        "image": "./images/things/things (32).JPG",
+        "captionEn": "THINGS · PLATE 38",
+        "captionZh": "靜物 · 圖錄 38",
         "metaEn": "",
         "metaZh": ""
       }
