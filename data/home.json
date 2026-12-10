@@ -1,6 +1,43 @@
 {
   "heroImage": "./hero-bridge.jpg",
   "heroFocal": "50% 55%",
+  "featuredPhotos": [
+    {
+      "image": "./hero-bridge.jpg",
+      "captionEn": "COVERS · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800045943-5tf2.webp",
+      "captionEn": "COVERS · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (14).jpg",
+      "captionEn": "PEOPLE · PLATE 14",
+      "captionZh": "人物 · 圖錄 14",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (18).jpg",
+      "captionEn": "PEOPLE · PLATE 18",
+      "captionZh": "人物 · 圖錄 18",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (35).JPG",
+      "captionEn": "PEOPLE · PLATE 35",
+      "captionZh": "人物 · 圖錄 35",
+      "metaEn": "",
+      "metaZh": ""
+    }
+  ],
   "act1": {
     "image": "./images/people/people (3).jpg",
     "plateEn": "FIG. 01 — UNHURRIED GAZE, 35MM",
@@ -23,8 +60,8 @@
     "titleEn": "Where Steel\n<i>Meets Tide</i>",
     "titleZh": "鋼鐵與潮汐\n<i>交會之處</i>",
     "proseEn": "Where human geometry dissolves into open water. Documenting the fragile threshold between concrete, fading dusk, and the shifting sea.",
-    "proseZh": "當人造的幾何線條消融於開闊海面\n記錄混凝土、暮色與潮汐之間那道脆弱的邊界",
+    "proseZh": "<span style=\"font-family: var(--font-zh-hand); font-size: 1.06rem; letter-spacing: 0.06em;\">當人造的幾何線條消融於開闊海面</span>\n記錄紅色混凝土、金色暮光與碧藍潮汐之間那道脆弱的邊界",
     "subEn": "TAIHAI ARCHIVE · LIGHT & WATER",
-    "subZh": "太海影像檔案館 · 光與海"
+    "subZh": "弗里曼特爾 · 光與海"
   }
 }

@@ -5,51 +5,224 @@
   "headlineBottomZh": "<i>那一刻</i>",
   "photos": [
     {
-      "image": "./images/cms/moment-1796800952105-kwah.webp",
-      "captionEn": "MOMENT · NEW PLATE",
-      "captionZh": "瞬間 · 新圖錄",
+      "image": "./images/things/things (25).jpg",
+      "captionEn": "THINGS · PLATE 32",
+      "captionZh": "靜物 · 圖錄 32",
       "metaEn": "",
       "metaZh": ""
     },
     {
-      "image": "./images/cms/moment-1796800951742-kldo.webp",
-      "captionEn": "MOMENT · NEW PLATE",
-      "captionZh": "瞬間 · 新圖錄",
+      "image": "./images/cms/moment-1796800046189-ti5c.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
       "metaEn": "",
-      "metaZh": ""
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
     },
     {
-      "image": "./images/cms/moment-1796800937978-1573.webp",
-      "captionEn": "MOMENT · NEW PLATE",
-      "captionZh": "瞬間 · 新圖錄",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800937612-tx9x.webp",
-      "captionEn": "MOMENT · NEW PLATE",
-      "captionZh": "瞬間 · 新圖錄",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800937282-wggs.webp",
-      "captionEn": "MOMENT · NEW PLATE",
-      "captionZh": "瞬間 · 新圖錄",
+      "image": "./images/things/things (32).JPG",
+      "captionEn": "THINGS · PLATE 38",
+      "captionZh": "靜物 · 圖錄 38",
       "metaEn": "",
       "metaZh": ""
     },
     {
       "image": "./images/cms/moment-1796800936918-1ffw.webp",
-      "captionEn": "MOMENT · NEW PLATE",
-      "captionZh": "瞬間 · 新圖錄",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/things-1796798508841-13xf.webp",
+      "captionEn": "THINGS · NEW PLATE",
+      "captionZh": "靜物 · 新圖錄",
       "metaEn": "",
       "metaZh": ""
     },
     {
-      "image": "./images/place/place (2).JPG",
-      "captionEn": "PLACE · STEEL & TIDE",
-      "captionZh": "風景 · 鋼鐵與海面",
+      "image": "./images/people/people (26).JPG",
+      "captionEn": "PEOPLE · PLATE 26",
+      "captionZh": "人物 · 圖錄 26",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (18).jpg",
+      "captionEn": "PEOPLE · PLATE 18",
+      "captionZh": "人物 · 圖錄 18",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/cms/things-1796798507709-76xl.webp",
+      "captionEn": "THINGS · NEW PLATE",
+      "captionZh": "靜物 · 新圖錄",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/place/place (7).JPG",
+      "captionEn": "PLACE · SELECTED PLATE",
+      "captionZh": "風景 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/things/things (13).JPG",
+      "captionEn": "THINGS · PLATE 20",
+      "captionZh": "靜物 · 圖錄 20",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (15).jpg",
+      "captionEn": "PEOPLE · PLATE 15",
+      "captionZh": "人物 · 圖錄 15",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (17).jpg",
+      "captionEn": "PEOPLE · PLATE 17",
+      "captionZh": "人物 · 圖錄 17",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/things/things (12).JPG",
+      "captionEn": "THINGS · PLATE 19",
+      "captionZh": "靜物 · 圖錄 19",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (7).jpg",
+      "captionEn": "PEOPLE · PLATE 07",
+      "captionZh": "人物 · 圖錄 07",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (24).JPG",
+      "captionEn": "PEOPLE · PLATE 24",
+      "captionZh": "人物 · 圖錄 24",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (3).jpg",
+      "captionEn": "PEOPLE · PLATE 03",
+      "captionZh": "人物 · 圖錄 03",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800049690-eyqj.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800049010-3hya.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800048622-exer.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800049368-ogiq.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800047576-5zu2.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800047917-435h.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800047125-2n1o.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800046815-1q1y.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800048208-tpmt.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800046499-k13e.webp",
+      "captionEn": "SELECTED · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "",
+      "color": ""
+    },
+    {
+      "image": "./images/cms/moment-1796800045943-5tf2.webp",
+      "captionEn": "COVERS · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./hero-bridge.jpg",
+      "captionEn": "COVERS · SELECTED PLATE",
+      "captionZh": "精選 · 圖錄",
       "metaEn": "",
       "metaZh": ""
     }
