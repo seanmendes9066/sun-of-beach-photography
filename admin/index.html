@@ -867,7 +867,7 @@
         }
         .vf-hint { font-size: 0.75rem; color: rgba(245, 240, 225, 0.68); }
 
-        /* IG 風格 Edit Grid 排序模式（緊湊正方形網格 ＋ 拖曳自動捲動 ＋ 順滑讓位） */
+        /* IG 風格 Edit Grid 排序模式（兩張直接互換 ＋ 點選互換 ＋ 邊緣高速自動捲動） */
         .gallery-masonry.edit-grid-mode {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -889,10 +889,10 @@
             cursor: grab;
             user-select: none;
             -webkit-user-select: none;
-            touch-action: none;
+            touch-action: pan-y;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-            border: 1.5px solid rgba(212, 175, 99, 0.28);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            border: 2px solid rgba(212, 175, 99, 0.24);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
         }
         .ig-grid-item:active { cursor: grabbing; }
         .ig-grid-item img {
@@ -916,33 +916,99 @@
             padding: 2px 8px;
             border-radius: 999px;
             pointer-events: none;
+            z-index: 3;
         }
         .ig-grid-handle {
             position: absolute;
             bottom: 8px;
             right: 8px;
-            background: rgba(14, 15, 18, 0.72);
-            color: rgba(245, 240, 225, 0.85);
-            font-size: 0.62rem;
-            letter-spacing: 0.12em;
-            padding: 2px 7px;
+            background: rgba(14, 15, 18, 0.78);
+            color: rgba(245, 240, 225, 0.9);
+            border: 1px solid rgba(245, 240, 225, 0.22);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            padding: 4px 8px;
             border-radius: 6px;
-            pointer-events: none;
+            touch-action: none;
+            cursor: grab;
+            z-index: 4;
         }
-        .ig-grid-ghost {
-            opacity: 0.28 !important;
-            border: 2px dashed #d4af63 !important;
-            background: rgba(212, 175, 99, 0.16) !important;
+        .ig-grid-item.is-swap-source {
+            opacity: 0.34;
+            border: 2px dashed #d4af63;
         }
-        .ig-grid-chosen {
-            border-color: #d4af63 !important;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42) !important;
+        .ig-grid-item.is-swap-picked {
+            border: 2.5px solid #d4af63;
+            box-shadow: 0 0 0 3px rgba(212, 175, 99, 0.36), 0 12px 28px rgba(0, 0, 0, 0.35);
+            transform: scale(0.97);
+        }
+        .ig-grid-item.is-swap-target {
+            border: 2.5px solid #d4af63;
+            box-shadow: 0 0 0 4px rgba(212, 175, 99, 0.42);
             transform: scale(1.03);
-            z-index: 20;
+            z-index: 5;
         }
-        .ig-grid-drag {
-            opacity: 0.96 !important;
-            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55) !important;
+        .ig-grid-overlay-tag {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11, 12, 16, 0.56);
+            color: #d4af63;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-align: center;
+            padding: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s ease;
+            z-index: 3;
+        }
+        .ig-grid-item.is-swap-picked .ig-grid-overlay-tag,
+        .ig-grid-item.is-swap-target .ig-grid-overlay-tag {
+            opacity: 1;
+        }
+        @keyframes swapFlashPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 99, 0.9); border-color: #f5d892; transform: scale(1.03); }
+            100% { box-shadow: 0 0 0 12px rgba(212, 175, 99, 0); border-color: rgba(212, 175, 99, 0.24); transform: scale(1); }
+        }
+        .ig-grid-item.just-swapped,
+        .mirror-photo-card.just-swapped {
+            animation: swapFlashPulse 0.65s ease-out;
+        }
+        .swap-drag-ghost {
+            position: fixed;
+            z-index: 9000;
+            pointer-events: none;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #d4af63;
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
+            transform: translate(-50%, -50%) scale(1.06);
+            background: #14161b;
+        }
+        .swap-drag-ghost img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .swap-drag-ghost-pill {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(14, 15, 18, 0.9);
+            color: #d4af63;
+            border: 1px solid rgba(212, 175, 99, 0.6);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
         }
         .edit-grid-banner {
             display: none;
@@ -959,6 +1025,83 @@
             font-size: 0.78rem;
         }
         .edit-grid-banner.show { display: flex; }
+        .edit-grid-mode-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(245, 240, 225, 0.16);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 3px;
+        }
+        .edit-mode-pill {
+            background: transparent;
+            color: rgba(245, 240, 225, 0.72);
+            border: none;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .edit-mode-pill.active {
+            background: #d4af63;
+            color: #111215;
+        }
+
+        /* 瀑布流卡片拖曳互換浮標 ＋ 破圖防護視覺框 */
+        .mirror-photo-card.drag-over::after {
+            content: '⇄ 放開直接互換位置';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 15, 18, 0.62);
+            color: #d4af63;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .mirror-photo-card.is-broken,
+        .ig-grid-item.is-broken {
+            aspect-ratio: 4 / 3;
+            background: #1b1d24 !important;
+            border: 1.5px dashed rgba(224, 108, 108, 0.65);
+        }
+        .mirror-photo-card.is-broken img,
+        .ig-grid-item.is-broken img {
+            opacity: 0;
+            height: 100%;
+        }
+        .broken-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px;
+            text-align: center;
+            color: rgba(245, 240, 225, 0.75);
+            font-size: 0.7rem;
+            z-index: 2;
+        }
+        .broken-placeholder strong {
+            color: #e06c6c;
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+        }
+        .broken-placeholder code {
+            font-size: 0.62rem;
+            color: rgba(245, 240, 225, 0.55);
+            word-break: break-all;
+            max-width: 100%;
+        }
 
         /* Viewfinder Zoom 縮放控制列 */
         .vf-zoom-bar {
@@ -1312,7 +1455,13 @@
                 </div>
             </div>
             <div id="edit-grid-banner" class="edit-grid-banner">
-                <span>IG Edit Grid 排序模式：按住照片拖曳可即時讓位，拉到畫面頂部或底部會自動平滑捲動（支援手機長按拖曳）。</span>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div class="edit-grid-mode-switch" role="group" aria-label="Reorder behavior">
+                        <button type="button" class="edit-mode-pill active" id="mode-swap-btn">⇄ 兩張直接互換</button>
+                        <button type="button" class="edit-mode-pill" id="mode-shift-btn">↳ 拖曳順移遞補</button>
+                    </div>
+                    <span id="edit-grid-tip">拖曳照片放到目標上，或先點一張再點另一張，即可兩張直接互換位置（拖到邊緣會自動捲動）。</span>
+                </div>
                 <button type="button" class="light-action-btn gold" id="exit-edit-grid-btn">✓ 完成排序，回到瀑布流</button>
             </div>
             <div id="m-gallery" class="gallery-masonry"></div>
@@ -1480,8 +1629,7 @@
 
     <div id="mirror-toast"></div>
 
-    <!-- SortableJS（IG Edit Grid 順滑排序＋邊緣自動捲動＋觸控支援）與輕量 EXIF 讀取套件 -->
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+    <!-- 輕量 EXIF 讀取套件 -->
     <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
     <script>
         const DEFAULT_DATA = {
@@ -1602,7 +1750,11 @@
         let lbList = [];
         let lbIndex = 0;
         let isEditGridMode = false;
-        let activeSortable = null;
+        let editGridBehavior = 'swap'; // 'swap' (兩張直接互換) | 'shift' (順移遞補)
+        let swapPickIdx = null;        // 點選互換時暫存的第一張索引
+        let lastSwappedIndices = new Set();
+        let cleanupEditGridDrag = null;
+        const ghFallbackCache = new Map(); // repoPath -> Promise<dataUrl|null>
 
         function clampCoverScale(v) {
             const n = Number(v);
@@ -1620,10 +1772,81 @@
         }
 
         function destroyActiveSortable() {
-            if (activeSortable) {
-                try { activeSortable.destroy(); } catch (e) {}
-                activeSortable = null;
+            if (typeof cleanupEditGridDrag === 'function') {
+                try { cleanupEditGridDrag(); } catch (e) {}
+                cleanupEditGridDrag = null;
             }
+        }
+
+        // 透過 GitHub API 直接抓取尚未同步到 Pages CDN 或剛搬移的圖片原檔（防破圖）
+        function fetchRepoImageViaApi(repoPath) {
+            const clean = String(repoPath || '').replace(/^\.\//, '').replace(/^\/+/, '');
+            if (!clean || !activeSession.token) return Promise.resolve(null);
+            if (ghFallbackCache.has(clean)) return ghFallbackCache.get(clean);
+
+            const p = (async () => {
+                try {
+                    const data = await ghApi(`/contents/${clean.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(activeSession.branch)}`);
+                    if (!data || !data.content) return null;
+                    const ext = (clean.split('.').pop() || 'jpeg').toLowerCase();
+                    const mime = ext === 'png' ? 'image/png' : (ext === 'webp' ? 'image/webp' : (ext === 'avif' ? 'image/avif' : 'image/jpeg'));
+                    const dataUrl = `data:${mime};base64,${data.content.replace(/
+/g, '')}`;
+                    previewUrls.set('./' + clean, dataUrl);
+                    return dataUrl;
+                } catch (e) {
+                    return null;
+                }
+            })();
+            ghFallbackCache.set(clean, p);
+            return p;
+        }
+
+        function attachMirrorImgFallback(imgEl, photoObj, cardEl) {
+            const pubPath = normalizePublicPath(photoObj.image);
+            const relPath = pubPath.replace(/^\.\//, '');
+            const fileName = relPath.split('/').pop() || '';
+            let stage = 0;
+
+            imgEl.onerror = async () => {
+                stage++;
+                // 第 1 層：若是待發布搬移項目（例如剛從 images/cms/ 歸位），先顯示原遠端路徑
+                if (stage === 1) {
+                    for (const [srcP, destP] of pendingMoves.entries()) {
+                        if (destP.toLowerCase() === relPath.toLowerCase()) {
+                            const url = '../' + srcP;
+                            previewUrls.set(pubPath, url);
+                            imgEl.src = url;
+                            return;
+                        }
+                    }
+                    stage++;
+                }
+                // 第 2 層：若路徑在分類資料夾，嘗試舊 cms 資料夾（應對尚未發布或 CDN 延遲）
+                if (stage === 2 && fileName && !relPath.toLowerCase().startsWith('images/cms/')) {
+                    imgEl.src = `../images/cms/${fileName}`;
+                    return;
+                }
+                // 第 3 層：直連 GitHub Repo API 讀取剛 Commit 但 Pages 尚未建置完的圖檔
+                if (stage === 3 && activeSession.token) {
+                    const apiUrl = (await fetchRepoImageViaApi(relPath)) ||
+                                   (fileName ? await fetchRepoImageViaApi(`images/cms/${fileName}`) : null);
+                    if (apiUrl) {
+                        previewUrls.set(pubPath, apiUrl);
+                        imgEl.src = apiUrl;
+                        return;
+                    }
+                }
+                // 第 4 層：確認遠端確實無此檔案，顯示整齊的診斷卡片避免塌陷成破圖條
+                imgEl.onerror = null;
+                if (cardEl && !cardEl.classList.contains('is-broken')) {
+                    cardEl.classList.add('is-broken');
+                    const ph = document.createElement('div');
+                    ph.className = 'broken-placeholder';
+                    ph.innerHTML = `<strong>圖檔遺失（404）</strong><code>${fileName || relPath}</code><span>可按右上「回收／移出」清理</span>`;
+                    cardEl.appendChild(ph);
+                }
+            };
         }
 
         function getCatDisplayEn(catKey) {
@@ -2069,10 +2292,14 @@
         }
 
         function rewritePathEverywhere(oldRepoPath, newRepoPath) {
-            const oldPub = normalizePublicPath(oldRepoPath).toLowerCase();
+            const oldNorm = normalizePublicPath(oldRepoPath);
+            const oldPub = oldNorm.toLowerCase();
             const newPub = normalizePublicPath(newRepoPath);
-            if (previewUrls.has(normalizePublicPath(oldRepoPath))) {
-                previewUrls.set(newPub, previewUrls.get(normalizePublicPath(oldRepoPath)));
+            // 關鍵修正：搬移路徑（如 images/cms/ -> images/place/）尚未發布部署前，
+            // 必須保留原本線上的可讀 URL 作為即時預覽，否則畫廊會立刻破圖！
+            const existingPreview = previewUrls.get(oldNorm) || resolveSrc(oldNorm);
+            if (existingPreview) {
+                previewUrls.set(newPub, existingPreview);
             }
             const pools = [
                 state.home.featuredPhotos || [],
@@ -2117,16 +2344,29 @@
             toast(`正在掃描 GitHub images/${cat} 並檢查 images/cms/ 歸檔...`, 0);
 
             try {
-                // 1. 將目前分類中仍指向 images/cms/ 的照片排入歸位搬移佇列
+                // 0. 取得遠端實際存在檔案清單，確保歸檔搬移與即時預覽 100% 精準
+                const refData = await ghApi(`/git/ref/heads/${encodeURIComponent(activeSession.branch)}`);
+                const commitData = await ghApi(`/git/commits/${refData.object.sha}`);
+                const treeData = await ghApi(`/git/trees/${commitData.tree.sha}?recursive=1`);
+                const repoPathSet = new Set((treeData.tree || []).filter(t => t.type === 'blob').map(t => t.path.toLowerCase()));
+                const repoPathExact = new Map((treeData.tree || []).filter(t => t.type === 'blob').map(t => [t.path.toLowerCase(), t.path]));
+
+                // 1. 將目前分類中仍指向 images/cms/ 的照片排入歸位搬移佇列（並保留舊路徑即時預覽防破圖）
                 let migratedCms = 0;
                 cfg.photos.forEach(p => {
                     const rel = normalizePublicPath(p.image).replace(/^\.\//, '');
                     if (rel.toLowerCase().startsWith('images/cms/')) {
                         const fileName = rel.split('/').pop();
                         const destRepoPath = `images/${cat}/${fileName}`;
-                        pendingMoves.set(rel, destRepoPath);
-                        rewritePathEverywhere(rel, destRepoPath);
-                        migratedCms++;
+                        if (repoPathSet.has(rel.toLowerCase())) {
+                            const exactSrc = repoPathExact.get(rel.toLowerCase());
+                            pendingMoves.set(exactSrc, destRepoPath);
+                            rewritePathEverywhere(exactSrc, destRepoPath);
+                            migratedCms++;
+                        } else if (repoPathSet.has(destRepoPath.toLowerCase())) {
+                            const exactDest = repoPathExact.get(destRepoPath.toLowerCase());
+                            rewritePathEverywhere(rel, exactDest);
+                        }
                     }
                 });
 
@@ -2282,6 +2522,7 @@
                 tile.className = 'album-tile' + (selIdx >= 0 ? ' selected' : '');
 
                 const img = document.createElement('img');
+                attachMirrorImgFallback(img, { image: item.path }, tile);
                 img.src = resolveSrc(item.path);
                 img.alt = item.name;
                 img.loading = 'lazy';
@@ -2900,6 +3141,41 @@
         // ==========================================
         // 鏡像三欄無框瀑布流（100% 還原前台比例，徹底移除首格大方框）
         // ==========================================
+        function performReorder(list, fromIdx, toIdx, behavior = 'swap') {
+            if (fromIdx === null || toIdx === null || fromIdx === toIdx) return false;
+            if (fromIdx < 0 || toIdx < 0 || fromIdx >= list.length || toIdx >= list.length) return false;
+
+            if (behavior === 'swap') {
+                // 兩張直接互換位置，其餘照片完全不動
+                const tmp = list[fromIdx];
+                list[fromIdx] = list[toIdx];
+                list[toIdx] = tmp;
+                lastSwappedIndices = new Set([fromIdx, toIdx]);
+            } else {
+                // 順移插入模式
+                const moved = list.splice(fromIdx, 1)[0];
+                list.splice(toIdx, 0, moved);
+                lastSwappedIndices = new Set([toIdx]);
+            }
+            markDirty(true);
+            return true;
+        }
+
+        function updateEditGridBannerUI() {
+            const swapBtn = document.getElementById('mode-swap-btn');
+            const shiftBtn = document.getElementById('mode-shift-btn');
+            const tipEl = document.getElementById('edit-grid-tip');
+            if (swapBtn) swapBtn.classList.toggle('active', editGridBehavior === 'swap');
+            if (shiftBtn) shiftBtn.classList.toggle('active', editGridBehavior === 'shift');
+            if (tipEl) {
+                tipEl.textContent = editGridBehavior === 'swap'
+                    ? (swapPickIdx !== null
+                        ? `已選取 #${String(swapPickIdx + 1).padStart(2, '0')}，請點擊另一張要互換的照片（點同張取消）。`
+                        : '拖曳照片放到目標上，或先點一張再點另一張，即可兩張直接互換位置（拖到邊緣自動捲動）。')
+                    : '順移遞補模式：按住照片拖曳並插入新位置（拖到邊緣自動捲動）。';
+            }
+        }
+
         function renderMirrorGallery() {
             destroyActiveSortable();
             const gallery = document.getElementById('m-gallery');
@@ -2917,6 +3193,10 @@
 
             if (list.length < 2 && isEditGridMode) {
                 isEditGridMode = false;
+                swapPickIdx = null;
+            }
+            if (swapPickIdx !== null && swapPickIdx >= list.length) {
+                swapPickIdx = null;
             }
 
             const missingLqipCount = list.filter(p => !p.lqip).length;
@@ -2935,26 +3215,30 @@
             }
             if (editGridBanner) {
                 editGridBanner.classList.toggle('show', isEditGridMode && list.length >= 2);
+                updateEditGridBannerUI();
             }
 
             if (isAll) {
                 document.getElementById('m-gallery-label').textContent = isEditGridMode
-                    ? 'EDIT GRID · 首頁精選排序中'
-                    : 'SELECTED PLATES · 首頁精選（拖曳排序 · 點擊進燈箱改圖說）';
+                    ? 'EDIT GRID · 首頁精選互換排序中'
+                    : 'SELECTED PLATES · 首頁精選（拖曳兩張直接互換 · 點擊進燈箱）';
             } else if (isMoment) {
                 document.getElementById('m-gallery-label').textContent = isEditGridMode
-                    ? 'EDIT GRID · MOMENT 3D 順序排序中'
-                    : 'MOMENT 3D 龍捲風清單（拖曳調旋轉順序 · 建議 12～24 張）';
+                    ? 'EDIT GRID · MOMENT 3D 順序互換中'
+                    : 'MOMENT 3D 龍捲風清單（拖曳兩張直接互換 · 建議 12～24 張）';
             } else {
                 const catLabel = `${getCatDisplayEn(currentMirrorView).toUpperCase()} / ${getCatDisplayZh(currentMirrorView)}`;
                 document.getElementById('m-gallery-label').textContent = isEditGridMode
-                    ? `EDIT GRID · ${catLabel} 排序中`
-                    : `${catLabel} · 拖曳排序 · 點 ★ 同步至 Moment`;
+                    ? `EDIT GRID · ${catLabel} 互換排序中`
+                    : `${catLabel} · 拖曳兩張直接互換 · 點 ★ 同步至 Moment`;
             }
             document.getElementById('m-gallery-count').textContent = `${list.length} PLATES`;
 
             gallery.innerHTML = '';
             gallery.classList.toggle('edit-grid-mode', isEditGridMode && list.length >= 2);
+
+            const flashIndices = new Set(lastSwappedIndices);
+            lastSwappedIndices.clear();
 
             if (list.length === 0) {
                 const emptyBox = document.createElement('div');
@@ -2989,15 +3273,21 @@
             }
 
             // ==========================================
-            // IG 風格「Edit Grid 排序模式」（即時讓位動畫 ＋ 邊緣高速自動捲動 ＋ 手機長按拖曳）
+            // IG 風格「Edit Grid 排序模式」（兩張直接互換 ＋ 點選兩張互換 ＋ 60fps 邊緣自動捲動）
             // ==========================================
             if (isEditGridMode) {
+                const tiles = [];
+
                 list.forEach((photo, idx) => {
                     const tile = document.createElement('div');
                     tile.className = 'ig-grid-item';
+                    tile.dataset.gridIdx = String(idx);
                     if (photo.color) tile.style.backgroundColor = photo.color;
+                    if (swapPickIdx === idx) tile.classList.add('is-swap-picked');
+                    if (flashIndices.has(idx)) tile.classList.add('just-swapped');
 
                     const img = document.createElement('img');
+                    attachMirrorImgFallback(img, photo, tile);
                     img.src = resolveSrc(photo.image);
                     img.alt = photo.captionEn || '';
                     img.loading = 'lazy';
@@ -3007,65 +3297,261 @@
                     numBadge.className = 'ig-grid-num';
                     numBadge.textContent = `#${String(idx + 1).padStart(2, '0')}`;
 
+                    const overlayTag = document.createElement('div');
+                    overlayTag.className = 'ig-grid-overlay-tag';
+                    overlayTag.textContent = swapPickIdx === idx ? '已選取 · 點另張互換' : '⇄ 放開互換';
+
                     const handleBadge = document.createElement('span');
                     handleBadge.className = 'ig-grid-handle';
                     handleBadge.textContent = '⋮⋮';
+                    handleBadge.title = '按住拖曳';
 
                     tile.appendChild(img);
                     tile.appendChild(numBadge);
+                    tile.appendChild(overlayTag);
                     tile.appendChild(handleBadge);
                     gallery.appendChild(tile);
+                    tiles.push(tile);
                 });
 
-                if (typeof window.Sortable === 'function') {
-                    activeSortable = window.Sortable.create(gallery, {
-                        animation: 220,
-                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                        ghostClass: 'ig-grid-ghost',
-                        chosenClass: 'ig-grid-chosen',
-                        dragClass: 'ig-grid-drag',
-                        scroll: true,
-                        scrollSensitivity: 120,
-                        scrollSpeed: 20,
-                        bubbleScroll: true,
-                        forceFallback: true,
-                        fallbackTolerance: 4,
-                        delay: 110,
-                        delayOnTouchOnly: true,
-                        onEnd: (evt) => {
-                            if (typeof evt.oldIndex !== 'number' || typeof evt.newIndex !== 'number' || evt.oldIndex === evt.newIndex) return;
-                            const moved = list.splice(evt.oldIndex, 1)[0];
-                            list.splice(evt.newIndex, 0, moved);
-                            markDirty(true);
-                            gallery.querySelectorAll('.ig-grid-num').forEach((el, i) => {
-                                el.textContent = `#${String(i + 1).padStart(2, '0')}`;
-                            });
+                // 原生高精度 Pointer 拖曳引擎（無縫支援：滑鼠拖曳、手機長按／手把拖曳、邊緣自動捲動、點選兩張互換）
+                let dragState = null;
+                let autoScrollRaf = null;
+                let longPressTimer = null;
+
+                function clearHoverTarget() {
+                    if (dragState && dragState.hoverIdx !== null && tiles[dragState.hoverIdx]) {
+                        const prevTile = tiles[dragState.hoverIdx];
+                        prevTile.classList.remove('is-swap-target');
+                        const tag = prevTile.querySelector('.ig-grid-overlay-tag');
+                        if (tag) tag.textContent = swapPickIdx === dragState.hoverIdx ? '已選取 · 點另張互換' : '⇄ 放開互換';
+                    }
+                    if (dragState) dragState.hoverIdx = null;
+                }
+
+                function updateHoverAtPoint(clientX, clientY) {
+                    if (!dragState || !dragState.dragging) return;
+                    const els = document.elementsFromPoint(clientX, clientY);
+                    let foundIdx = null;
+                    for (const el of els) {
+                        const tileEl = el.closest && el.closest('.ig-grid-item');
+                        if (tileEl && tileEl.dataset.gridIdx !== undefined) {
+                            foundIdx = Number(tileEl.dataset.gridIdx);
+                            break;
+                        }
+                    }
+                    if (foundIdx === dragState.sourceIdx) foundIdx = null;
+                    if (foundIdx === dragState.hoverIdx) return;
+
+                    clearHoverTarget();
+                    if (foundIdx !== null && tiles[foundIdx]) {
+                        dragState.hoverIdx = foundIdx;
+                        const t = tiles[foundIdx];
+                        t.classList.add('is-swap-target');
+                        const tag = t.querySelector('.ig-grid-overlay-tag');
+                        if (tag) {
+                            tag.textContent = editGridBehavior === 'swap'
+                                ? `⇄ 與 #${String(foundIdx + 1).padStart(2, '0')} 互換`
+                                : `↳ 插入 #${String(foundIdx + 1).padStart(2, '0')} 位置`;
+                        }
+                    }
+                }
+
+                function startEdgeAutoScroll() {
+                    if (autoScrollRaf) return;
+                    const step = () => {
+                        if (!dragState || !dragState.dragging) {
+                            autoScrollRaf = null;
+                            return;
+                        }
+                        const y = dragState.curY;
+                        const edge = 120;
+                        let dy = 0;
+                        if (y < edge) {
+                            dy = -Math.ceil(((edge - y) / edge) * 24);
+                        } else if (y > window.innerHeight - edge) {
+                            dy = Math.ceil(((y - (window.innerHeight - edge)) / edge) * 24);
+                        }
+                        if (dy !== 0) {
+                            window.scrollBy(0, dy);
+                            updateHoverAtPoint(dragState.curX, dragState.curY);
+                        }
+                        autoScrollRaf = requestAnimationFrame(step);
+                    };
+                    autoScrollRaf = requestAnimationFrame(step);
+                }
+
+                function beginFloatingDrag() {
+                    if (!dragState || dragState.dragging) return;
+                    dragState.dragging = true;
+                    swapPickIdx = null;
+                    const srcTile = tiles[dragState.sourceIdx];
+                    const rect = srcTile.getBoundingClientRect();
+                    srcTile.classList.add('is-swap-source');
+
+                    const ghost = document.createElement('div');
+                    ghost.className = 'swap-drag-ghost';
+                    const size = Math.min(180, Math.max(96, rect.width));
+                    ghost.style.width = `${size}px`;
+                    ghost.style.height = `${size}px`;
+                    ghost.style.left = `${dragState.curX}px`;
+                    ghost.style.top = `${dragState.curY}px`;
+
+                    const gImg = document.createElement('img');
+                    gImg.src = resolveSrc(list[dragState.sourceIdx].image);
+                    const gPill = document.createElement('span');
+                    gPill.className = 'swap-drag-ghost-pill';
+                    gPill.textContent = editGridBehavior === 'swap'
+                        ? `#${String(dragState.sourceIdx + 1).padStart(2, '0')} ⇄ 互換`
+                        : `#${String(dragState.sourceIdx + 1).padStart(2, '0')} ↳ 移動`;
+
+                    ghost.appendChild(gImg);
+                    ghost.appendChild(gPill);
+                    document.body.appendChild(ghost);
+                    dragState.ghost = ghost;
+
+                    if (navigator.vibrate) {
+                        try { navigator.vibrate(15); } catch (err) {}
+                    }
+                    startEdgeAutoScroll();
+                    updateHoverAtPoint(dragState.curX, dragState.curY);
+                }
+
+                function cleanupCurrentDrag() {
+                    clearTimeout(longPressTimer);
+                    longPressTimer = null;
+                    if (autoScrollRaf) {
+                        cancelAnimationFrame(autoScrollRaf);
+                        autoScrollRaf = null;
+                    }
+                    clearHoverTarget();
+                    if (dragState) {
+                        if (dragState.ghost) dragState.ghost.remove();
+                        if (tiles[dragState.sourceIdx]) tiles[dragState.sourceIdx].classList.remove('is-swap-source');
+                    }
+                    dragState = null;
+                }
+
+                tiles.forEach((tile, idx) => {
+                    tile.addEventListener('pointerdown', (e) => {
+                        if (e.button && e.button !== 0) return;
+                        cleanupCurrentDrag();
+                        const isHandle = Boolean(e.target.closest('.ig-grid-handle'));
+                        dragState = {
+                            pointerId: e.pointerId,
+                            pointerType: e.pointerType || 'mouse',
+                            sourceIdx: idx,
+                            startX: e.clientX,
+                            startY: e.clientY,
+                            curX: e.clientX,
+                            curY: e.clientY,
+                            dragging: false,
+                            movedBeforeDrag: false,
+                            hoverIdx: null,
+                            ghost: null
+                        };
+
+                        if (dragState.pointerType === 'touch') {
+                            if (isHandle) {
+                                e.preventDefault();
+                                beginFloatingDrag();
+                            } else {
+                                longPressTimer = setTimeout(() => {
+                                    if (dragState && !dragState.movedBeforeDrag) {
+                                        beginFloatingDrag();
+                                    }
+                                }, 180);
+                            }
                         }
                     });
-                } else {
-                    // 離線備援：若 SortableJS CDN 未載入則啟用原生 HTML5 拖曳
-                    let fbDragFrom = null;
-                    Array.from(gallery.children).forEach((tile, idx) => {
-                        tile.draggable = true;
-                        tile.addEventListener('dragstart', () => { fbDragFrom = idx; tile.classList.add('ig-grid-ghost'); });
-                        tile.addEventListener('dragend', () => { tile.classList.remove('ig-grid-ghost'); });
-                        tile.addEventListener('dragover', (e) => e.preventDefault());
-                        tile.addEventListener('drop', (e) => {
-                            e.preventDefault();
-                            if (fbDragFrom === null || fbDragFrom === idx) return;
-                            const moved = list.splice(fbDragFrom, 1)[0];
-                            list.splice(idx, 0, moved);
-                            fbDragFrom = null;
-                            markDirty(true);
+                });
+
+                const onWinPointerMove = (e) => {
+                    if (!dragState || e.pointerId !== dragState.pointerId) return;
+                    dragState.curX = e.clientX;
+                    dragState.curY = e.clientY;
+                    const dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
+
+                    if (!dragState.dragging) {
+                        if (dragState.pointerType === 'touch') {
+                            if (dist > 10) {
+                                // 手機一般滑動捲頁：取消長按，不卡住捲動
+                                dragState.movedBeforeDrag = true;
+                                clearTimeout(longPressTimer);
+                            }
+                            return;
+                        }
+                        if (dist > 6) {
+                            beginFloatingDrag();
+                        } else {
+                            return;
+                        }
+                    }
+
+                    if (dragState.ghost) {
+                        dragState.ghost.style.left = `${e.clientX}px`;
+                        dragState.ghost.style.top = `${e.clientY}px`;
+                    }
+                    updateHoverAtPoint(e.clientX, e.clientY);
+                };
+
+                const onWinTouchMove = (e) => {
+                    if (dragState && dragState.dragging) {
+                        e.preventDefault();
+                    }
+                };
+
+                const onWinPointerUp = (e) => {
+                    if (!dragState || e.pointerId !== dragState.pointerId) return;
+                    const { sourceIdx, hoverIdx, dragging, movedBeforeDrag } = dragState;
+                    cleanupCurrentDrag();
+
+                    if (dragging) {
+                        if (hoverIdx !== null && hoverIdx !== sourceIdx) {
+                            performReorder(list, sourceIdx, hoverIdx, editGridBehavior);
                             renderMirrorGallery();
-                        });
-                    });
-                }
+                            toast(editGridBehavior === 'swap'
+                                ? `已將 #${String(sourceIdx + 1).padStart(2, '0')} 與 #${String(hoverIdx + 1).padStart(2, '0')} 直接互換！`
+                                : `已將照片移至 #${String(hoverIdx + 1).padStart(2, '0')} 位置。`, 2400);
+                        }
+                        return;
+                    }
+
+                    // 若沒有拖曳（單純點擊）且為兩張互換模式 -> 啟用超順手「點選兩張直接互換」
+                    if (!movedBeforeDrag && editGridBehavior === 'swap') {
+                        if (swapPickIdx === null) {
+                            swapPickIdx = sourceIdx;
+                            renderMirrorGallery();
+                        } else if (swapPickIdx === sourceIdx) {
+                            swapPickIdx = null;
+                            renderMirrorGallery();
+                        } else {
+                            const firstIdx = swapPickIdx;
+                            swapPickIdx = null;
+                            performReorder(list, firstIdx, sourceIdx, 'swap');
+                            renderMirrorGallery();
+                            toast(`已將 #${String(firstIdx + 1).padStart(2, '0')} 與 #${String(sourceIdx + 1).padStart(2, '0')} 直接互換！`, 2400);
+                        }
+                    }
+                };
+
+                window.addEventListener('pointermove', onWinPointerMove);
+                window.addEventListener('pointerup', onWinPointerUp);
+                window.addEventListener('pointercancel', onWinPointerUp);
+                window.addEventListener('touchmove', onWinTouchMove, { passive: false });
+
+                cleanupEditGridDrag = () => {
+                    cleanupCurrentDrag();
+                    window.removeEventListener('pointermove', onWinPointerMove);
+                    window.removeEventListener('pointerup', onWinPointerUp);
+                    window.removeEventListener('pointercancel', onWinPointerUp);
+                    window.removeEventListener('touchmove', onWinTouchMove);
+                };
                 return;
             }
 
             // ==========================================
-            // 標準三欄無框瀑布流檢視模式
+            // 標準三欄無框瀑布流檢視模式（拖曳預設為「兩張直接互換位置」）
             // ==========================================
             const colCount = window.innerWidth <= 640 ? 2 : 3;
             const cols = Array.from({ length: colCount }, () => {
@@ -3081,6 +3567,7 @@
                 card.className = 'mirror-photo-card';
                 card.draggable = true;
                 if (photo.color) card.style.backgroundColor = photo.color;
+                if (flashIndices.has(idx)) card.classList.add('just-swapped');
 
                 card.addEventListener('dragstart', (e) => {
                     dragFrom = idx;
@@ -3095,24 +3582,27 @@
                 card.addEventListener('dragover', (e) => {
                     e.preventDefault();
                     e.dataTransfer.dropEffect = 'move';
-                    card.classList.add('drag-over');
-                    // 一般模式拖曳接近視窗邊緣也輔助平滑捲動
-                    if (e.clientY < 96) window.scrollBy(0, -14);
-                    else if (e.clientY > window.innerHeight - 96) window.scrollBy(0, 14);
+                    if (dragFrom !== null && dragFrom !== idx) {
+                        card.classList.add('drag-over');
+                    }
+                    if (e.clientY < 105) window.scrollBy(0, -16);
+                    else if (e.clientY > window.innerHeight - 105) window.scrollBy(0, 16);
                 });
                 card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
                 card.addEventListener('drop', (e) => {
                     e.preventDefault();
                     card.classList.remove('drag-over');
                     if (dragFrom === null || dragFrom === idx) return;
-                    const moved = list.splice(dragFrom, 1)[0];
-                    list.splice(idx, 0, moved);
+                    const fromIdx = dragFrom;
                     dragFrom = null;
-                    markDirty(true);
+                    // 兩張直接互換位置（不遞補順移）
+                    performReorder(list, fromIdx, idx, 'swap');
                     renderMirrorGallery();
+                    toast(`已將 #${String(fromIdx + 1).padStart(2, '0')} 與 #${String(idx + 1).padStart(2, '0')} 直接互換位置！`, 2400);
                 });
 
                 const img = document.createElement('img');
+                attachMirrorImgFallback(img, photo, card);
                 img.src = resolveSrc(photo.image);
                 img.alt = photo.captionEn || '';
                 img.loading = 'lazy';
@@ -3167,13 +3657,11 @@
                 prevBtn.type = 'button';
                 prevBtn.className = 'mirror-mini-btn';
                 prevBtn.textContent = '←';
-                prevBtn.title = '往前移';
+                prevBtn.title = '與前一張互換';
                 prevBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (idx === 0) return;
-                    const moved = list.splice(idx, 1)[0];
-                    list.splice(idx - 1, 0, moved);
-                    markDirty(true);
+                    performReorder(list, idx, idx - 1, 'swap');
                     renderMirrorGallery();
                 });
 
@@ -3181,13 +3669,11 @@
                 nextBtn.type = 'button';
                 nextBtn.className = 'mirror-mini-btn';
                 nextBtn.textContent = '→';
-                nextBtn.title = '往後移';
+                nextBtn.title = '與後一張互換';
                 nextBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (idx >= list.length - 1) return;
-                    const moved = list.splice(idx, 1)[0];
-                    list.splice(idx + 1, 0, moved);
-                    markDirty(true);
+                    performReorder(list, idx, idx + 1, 'swap');
                     renderMirrorGallery();
                 });
 
@@ -3226,11 +3712,23 @@
 
         document.getElementById('m-edit-grid-btn').addEventListener('click', () => {
             isEditGridMode = !isEditGridMode;
+            swapPickIdx = null;
             renderMirrorGallery();
-            if (isEditGridMode) toast('已進入 IG Edit Grid 排序模式，拖曳至畫面邊緣將自動捲動。', 3200);
+            if (isEditGridMode) toast('已進入 Edit Grid 互換模式：可直接拖曳互換，或先點一張再點另一張互換！', 3400);
         });
         document.getElementById('exit-edit-grid-btn').addEventListener('click', () => {
             isEditGridMode = false;
+            swapPickIdx = null;
+            renderMirrorGallery();
+        });
+        document.getElementById('mode-swap-btn').addEventListener('click', () => {
+            editGridBehavior = 'swap';
+            swapPickIdx = null;
+            renderMirrorGallery();
+        });
+        document.getElementById('mode-shift-btn').addEventListener('click', () => {
+            editGridBehavior = 'shift';
+            swapPickIdx = null;
             renderMirrorGallery();
         });
 
@@ -3492,6 +3990,11 @@
                 if (vfModal.classList.contains('open')) { vfModal.classList.remove('open'); vfCallback = null; return; }
                 if (document.getElementById('trash-drawer').classList.contains('open')) {
                     document.getElementById('trash-drawer').classList.remove('open');
+                    return;
+                }
+                if (swapPickIdx !== null) {
+                    swapPickIdx = null;
+                    renderMirrorGallery();
                 }
             }
         });
@@ -3671,6 +4174,7 @@
                 }
                 const target = btn.getAttribute('data-view');
                 isEditGridMode = false;
+                swapPickIdx = null;
                 destroyActiveSortable();
                 currentMirrorView = target;
                 document.querySelectorAll('#mirror-header .filter-btn').forEach(b => {
