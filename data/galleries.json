@@ -2,6 +2,8 @@
   "people": {
     "cover": "./images/people/people (18).jpg",
     "coverFocal": "44% 29%",
+    "navEn": "People",
+    "navZh": "人物",
     "titleEn": "Presence",
     "titleZh": "人物與凝視",
     "descEn": "A curated collection of portraits where quiet light, manual focus, and unhurried presence come together.",
@@ -231,6 +233,8 @@
   "things": {
     "cover": "./images/things/things (13).JPG",
     "coverFocal": "50% 64%",
+    "navEn": "Things",
+    "navZh": "靜物",
     "titleEn": "Stillness",
     "titleZh": "靜物與光影",
     "descEn": "Everyday objects held in fading light—examining texture, stillness, and silent geometry.",
@@ -523,6 +527,8 @@
   "place": {
     "cover": "./images/place/place (2).JPG",
     "coverFocal": "50% 50%",
+    "navEn": "Place",
+    "navZh": "風景",
     "titleEn": "Horizon",
     "titleZh": "風景與海界",
     "descEn": "Where crafted geometry dissolves into open sea, holding the fragile edge between the wild and the human",
