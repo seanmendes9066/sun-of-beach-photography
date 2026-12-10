@@ -5,194 +5,61 @@
   "headlineBottomZh": "<i>那一刻</i>",
   "photos": [
     {
-      "image": "./images/things/things (25).jpg",
-      "captionEn": "THINGS · PLATE 32",
-      "captionZh": "靜物 · 圖錄 32",
+      "image": "./images/people/people (21).jpg",
+      "captionEn": "PEOPLE · PLATE 18",
+      "captionZh": "人 · 圖錄 18",
       "metaEn": "",
       "metaZh": ""
     },
     {
-      "image": "./images/cms/moment-1796800046189-ti5c.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
+      "image": "./images/things/things (27).jpg",
+      "captionEn": "THINGS · PLATE 36",
+      "captionZh": "靜物 · 圖錄 36",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (4).jpg",
+      "captionEn": "PEOPLE · PLATE 03",
+      "captionZh": "人 · 圖錄 03",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/place/place (7).JPG",
+      "captionEn": "PLACE · PLATE 12",
+      "captionZh": "風景 · 圖錄 12",
       "metaEn": "",
       "metaZh": "",
-      "lqip": "",
-      "color": ""
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAIF/8QAJBAAAgIBAwIHAAAAAAAAAAAAAQIDEQAEBSExYRITQVJxgcH/xAAVAQEBAAAAAAAAAAAAAAAAAAADBP/EABkRAQACAwAAAAAAAAAAAAAAAAEAEQISIf/aAAwDAQACEQMRAD8AyNt0sflzxOjDx9JKDih6Ajrf5hxt7wyOGhZxR54A57dvnFzaiVJkRWpRQ4A9oOXM7HToxJtrs/eUmI8gb00T/9k=",
+      "color": "#394f6c"
     },
     {
-      "image": "./images/things/things (32).JPG",
-      "captionEn": "THINGS · PLATE 38",
-      "captionZh": "靜物 · 圖錄 38",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800936918-1ffw.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
+      "image": "./images/place/place (10).JPG",
+      "captionEn": "PLACE · PLATE 15",
+      "captionZh": "風景 · 圖錄 15",
       "metaEn": "",
       "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/things-1796798508841-13xf.webp",
-      "captionEn": "THINGS · NEW PLATE",
-      "captionZh": "靜物 · 新圖錄",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/people/people (26).JPG",
-      "captionEn": "PEOPLE · PLATE 26",
-      "captionZh": "人物 · 圖錄 26",
-      "metaEn": "",
-      "metaZh": ""
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAYABADASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEBQb/xAAjEAABAwQBBAMAAAAAAAAAAAACAQMRAAQSIQUiQVGRE3Hw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwH/xAAZEQEAAwEBAAAAAAAAAAAAAAABAAISITH/2gAMAwEAAhEDEQA/AObdugdBIkZXXmPaVnuIWS5JEajxTytXBLpmY8L6pxW6hx7qFowPqRN6+07TNVtqGVx5K2+RbfetEd+OBIs8hRI3Mz+WouQuBcu3lAsgVwiSO+1ooo61B5GVTs//2Q==",
+      "color": "#212822"
     },
     {
       "image": "./images/people/people (18).jpg",
       "captionEn": "PEOPLE · PLATE 18",
       "captionZh": "人物 · 圖錄 18",
       "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/cms/things-1796798507709-76xl.webp",
-      "captionEn": "THINGS · NEW PLATE",
-      "captionZh": "靜物 · 新圖錄",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/place/place (7).JPG",
-      "captionEn": "PLACE · SELECTED PLATE",
-      "captionZh": "風景 · 圖錄",
-      "metaEn": "",
       "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/things/things (13).JPG",
-      "captionEn": "THINGS · PLATE 20",
-      "captionZh": "靜物 · 圖錄 20",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/people/people (15).jpg",
-      "captionEn": "PEOPLE · PLATE 15",
-      "captionZh": "人物 · 圖錄 15",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/people/people (17).jpg",
-      "captionEn": "PEOPLE · PLATE 17",
-      "captionZh": "人物 · 圖錄 17",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/things/things (12).JPG",
-      "captionEn": "THINGS · PLATE 19",
-      "captionZh": "靜物 · 圖錄 19",
-      "metaEn": "",
-      "metaZh": ""
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAUABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBv/EACIQAAIBAwQCAwAAAAAAAAAAAAECAwAREgQUIUETcTGRof/EABYBAQEBAAAAAAAAAAAAAAAAAAMBAv/EABkRAAMAAwAAAAAAAAAAAAAAAAABAgMTMf/aAAwDAQACEQMRAD8AqEyiYo6FT0RyDSW18alVOWTEhR83tVO0bfNLCkrIq5Ek8egD6B4pUkJ1MukPhN2LPliLoLEEfoq7qNPAjRTOyqQpt1cCoNRIwcW7H1RRRV0aD//Z",
+      "color": "#aa9ba0"
     },
     {
       "image": "./images/people/people (7).jpg",
-      "captionEn": "PEOPLE · PLATE 07",
-      "captionZh": "人物 · 圖錄 07",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/people/people (24).JPG",
-      "captionEn": "PEOPLE · PLATE 24",
-      "captionZh": "人物 · 圖錄 24",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/people/people (3).jpg",
-      "captionEn": "PEOPLE · PLATE 03",
-      "captionZh": "人物 · 圖錄 03",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800049690-eyqj.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
+      "captionEn": "PEOPLE · PLATE 09",
+      "captionZh": "人 · 圖錄 09",
       "metaEn": "",
       "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800049010-3hya.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800048622-exer.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800049368-ogiq.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800047576-5zu2.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800047917-435h.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800047125-2n1o.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": "",
-      "lqip": "",
-      "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800046815-1q1y.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": "",
-      "lqip": "",
-      "color": ""
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQIFBv/EACUQAAEDAgQHAQAAAAAAAAAAAAECAwQAEQUSQVEhIjEyQoGRwf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAYEQEAAwEAAAAAAAAAAAAAAAABAAIRUf/aAAwDAQACEQMRAD8AycaMp94JSRuSegHuqMjBHWIoeKkLbBNrbWJBPwa60+FRW5CMixbM4EkgC/ieFGVOdjoEFASWlXuSObvI/KUw2FUXOT//2Q==",
+      "color": "#39393d"
     },
     {
       "image": "./images/cms/moment-1796800048208-tpmt.webp",
@@ -200,31 +67,72 @@
       "captionZh": "精選 · 圖錄",
       "metaEn": "",
       "metaZh": "",
-      "lqip": "",
-      "color": ""
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIFBP/EACIQAAEDAgYDAAAAAAAAAAAAAAECAxEAIQQSIjFBgQVRsf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGBEBAAMBAAAAAAAAAAAAAAAAAQACEQP/2gAMAwEAAhEDEQA/AJxxCsWyW3UtF4CUqJiB1zUh1tCQMzmZuCAoDn7VHxjofDygIhFgSIPXQrBjUJAUBeFSFREigXVxjtzA2sVmW7BRFtUeqVwiBqWsjg3iiM29KrTtTyT1n//Z",
+      "color": "#373129"
     },
     {
-      "image": "./images/cms/moment-1796800046499-k13e.webp",
-      "captionEn": "SELECTED · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
+      "image": "./images/people/people (11).JPG",
+      "captionEn": "PEOPLE · PLATE 13",
+      "captionZh": "人 · 圖錄 13",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (15).jpg",
+      "captionEn": "PEOPLE · PLATE 14",
+      "captionZh": "人 · 圖錄 14",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQAC/8QAIhAAAQMDAwUAAAAAAAAAAAAAAQIDEQAEEgUhMRMkUYGR/8QAFAEBAAAAAAAAAAAAAAAAAAAABP/EABcRAAMBAAAAAAAAAAAAAAAAAAAREyH/2gAMAwEAAhEDEQA/AFQ28btaVNrwCcgSqQT4ishHclrYKCQohIHE7T8ou9fd6EZmBcY+pO1WnXLrroK1SSrEmBxNFpjET1H/2Q==",
+      "color": "#b9a184"
+    },
+    {
+      "image": "./images/place/place-1796800534381-r7ne.webp",
+      "captionEn": "PLACE · PLATE 03",
+      "captionZh": "風景 · 圖錄 03",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (16).jpg",
+      "captionEn": "PEOPLE · PLATE 15",
+      "captionZh": "人 · 圖錄 15",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/people/people (24).JPG",
+      "captionEn": "PEOPLE · PLATE 20",
+      "captionZh": "人 · 圖錄 20",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAYABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFAv/EACMQAAICAgAFBQAAAAAAAAAAAAECAxEABAUSITJBMWFxgfD/xAAWAQEBAQAAAAAAAAAAAAAAAAADAgT/xAAcEQACAgIDAAAAAAAAAAAAAAABAgAhAxIRMXH/2gAMAwEAAhEDEQA/ALaKyJykmvY4jvIG4pogqvpJ2/AyfJxDYihZzKwryRdfrxPW4pLsz65lluWNnF0KojGNNxMSjZNgKE0mwqOlkse4WKBr7ybA5TaAJrlYXfjr1wwyW7ETFWNh5P/Z",
+      "color": "#50888e"
+    },
+    {
+      "image": "./images/place/place-1796800535165-ucky.webp",
+      "captionEn": "PLACE · PLATE 02",
+      "captionZh": "風景 · 圖錄 02",
+      "metaEn": "",
+      "metaZh": ""
+    },
+    {
+      "image": "./images/place/place (4).JPG",
+      "captionEn": "PLACE · PLATE 09",
+      "captionZh": "風景 · 圖錄 09",
+      "metaEn": "",
+      "metaZh": "",
+      "lqip": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAVABADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAUBA//EACYQAAIBAwIFBQEAAAAAAAAAAAECAwAEERJRBQYTITEiYXGx4fD/xAAWAQEBAQAAAAAAAAAAAAAAAAABAAL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAESH/2gAMAwEAAhEDEQA/AJXF7doZ7UMdTSNlu22B9VvBbI3ML9TPo06Rp8ZG9VOZ4H6tnMq5QPpJ2yfz+zXblZWawZyoAJCg74FZuGarzwR3MbRSrlSc/BHg0tLWKytkghB0IO2fJ9zSlMVf/9k=",
+      "color": "#847f75"
+    },
+    {
+      "image": "./images/people/people-1796829247027-c3hz.webp",
+      "captionEn": "PEOPLE · SELECTED PLATE",
+      "captionZh": "人 · 圖錄",
       "metaEn": "",
       "metaZh": "",
       "lqip": "",
       "color": ""
-    },
-    {
-      "image": "./images/cms/moment-1796800045943-5tf2.webp",
-      "captionEn": "COVERS · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": ""
-    },
-    {
-      "image": "./hero-bridge.jpg",
-      "captionEn": "COVERS · SELECTED PLATE",
-      "captionZh": "精選 · 圖錄",
-      "metaEn": "",
-      "metaZh": ""
     }
   ]
 }
