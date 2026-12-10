@@ -8,8 +8,8 @@
     <meta name="description"
         content="TAIHAI 太海 — Between the resistance of a manual lens and the shifting tide. Photography archive by Sean Huang.">
 
-    <link rel="icon" type="image/png" href="./favicon.png?v=47">
-    <link rel="apple-touch-icon" href="./favicon.png?v=47">
+    <link rel="icon" type="image/png" href="./favicon.png?v=49">
+    <link rel="apple-touch-icon" href="./favicon.png?v=49">
 
     <meta property="og:title" content="TAIHAI · Sean Huang Photography">
     <meta property="og:description" content="Between the resistance of a manual lens and the shifting tide.">
@@ -28,7 +28,7 @@
         href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="./styles.css?v=47">
+    <link rel="stylesheet" href="./styles.css?v=49">
 </head>
 
 <body>
@@ -36,7 +36,7 @@
     <!-- 1.1 秒底片過片進場幕（同次造訪僅播一次） -->
     <div id="film-preloader" aria-hidden="true">
         <div class="preloader-inner">
-            <img src="./favicon.png?v=47" alt="TAIHAI" class="preloader-icon">
+            <img src="./favicon.png?v=49" alt="TAIHAI" class="preloader-icon">
             <div class="preloader-meta">
                 <span class="preloader-label">TAIHAI ARCHIVE</span>
                 <span id="preloader-counter">00%</span>
@@ -47,11 +47,17 @@
         </div>
     </div>
 
-    <!-- 頂部導覽列（<=1024px 自動收斂為 60px 單列：金色獨眼巨人徽章 + 單鍵膠囊語言切換 + 漢堡選單） -->
+    <!-- 跨頁流體暗房轉場幕（0.35s 絲滑過場） -->
+    <div id="page-transition-veil" aria-hidden="true"></div>
+
+    <!-- 方案 C：純點擊黑金像素爆散 ＋ 相機光圈波紋特效畫布（閒置自動休眠 0% 耗電） -->
+    <canvas id="click-fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- 頂部導覽列（<=1024px 自動收斂為 60px 單列：金色獨眼巨人徽章 + 可撥動滑塊語言切換 + 漢堡選單） -->
     <header id="main-header" class="on-cover">
         <div class="header-inner">
             <a href="#top" id="logo-btn" class="header-logo">
-                <img src="./favicon.png?v=47" alt="TAIHAI Icon" class="header-icon">
+                <img src="./favicon.png?v=49" alt="TAIHAI Icon" class="header-icon">
                 <span class="header-brand">TAIHAI</span>
             </a>
 
@@ -66,16 +72,16 @@
                         <span data-lang="zh">瞬間流動</span>
                     </button>
                     <button class="filter-btn" data-target="people">
-                        <span data-lang="en">People</span>
-                        <span data-lang="zh">人物</span>
+                        <span data-lang="en" data-nav-cat="people">People</span>
+                        <span data-lang="zh" data-nav-cat="people">人物</span>
                     </button>
                     <button class="filter-btn" data-target="things">
-                        <span data-lang="en">Things</span>
-                        <span data-lang="zh">靜物</span>
+                        <span data-lang="en" data-nav-cat="things">Things</span>
+                        <span data-lang="zh" data-nav-cat="things">靜物</span>
                     </button>
                     <button class="filter-btn" data-target="place">
-                        <span data-lang="en">Place</span>
-                        <span data-lang="zh">風景</span>
+                        <span data-lang="en" data-nav-cat="place">Place</span>
+                        <span data-lang="zh" data-nav-cat="place">風景</span>
                     </button>
                     <button class="filter-btn" data-action="about">
                         <span data-lang="en">Info</span>
@@ -83,11 +89,12 @@
                     </button>
                 </nav>
 
-                <!-- 高對比單鍵語言切換（點擊按鈕任意位置立即切換 EN ⇄ 繁中） -->
-                <button type="button" id="lang-toggle-btn" class="lang-pill" aria-label="Switch language">
+                <!-- 可撥動式物理滑塊語言切換（支援點擊與左右滑動撥移 EN ⇄ 繁中） -->
+                <div id="lang-toggle-btn" class="lang-pill" role="switch" aria-checked="false" aria-label="Switch language (click or swipe)" tabindex="0">
+                    <span class="lang-thumb" aria-hidden="true"></span>
                     <span class="lang-opt active" data-lang-opt="en">EN</span>
                     <span class="lang-opt" data-lang-opt="zh">繁中</span>
-                </button>
+                </div>
 
                 <!-- 手機與平板專用漢堡選單鍵 -->
                 <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
@@ -98,7 +105,7 @@
         </div>
     </header>
 
-    <!-- 平板與手機全屏抽屜式選單 -->
+    <!-- 平板與手機全屏抽屜式選單（全寬熱區：點擊文字右側同水平面皆可切換＋輕微按下回饋） -->
     <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
         <div class="drawer-header">
             <span class="drawer-brand">TAIHAI ARCHIVE</span>
@@ -106,28 +113,53 @@
         </div>
         <nav class="drawer-nav">
             <button class="drawer-link active" data-target="all">
-                <span data-lang="en">All Works</span>
-                <span data-lang="zh">全部作品</span>
+                <span class="drawer-link-label">
+                    <span data-lang="en">All Works</span>
+                    <span data-lang="zh">全部作品</span>
+                </span>
+                <span class="drawer-link-cue" aria-hidden="true">01</span>
             </button>
             <button class="drawer-link" data-target="moment">
-                <span data-lang="en">Moment</span>
-                <span data-lang="zh">瞬間流動</span>
+                <span class="drawer-link-label">
+                    <span data-lang="en">Moment</span>
+                    <span data-lang="zh">瞬間流動</span>
+                </span>
+                <span class="drawer-link-cue" aria-hidden="true">02</span>
             </button>
             <button class="drawer-link" data-target="people">
-                <span data-lang="en">People</span>
-                <span data-lang="zh">人物</span>
+                <span class="drawer-link-label">
+                    <span data-lang="en" data-nav-cat="people">People</span>
+                    <span data-lang="zh" data-nav-cat="people">人物</span>
+                </span>
+                <span class="drawer-link-cue" aria-hidden="true">03</span>
             </button>
             <button class="drawer-link" data-target="things">
-                <span data-lang="en">Things</span>
-                <span data-lang="zh">靜物</span>
+                <span class="drawer-link-label">
+                    <span data-lang="en" data-nav-cat="things">Things</span>
+                    <span data-lang="zh" data-nav-cat="things">靜物</span>
+                </span>
+                <span class="drawer-link-cue" aria-hidden="true">04</span>
             </button>
             <button class="drawer-link" data-target="place">
-                <span data-lang="en">Place</span>
-                <span data-lang="zh">風景</span>
+                <span class="drawer-link-label">
+                    <span data-lang="en" data-nav-cat="place">Place</span>
+                    <span data-lang="zh" data-nav-cat="place">風景</span>
+                </span>
+                <span class="drawer-link-cue" aria-hidden="true">05</span>
             </button>
             <button class="drawer-link" data-action="about">
-                <span data-lang="en">Info</span>
-                <span data-lang="zh">關於</span>
+                <span class="drawer-link-label">
+                    <span data-lang="en">Info</span>
+                    <span data-lang="zh">關於</span>
+                </span>
+                <span class="drawer-link-cue" aria-hidden="true">06</span>
+            </button>
+            <button class="drawer-link drawer-inquiry-link" data-action="inquiry">
+                <span class="drawer-link-label">
+                    <span data-lang="en">Inquire</span>
+                    <span data-lang="zh">專案洽談</span>
+                </span>
+                <span class="drawer-link-cue" aria-hidden="true">↗</span>
             </button>
         </nav>
         <div class="drawer-footer">
@@ -249,8 +281,8 @@
                 <h2 id="act2-title-en" class="gsap-hero-title" data-lang="en">Where Steel<br><i>Meets Tide</i></h2>
                 <h2 id="act2-title-zh" class="gsap-hero-title title-zh" data-lang="zh">鋼鐵與潮汐<br><i>交會之處</i></h2>
 
-                <p id="act2-prose-en" class="gsap-hero-prose" data-lang="en">Where human geometry dissolves into open water. Documenting the fragile threshold between concrete, fading dusk, and the shifting sea.</p>
-                <p id="act2-prose-zh" class="gsap-hero-prose prose-zh" data-lang="zh">當人造的幾何線條消融於開闊海面<br>記錄混凝土、暮色與潮汐之間那道脆弱的邊界</p>
+                <p id="act2-prose-en" class="gsap-hero-prose" data-lang="en">Where crafted geometry dissolves into open sea, holding the fragile edge between the wild and the human.</p>
+                <p id="act2-prose-zh" class="gsap-hero-prose prose-zh" data-lang="zh">當人造的幾何線條消融於開闊海面<br>記錄自然與人性之間那道脆弱的邊界</p>
 
                 <p id="act2-sub-en" class="gsap-hero-subtitle" data-lang="en">TAIHAI ARCHIVE · LIGHT &amp; WATER</p>
                 <p id="act2-sub-zh" class="gsap-hero-subtitle" data-lang="zh">太海影像檔案館 · 光與海</p>
@@ -285,8 +317,8 @@
                 <p id="about-sub-en" class="subtitle" data-lang="en">BETWEEN A FRAME THAT MERELY RECORDS, AND ONE THAT STAYS</p>
                 <p id="about-sub-zh" class="subtitle" data-lang="zh">一張只是拍下來的照片，和一張能留下來的影像</p>
 
-                <p id="about-body-en" class="main-text" data-lang="en">Algorithms can now generate a million flawless images in a second—sharp, instant, effortless. Yet what stops someone mid-scroll isn't speed, it's weight: the slight resistance of a manual focus ring, and light settling slowly between the sun and the sea. The average is already covered.</p>
-                <p id="about-body-zh" class="main-text" data-lang="zh">演算法每秒都能生成無數張無懈可擊的畫面，但真正能讓人停下滑動手指的，從來不是速度，而是重量——是手動對焦環在指尖傳來的微弱阻力，是光線在太陽與海之間緩慢落定的瞬間。平庸的標準答案已經不缺了，太海留給那些依然懂得凝視的人。</p>
+                <p id="about-body-en" class="main-text" data-lang="en">AI can now generate a million images in a second—sharp, flawless, polished. Yet what stops someone mid-scroll isn't speed, it's soul: the slight resistance of a manual focus ring, and light spilling through the viewfinder between the sun and the tides. The average is already covered.</p>
+                <p id="about-body-zh" class="main-text" data-lang="zh">演算法每秒都能生成無數張無懈可擊的畫面，但真正能讓人停下滑動手指的，從來不是速度，而是靈魂——是手動對焦環在指尖傳來的微弱阻力，是光線穿過觀景窗、在太陽與潮汐之間緩慢落定的瞬間。平庸的標準答案已經不缺了，太海留給那些依然懂得凝視的人。</p>
 
                 <hr class="divider">
                 <div class="contact-info">
@@ -297,11 +329,20 @@
                     </a>
                     <a id="about-mail-link" href="mailto:seanmendes9066@gmail.com" class="contact-link">
                         <span class="contact-label">
-                            <span data-lang="en">Inquiries</span>
-                            <span data-lang="zh">合作邀約</span>
+                            <span data-lang="en">Email</span>
+                            <span data-lang="zh">聯絡信箱</span>
                         </span>
                         <span id="about-mail-text" class="contact-detail">seanmendes9066@gmail.com</span>
                     </a>
+                </div>
+
+                <!-- 商業／專案合作洽談引導按鈕 -->
+                <div class="about-cta-row">
+                    <button type="button" id="open-inquiry-btn" class="about-inquiry-cta">
+                        <span data-lang="en">START A PROJECT INQUIRY</span>
+                        <span data-lang="zh">開啟商業／合作洽談單</span>
+                        <span class="cta-arrow" aria-hidden="true">↗</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -311,17 +352,132 @@
         <p>&copy; 2026 <span id="studio-secret-trigger" style="user-select:none; -webkit-user-select:none; cursor:default;">TAIHAI</span> · SEAN HUANG. ALL RIGHTS RESERVED.</p>
     </footer>
 
-    <!-- 極簡策展燈箱（圖錄編號、底片圖說與選填攝影師視角筆記集中於此呈現） -->
+    <!-- ==========================================
+         商業／合作洽談引導抽屜（Inquiry Drawer）
+         ========================================== -->
+    <div id="inquiry-backdrop" class="inquiry-backdrop" aria-hidden="true"></div>
+    <aside id="inquiry-drawer" class="inquiry-drawer" aria-hidden="true" aria-labelledby="inquiry-drawer-heading">
+        <div class="inquiry-header">
+            <div>
+                <span class="inquiry-eyebrow" data-lang="en">COMMISSION &amp; COLLABORATION</span>
+                <span class="inquiry-eyebrow" data-lang="zh">商業拍攝與專案合作</span>
+                <h3 id="inquiry-drawer-heading" class="inquiry-title">
+                    <span data-lang="en">Start a Conversation</span>
+                    <span data-lang="zh">專案合作洽談</span>
+                </h3>
+            </div>
+            <button type="button" id="inquiry-close-btn" class="inquiry-close" aria-label="Close inquiry drawer">&times;</button>
+        </div>
+
+        <form id="inquiry-form" class="inquiry-body">
+            <div class="inquiry-group">
+                <label class="inquiry-label">
+                    <span data-lang="en">PROJECT TYPE (MULTI-SELECT)</span>
+                    <span data-lang="zh">拍攝／合作類型（可複選）</span>
+                </label>
+                <div class="inquiry-chips" id="inquiry-type-chips">
+                    <button type="button" class="inquiry-chip active" data-val-en="Portrait Session" data-val-zh="人像肖像">
+                        <span data-lang="en">Portrait</span>
+                        <span data-lang="zh">人像肖像</span>
+                    </button>
+                    <button type="button" class="inquiry-chip" data-val-en="Brand & Still Life" data-val-zh="品牌與靜物">
+                        <span data-lang="en">Brand &amp; Still Life</span>
+                        <span data-lang="zh">品牌與靜物</span>
+                    </button>
+                    <button type="button" class="inquiry-chip" data-val-en="Editorial & Space" data-val-zh="空間與紀實">
+                        <span data-lang="en">Editorial &amp; Space</span>
+                        <span data-lang="zh">空間與紀實</span>
+                    </button>
+                    <button type="button" class="inquiry-chip" data-val-en="Custom Commission" data-val-zh="其他客製合作">
+                        <span data-lang="en">Custom</span>
+                        <span data-lang="zh">客製專案</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="inquiry-grid-2">
+                <div class="inquiry-group">
+                    <label class="inquiry-label" for="inq-name">
+                        <span data-lang="en">YOUR NAME / BRAND</span>
+                        <span data-lang="zh">姓名或品牌名稱</span>
+                    </label>
+                    <input type="text" id="inq-name" class="inquiry-input" placeholder="Sean / Brand Name">
+                </div>
+                <div class="inquiry-group">
+                    <label class="inquiry-label" for="inq-contact">
+                        <span data-lang="en">EMAIL OR INSTAGRAM</span>
+                        <span data-lang="zh">聯絡信箱或 IG</span>
+                    </label>
+                    <input type="text" id="inq-contact" class="inquiry-input" placeholder="you@domain.com / @handle">
+                </div>
+            </div>
+
+            <div class="inquiry-grid-2">
+                <div class="inquiry-group">
+                    <label class="inquiry-label" for="inq-schedule">
+                        <span data-lang="en">TIMING &amp; LOCATION</span>
+                        <span data-lang="zh">預計檔期與城市</span>
+                    </label>
+                    <input type="text" id="inq-schedule" class="inquiry-input" placeholder="e.g. Taipei / Perth, Mar 2027">
+                </div>
+                <div class="inquiry-group">
+                    <label class="inquiry-label" for="inq-budget">
+                        <span data-lang="en">ESTIMATED BUDGET (OPTIONAL)</span>
+                        <span data-lang="zh">預計預算區間（選填）</span>
+                    </label>
+                    <select id="inq-budget" class="inquiry-input">
+                        <option value="To be discussed / 尚待討論">To be discussed / 尚待討論</option>
+                        <option value="Under NT$15,000 / AUD 700">Under NT$15,000 / AUD 700</option>
+                        <option value="NT$15,000 – 35,000 / AUD 700 – 1,600">NT$15,000 – 35,000 / AUD 700 – 1,600</option>
+                        <option value="NT$35,000 – 70,000 / AUD 1,600 – 3,200">NT$35,000 – 70,000 / AUD 1,600 – 3,200</option>
+                        <option value="NT$70,000+ / Commercial Campaign">NT$70,000+ / Commercial Campaign</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="inquiry-group">
+                <label class="inquiry-label" for="inq-notes">
+                    <span data-lang="en">PROJECT VISION &amp; NOTES</span>
+                    <span data-lang="zh">拍攝想法與需求簡述</span>
+                </label>
+                <textarea id="inq-notes" class="inquiry-input inquiry-textarea" placeholder="Tell me about the mood, references, or story you want to capture..."></textarea>
+            </div>
+
+            <div class="inquiry-actions">
+                <button type="submit" id="inq-send-email" class="inquiry-btn-gold">
+                    <span data-lang="en">COMPOSE IN MAIL APP ↗</span>
+                    <span data-lang="zh">一鍵帶入郵件寄出 ↗</span>
+                </button>
+                <button type="button" id="inq-copy-brief" class="inquiry-btn-ghost">
+                    <span data-lang="en">COPY BRIEF FOR IG / GMAIL</span>
+                    <span data-lang="zh">複製洽談摘要（貼至 IG／信箱）</span>
+                </button>
+            </div>
+            <p class="inquiry-footnote">
+                <span data-lang="en">Direct response typically within 24–48 hours. Shortcut: press [I] anytime.</span>
+                <span data-lang="zh">通常於 24～48 小時內回覆。快捷鍵：隨時按 [I] 開啟洽談單。</span>
+            </p>
+        </form>
+    </aside>
+
+    <!-- 極簡策展燈箱（支援 SHARE 分享連結與 IG 限動卡、雙指捏合／雙擊放大平移與下滑關閉） -->
     <div id="lightbox" class="lightbox">
         <div class="lightbox-top-bar">
             <span id="lightbox-plate-id">PLATE 01 / 06</span>
-            <button class="lightbox-text-btn" onclick="closeLightbox()">
-                <span data-lang="en">CLOSE</span>
-                <span data-lang="zh">關閉</span>
-            </button>
+            <div class="lightbox-top-actions">
+                <button type="button" id="lightbox-share-btn" class="lightbox-text-btn" aria-label="Share this photograph">
+                    <span data-lang="en">SHARE ↗</span>
+                    <span data-lang="zh">分享 ↗</span>
+                </button>
+                <button type="button" id="lightbox-zoom-btn" class="lightbox-text-btn" aria-label="Toggle zoom">1&times;</button>
+                <button type="button" class="lightbox-text-btn" onclick="closeLightbox()">
+                    <span data-lang="en">CLOSE</span>
+                    <span data-lang="zh">關閉</span>
+                </button>
+            </div>
         </div>
-        <div class="lightbox-content-wrapper">
-            <img id="lightbox-img" class="lightbox-content" src="" alt="Enlarged view">
+        <div id="lightbox-stage" class="lightbox-content-wrapper">
+            <img id="lightbox-img" class="lightbox-content" src="" alt="Enlarged view" draggable="false">
         </div>
         <div class="lightbox-bottom-bar">
             <button id="lightbox-prev" class="lightbox-text-btn">
@@ -337,12 +493,35 @@
                 <span data-lang="zh">下一張</span>
             </button>
         </div>
+
+        <!-- 燈箱專屬分享彈出卡片（一鍵複製單張作品連結 ＋ 產生帶品牌浮水印 IG Story 9:16 分享卡） -->
+        <div id="share-sheet-backdrop" class="share-sheet-backdrop" aria-hidden="true"></div>
+        <div id="share-sheet" class="share-sheet" aria-hidden="true" role="dialog" aria-label="Share photograph">
+            <div class="share-sheet-head">
+                <span class="share-sheet-eyebrow" data-lang="en">SHARE THIS PLATE</span>
+                <span class="share-sheet-eyebrow" data-lang="zh">分享這張作品</span>
+                <button type="button" id="share-sheet-close" class="share-sheet-close" aria-label="Close share sheet">&times;</button>
+            </div>
+            <p class="share-sheet-url" id="share-sheet-url"></p>
+            <div class="share-sheet-actions">
+                <button type="button" id="share-copy-link-btn" class="share-btn-gold">
+                    <span data-lang="en">COPY DIRECT LINK</span>
+                    <span data-lang="zh">複製單張作品連結（可貼 IG 限動）</span>
+                </button>
+                <button type="button" id="share-story-card-btn" class="share-btn-ghost">
+                    <span data-lang="en">CREATE IG STORY CARD (9:16)</span>
+                    <span data-lang="zh">產生 IG 限動分享卡（含 TAIHAI 品牌落款）</span>
+                </button>
+            </div>
+        </div>
     </div>
+
+    <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="./script.js?v=47"></script>
+    <script src="./script.js?v=49"></script>
 </body>
 
 </html>
