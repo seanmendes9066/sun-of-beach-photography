@@ -1,7 +1,7 @@
 {
   "heroImage": "./hero-bridge.jpg",
-  "heroFocal": "50% 55%",
-  "heroScale": 1,
+  "heroFocal": "50% 33%",
+  "heroScale": 1.2,
   "featuredPhotos": [
     {
       "image": "./hero-bridge.jpg",
@@ -46,7 +46,7 @@
     }
   ],
   "act1": {
-    "image": "./images/people/people (3).jpg",
+    "image": "./images/people/people-1796962124324-nd05.webp",
     "plateEn": "FIG. 01 — UNHURRIED GAZE, 35MM",
     "plateZh": "圖錄 01 — 不被催促的凝視，35MM",
     "indexEn": "01 / NATURE & GAZE",
