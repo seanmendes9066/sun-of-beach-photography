@@ -1790,8 +1790,7 @@
                     if (!data || !data.content) return null;
                     const ext = (clean.split('.').pop() || 'jpeg').toLowerCase();
                     const mime = ext === 'png' ? 'image/png' : (ext === 'webp' ? 'image/webp' : (ext === 'avif' ? 'image/avif' : 'image/jpeg'));
-                    const dataUrl = `data:${mime};base64,${data.content.replace(/
-/g, '')}`;
+                    const dataUrl = `data:${mime};base64,${data.content.replace(/\n/g, '')}`;
                     previewUrls.set('./' + clean, dataUrl);
                     return dataUrl;
                 } catch (e) {
